@@ -136,7 +136,7 @@
       <div class="feature-card" onclick="switchTab('page-analyzer')">
         <div class="feature-icon green">🌐</div>
         <h3>Store Auditors</h3>
-        <p>Paste your Steam or Itch.io URL and receive a comprehensive audit of your description, tags, custom CSS, and branding consistency.</p>
+        <p>Paste your Steam URL and receive an audit of your description, tags, screenshots, and branding.</p>
         <span class="feature-tag ready">Ready</span>
       </div>
 
@@ -226,17 +226,15 @@
   <div class="section" id="sec-page-analyzer">
     <div class="section-hero">
       <h2>🌐 Store Auditors</h2>
-      <p>Paste your Steam or Itch.io store page URL to receive a comprehensive health report across every critical dimension.</p>
+      <p>Paste your Steam store page URL or game name to receive a health report. Itch.io auditing is not available yet.</p>
     </div>
 
     <div class="page-analyzer-input">
       <select class="shelf-select" id="auditor-search-source" style="padding:0.7rem; min-width:120px; width:auto; margin:0; flex-shrink:0;">
-        <option value="all">🌐 Combined</option>
         <option value="steam">🎮 Steam</option>
-        <option value="itch">🍃 Itch.io</option>
       </select>
       <div class="autocomplete-wrapper" style="flex-grow:1;">
-        <input type="text" class="url-input" id="steam-url" placeholder="Steam URL, Itch.io URL, or Game Name..." autocomplete="off" />
+        <input type="text" class="url-input" id="steam-url" placeholder="Steam URL or Game Name..." autocomplete="off" />
         <div class="autocomplete-dropdown" id="steam-ac-dropdown"></div>
       </div>
       <button class="btn btn-primary" id="analyze-page-btn" onclick="analyzePage()" style="white-space:nowrap; flex-shrink:0;">🔍 Analyze</button>
