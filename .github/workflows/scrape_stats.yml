@@ -26,6 +26,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests pillow beautifulsoup4
 
+      - name: Run tests
+        run: python -m unittest
+
       - name: Run Scraper
         run: python playbuild_scraper.py
 

@@ -86,7 +86,6 @@ async function addReferenceGame() {
         capsule_url: appData.header_image || `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${appId}/header.jpg`,
         description_length: (appData.detailed_description || '').length,
         screenshots: appData.screenshots ? appData.screenshots.length : 0,
-        tags_count: (appData.genres ? appData.genres.length : 0) + (appData.categories ? appData.categories.length : 0) + 8,
         source: 'steam'
       };
 
@@ -146,13 +145,12 @@ async function resolveItchGame(input) {
   const gameName = titleEl ? titleEl.textContent.trim() : doc.title.split(' by ')[0];
   
   const ogImg = doc.querySelector('meta[property="og:image"]');
-  const capsuleUrl = ogImg ? ogImg.getAttribute('content') : (doc.querySelector('.header_image') ? doc.querySelector('.header_image').getAttribute('src') : `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/460/header.jpg`);
+  const capsuleUrl = ogImg ? ogImg.getAttribute('content') : (doc.querySelector('.header_image') ? doc.querySelector('.header_image').getAttribute('src') : '');
   
   const descEl = doc.querySelector('.formatted_description') || doc.querySelector('.game_info_panel_widget') || doc.body;
-  const descriptionLength = descEl ? descEl.textContent.trim().length : 1200;
+  const descriptionLength = descEl ? descEl.textContent.trim().length : 0;
   
-  const screenshotsCount = doc.querySelectorAll('.screenshot_grid img').length || doc.querySelectorAll('.screenshot_list img').length || 4;
-  const tagsCount = doc.querySelectorAll('.game_info_panel a').length || doc.querySelectorAll('.tag').length || 6;
+  const screenshotsCount = doc.querySelectorAll('.screenshot_grid img').length || doc.querySelectorAll('.screenshot_list img').length;
 
   const game = {
     app_id: gameUrl,
@@ -160,7 +158,6 @@ async function resolveItchGame(input) {
     capsule_url: capsuleUrl,
     description_length: descriptionLength,
     screenshots: screenshotsCount,
-    tags_count: tagsCount,
     source: 'itch'
   };
 
@@ -464,158 +461,6 @@ function renderSandboxList() {
   }
 })();
 
-// Fallback datasets to ensure app runs if local JSON scrapes aren't complete
-const FALLBACK_GENRE_DATA = {
-  horror: {
-    genre_name: "Horror",
-    games: [
-      { name: "Dead by Daylight", app_id: 381210, dominant_colors: ["#1e0c0c", "#8b5cf6", "#f59e0b"], tags: ["Horror", "Survival Horror", "Co-Op"] },
-      { name: "Phasmophobia", app_id: 739630, dominant_colors: ["#09090f", "#8b5cf6", "#06b6d4"], tags: ["Horror", "Online Co-Op", "VR"] },
-      { name: "Lethal Company", app_id: 1966720, dominant_colors: ["#2d1100", "#d97706", "#ef4444"], tags: ["Co-Op", "Horror", "Survival Horror"] }
-    ],
-    blueprint: [
-      { section: "Atmospheric Hook", description: "Visceral intro designed to evoke dread and isolation immediately.", avg_percent: "15%" },
-      { section: "The Threat", description: "Introduce the entity, stalker, or mechanical hazard chasing the player.", avg_percent: "25%" },
-      { section: "Core Loop & Mechanics", description: "Explain hiding, resource conservation, battery lifespans, and puzzles.", avg_percent: "35%" },
-      { section: "Key Bullet Features", description: "List audio design detail, co-op support, branching choices, or retro styles.", avg_percent: "25%" }
-    ],
-    key_phrases: ["escape the nightmare", "uncover the dark truth", "limited resources", "will you survive", "lurking in the dark"],
-    common_features: ["Exploration", "Resource Management", "Puzzles", "Stealth", "Psychological Elements"],
-    top_tags: [
-      { tag: "Horror", percentage: 100 },
-      { tag: "Survival Horror", percentage: 90 },
-      { tag: "Atmospheric", percentage: 85 },
-      { tag: "Singleplayer", percentage: 70 },
-      { tag: "Co-Op", percentage: 60 }
-    ]
-  },
-  action: {
-    genre_name: "Action",
-    games: [
-      { name: "DOOM Eternal", app_id: 782330, dominant_colors: ["#2a0c0c", "#ef4444", "#f59e0b"], tags: ["Action", "FPS", "Gore"] },
-      { name: "Sekiro: Shadows Die Twice", app_id: 814380, dominant_colors: ["#141416", "#d97706", "#7c3aed"], tags: ["Action", "Difficult", "Adventure"] }
-    ],
-    blueprint: [
-      { section: "Adrenaline Hook", description: "High-impact sentence introducing core combat power or traversal speed.", avg_percent: "20%" },
-      { section: "Combat Options", description: "Detail active upgrade skill trees, weapons, and special moves.", avg_percent: "40%" },
-      { section: "Game Modes & Bosses", description: "Focus on boss battle variety, maps, PvP/Co-op options.", avg_percent: "40%" }
-    ],
-    key_phrases: ["fast-paced combat", "master your arsenal", "intense boss fights", "upgrade your gear", "unleash devastating attacks"],
-    common_features: ["Skill Tree", "Boss Battles", "Upgrades", "Combos", "Weapon Variety"],
-    top_tags: [
-      { tag: "Action", percentage: 100 },
-      { tag: "Fast-Paced", percentage: 80 },
-      { tag: "Singleplayer", percentage: 75 },
-      { tag: "Shooter", percentage: 65 }
-    ]
-  },
-  rpg: {
-    genre_name: "RPG",
-    games: [
-      { name: "Elden Ring", app_id: 1245620, dominant_colors: ["#15110d", "#d97706", "#8b5cf6"], tags: ["RPG", "Open World", "Souls-like"] },
-      { name: "Dark Souls III", app_id: 374320, dominant_colors: ["#0c0b0a", "#8b5cf6", "#f59e0b"], tags: ["RPG", "Souls-like", "Difficult"] }
-    ],
-    blueprint: [
-      { section: "Narrative Hook", description: "Introduction to the rich fantasy world, prophecy, faction war, or central lore choice.", avg_percent: "25%" },
-      { section: "Character Choice", description: "Focus on player agency: classes, races, skill paths, customization, and background stats.", avg_percent: "20%" },
-      { section: "Quest & Exploration", description: "Detail main campaigns, side quests, companions, turn-based/real-time combat, and dialogue options.", avg_percent: "35%" },
-      { section: "Key Features", description: "Bullet-point list: moral choices, crafting system, companion relationships, and end-game dungeons.", avg_percent: "20%" }
-    ],
-    key_phrases: ["forge your destiny", "choices shape the story", "recruit companions", "epic fantasy realm", "strategic combat"],
-    common_features: ["Character Customization", "Skill Choices", "Crafting", "Companions", "Moral Decisions"],
-    top_tags: [
-      { tag: "RPG", percentage: 100 },
-      { tag: "Story Rich", percentage: 85 },
-      { tag: "Fantasy", percentage: 80 },
-      { tag: "Open World", percentage: 70 }
-    ]
-  },
-  strategy: {
-    genre_name: "Strategy",
-    games: [
-      { name: "Civilization VI", app_id: 289070, dominant_colors: ["#0c1220", "#3b82f6", "#f59e0b"], tags: ["Strategy", "Turn-Based", "Historical"] },
-      { name: "Age of Empires IV", app_id: 1466860, dominant_colors: ["#181a20", "#ef4444", "#d97706"], tags: ["Strategy", "RTS", "Multiplayer"] }
-    ],
-    blueprint: [
-      { section: "Command Hook", description: "Establish the macro scale of leadership, empire building, or tactical defense.", avg_percent: "20%" },
-      { section: "Resource Loop", description: "Explain resource gathering, building construction, infrastructure development, or technology research trees.", avg_percent: "30%" },
-      { section: "Tactical Confrontation", description: "Detail unit types, battle configurations, weather effects, layout defensive layouts, and combat strategies.", avg_percent: "30%" },
-      { section: "Key Features", description: "Bullet-point list: single-player campaigns, skirmish maps, procedural maps, unit variations, and multiplayer matches.", avg_percent: "20%" }
-    ],
-    key_phrases: ["build your empire", "command your forces", "research technologies", "outsmart your enemies", "gather vital resources"],
-    common_features: ["Resource Management", "Technology Tree", "Base Building", "Unit Customization", "Skirmish Mode"],
-    top_tags: [
-      { tag: "Strategy", percentage: 100 },
-      { tag: "RTS", percentage: 75 },
-      { tag: "Turn-Based", percentage: 70 },
-      { tag: "Tactical", percentage: 65 }
-    ]
-  },
-  simulation: {
-    genre_name: "Simulation",
-    games: [
-      { name: "Stardew Valley", app_id: 413150, dominant_colors: ["#0f1c11", "#10b981", "#f59e0b"], tags: ["Simulation", "Farming Sim", "RPG"] },
-      { name: "Cities: Skylines", app_id: 255710, dominant_colors: ["#0b1626", "#06b6d4", "#f59e0b"], tags: ["Simulation", "City Builder", "Sandbox"] }
-    ],
-    blueprint: [
-      { section: "Experience Hook", description: "Introduce the specific job, life context, building scale, or physics simulator scenario.", avg_percent: "25%" },
-      { section: "Day-to-Day Routine", description: "Explain daily operational actions: farming, maintenance, custom building, driving, or management tasks.", avg_percent: "35%" },
-      { section: "Progression & Customization", description: "Detail upgrades, new equipment purchases, cosmetic layouts, expanding land/facilities, and unlocking tiers.", avg_percent: "25%" },
-      { section: "Key Features", description: "Bullet-point list: realistic physics, co-op support, sandbox mode, steam workshop custom items, and relax mode.", avg_percent: "15%" }
-    ],
-    key_phrases: ["manage your budget", "customize every detail", "realistic physics", "expand your facilities", "relaxing gameplay loop"],
-    common_features: ["Sandbox Mode", "Customization", "Progression System", "Cooperative Mode", "Realistic Physics"],
-    top_tags: [
-      { tag: "Simulation", percentage: 100 },
-      { tag: "Sandbox", percentage: 80 },
-      { tag: "Building", percentage: 75 },
-      { tag: "Management", percentage: 70 }
-    ]
-  },
-  puzzle: {
-    genre_name: "Puzzle",
-    games: [
-      { name: "Portal 2", app_id: 620, dominant_colors: ["#05101a", "#06b6d4", "#f59e0b"], tags: ["Puzzle", "Co-op", "Sci-fi"] },
-      { name: "Baba Is You", app_id: 736260, dominant_colors: ["#0a0a0f", "#ef4444", "#f59e0b"], tags: ["Puzzle", "Indie", "Difficult"] }
-    ],
-    blueprint: [
-      { section: "Intellectual Hook", description: "Explain the unique visual perspective, reality-bending rules, or primary cognitive challenge.", avg_percent: "25%" },
-      { section: "Mechanic Progression", description: "Explain how complexity escalates: introducing new tiles, gravity manipulation, perspective shifts, or logic gates.", avg_percent: "35%" },
-      { section: "Atmosphere / Mood", description: "Describe the relaxing visual aesthetics, ambient music, lack of timers/deadlines, or background mystery narrative.", avg_percent: "20%" },
-      { section: "Key Features", description: "Bullet-point list: level editor, relaxing soundtracks, accessibility settings, number of unique levels, and hint systems.", avg_percent: "20%" }
-    ],
-    key_phrases: ["bend your mind", "no rush or timers", "relaxing atmosphere", "hundreds of puzzles", "manipulate perspective"],
-    common_features: ["Level Progression", "Logic Puzzles", "Atmospheric Audio", "No Timers", "Minimalist Design"],
-    top_tags: [
-      { tag: "Puzzle", percentage: 100 },
-      { tag: "Logic", percentage: 85 },
-      { tag: "Minimalist", percentage: 80 },
-      { tag: "Indie", percentage: 75 }
-    ]
-  },
-  adventure: {
-    genre_name: "Adventure",
-    games: [
-      { name: "Outer Wilds", app_id: 753640, dominant_colors: ["#0c0f16", "#d97706", "#8b5cf6"], tags: ["Adventure", "Exploration", "Space"] },
-      { name: "Subnautica", app_id: 264710, dominant_colors: ["#051525", "#3b82f6", "#10b981"], tags: ["Adventure", "Survival", "Open World"] }
-    ],
-    blueprint: [
-      { section: "Mystery Hook", description: "Introduce the exploration setting, missing person, forgotten ruins, or journey objective.", avg_percent: "20%" },
-      { section: "World Exploration", description: "Detail traversal mechanics, interacting with characters, examining clues, and environmental puzzles.", avg_percent: "35%" },
-      { section: "Story Integration", description: "Describe character dialogue choices, branching narrative paths, emotional growth, and player impact.", avg_percent: "30%" },
-      { section: "Key Features", description: "Bullet-point list: gorgeous hand-drawn art, fully voiced characters, atmospheric music, and interactive options.", avg_percent: "15%" }
-    ],
-    key_phrases: ["explore ancient ruins", "branching storylines", "unravel the mystery", "vibrant hand-drawn visuals", "interact with characters"],
-    common_features: ["Branching Dialog", "Exploration", "Scenic Views", "Interactive Clues", "Hand-drawn Visuals"],
-    top_tags: [
-      { tag: "Adventure", percentage: 100 },
-      { tag: "Exploration", percentage: 90 },
-      { tag: "Atmospheric", percentage: 80 },
-      { tag: "Story Rich", percentage: 75 }
-    ]
-  }
-};
-
 // ── BOOT ──
 window.addEventListener('load', () => {
   setTimeout(async () => {
@@ -677,7 +522,7 @@ async function syncGenreSelection(genre) {
 }
 
 async function loadGenreData(genre) {
-  if (loadedGenreData[genre]) return; // Already cached
+  if (loadedGenreData[genre]?.games?.length) return; // Already cached
   
   try {
     const r = await fetch(`data/genres/${genre}.json?t=${Date.now()}`);
@@ -687,13 +532,13 @@ async function loadGenreData(genre) {
       throw new Error("Local stats JSON not generated yet");
     }
   } catch (e) {
-    // Generate simulated fallback data dynamically if scraper data is missing
-    const fb = FALLBACK_GENRE_DATA[genre] || FALLBACK_GENRE_DATA.horror;
+    // Never substitute sample figures: show nothing instead
     loadedGenreData[genre] = {
-      ...fb,
       genre_id: genre,
-      genre_name: genre.charAt(0).toUpperCase() + genre.slice(1)
+      genre_name: genre.charAt(0).toUpperCase() + genre.slice(1),
+      games: [], blueprint: [], top_tags: []
     };
+    showToast('⚠ Genre data is unavailable right now.');
   }
 }
 
@@ -1075,11 +920,9 @@ async function analyzePage() {
 
   // Target metrics definitions
   const globalDescTarget = 2000;
-  const globalTagsTarget = 15;
   const globalShotsTarget = 8;
 
   let sandboxDescAvg = sandboxGames.length ? Math.round(sandboxGames.reduce((s, g) => s + g.description_length, 0) / sandboxGames.length) : null;
-  let sandboxTagsAvg = sandboxGames.length ? Math.round(sandboxGames.reduce((s, g) => s + g.tags_count, 0) / sandboxGames.length) : null;
   let sandboxShotsAvg = sandboxGames.length ? Math.round(sandboxGames.reduce((s, g) => s + g.screenshots, 0) / sandboxGames.length) : null;
 
   let scores = {};
@@ -1120,54 +963,35 @@ async function analyzePage() {
       const descLength = desc.length;
       
       const screenshotsCount = appData.screenshots ? appData.screenshots.length : 0;
-      const genresCount = appData.genres ? appData.genres.length : 0;
-      const categoriesCount = appData.categories ? appData.categories.length : 0;
-      const tagCount = genresCount + categoriesCount + 8; 
 
       // Dual benchmarking calculations
       const globalDescScore = Math.min(100, Math.round((descLength / globalDescTarget) * 100));
-      const globalTagsScore = Math.min(100, Math.round((tagCount / globalTagsTarget) * 100));
       const globalShotsScore = Math.min(100, Math.round((screenshotsCount / globalShotsTarget) * 100));
-      const globalBrandScore = 80;
 
       const sandboxDescScore = sandboxDescAvg ? Math.min(100, Math.round((descLength / sandboxDescAvg) * 100)) : globalDescScore;
-      const sandboxTagsScore = sandboxTagsAvg ? Math.min(100, Math.round((tagCount / sandboxTagsAvg) * 100)) : globalTagsScore;
       const sandboxShotsScore = sandboxShotsAvg ? Math.min(100, Math.round((screenshotsCount / sandboxShotsAvg) * 100)) : globalShotsScore;
-      const sandboxBrandScore = 80;
 
       // Current overall user scores (prefer sandbox benchmarking if available)
       const descScore = sandboxDescAvg ? sandboxDescScore : globalDescScore;
-      const tagsScore = sandboxTagsAvg ? sandboxTagsScore : globalTagsScore;
       const shotsScore = sandboxShotsAvg ? sandboxShotsScore : globalShotsScore;
-      const brandScore = 80;
       
       scores = {
         desc: { score: descScore, grade: descScore >= 80 ? 'good' : (descScore >= 55 ? 'ok' : 'bad'), label: 'Description Length' },
-        tags: { score: tagsScore, grade: tagsScore >= 80 ? 'good' : (tagsScore >= 55 ? 'ok' : 'bad'), label: 'Tag Saturation' },
         shots: { score: shotsScore, grade: shotsScore >= 80 ? 'good' : (shotsScore >= 55 ? 'ok' : 'bad'), label: 'Screenshots & Media' },
-        brand: { score: brandScore, grade: 'good', label: 'Branding & Layout' }
       };
 
       // Render values in HTML
       document.getElementById('global-desc').textContent = `${globalDescTarget} char`;
       document.getElementById('sandbox-desc').textContent = sandboxDescAvg ? `${sandboxDescAvg} char` : '—';
-      document.getElementById('global-tags').textContent = `${globalTagsTarget} tags`;
-      document.getElementById('sandbox-tags').textContent = sandboxTagsAvg ? `${sandboxTagsAvg} tags` : '—';
       document.getElementById('global-shots').textContent = `${globalShotsTarget} items`;
       document.getElementById('sandbox-shots').textContent = sandboxShotsAvg ? `${sandboxShotsAvg} items` : '—';
-      document.getElementById('global-brand').textContent = 'Pass';
-      document.getElementById('sandbox-brand').textContent = sandboxGames.length ? 'Pass' : '—';
 
       // Render filled bars
       setTimeout(() => {
         document.getElementById('fill-global-desc').style.width = `${globalDescScore}%`;
         document.getElementById('fill-sandbox-desc').style.width = `${sandboxDescScore}%`;
-        document.getElementById('fill-global-tags').style.width = `${globalTagsScore}%`;
-        document.getElementById('fill-sandbox-tags').style.width = `${sandboxTagsScore}%`;
         document.getElementById('fill-global-shots').style.width = `${globalShotsScore}%`;
         document.getElementById('fill-sandbox-shots').style.width = `${sandboxShotsScore}%`;
-        document.getElementById('fill-global-brand').style.width = `${globalBrandScore}%`;
-        document.getElementById('fill-sandbox-brand').style.width = `${sandboxBrandScore}%`;
       }, 100);
 
       showToast(`✅ Live analysis complete for ${targetName}!`);
@@ -1200,7 +1024,7 @@ function resetAudit() {
     el.textContent = '—';
     el.className = 'metric-score neutral';
   });
-  ['desc', 'tags', 'shots', 'brand'].forEach(k => ['global', 'sandbox'].forEach(s => {
+  ['desc', 'shots'].forEach(k => ['global', 'sandbox'].forEach(s => {
     document.getElementById(`${s}-${k}`).textContent = '—';
     document.getElementById(`fill-${s}-${k}`).style.width = '0%';
   }));
@@ -1232,20 +1056,6 @@ function renderAuditRecommendations(scores) {
         donts: ["Don't copy-paste single paragraph summaries.", "Don't write solely about story; players care about mechanics."]
       };
       
-  const tagRec = scores.tags.score >= 80 
-    ? {
-        title: "Tag Saturation (Excellent)",
-        why: `You have 15 or more tags. Your game will properly index into Steam's recommendation algorithm.`,
-        dos: ["Ensure your top 5 tags target the exact subgenre (e.g. Roguelike Deckbuilder).", "Order tags by search relevance in Steamworks."],
-        donts: ["Don't include broad keywords like 'Indie' or 'Action' in your top 5 tags.", "Don't spam irrelevant tags."]
-      }
-    : {
-        title: "Tag Saturation (Under-optimized)",
-        why: `You have less than 12 tags. Steam needs at least 15 tags to construct recommendation metrics.`,
-        dos: ["Use the Steam Tag wizard to add subgenres, mechanical features, themes, and camera perspectives.", "Check competitor pages to steal relevant tags."],
-        donts: ["Don't publish with only broad tags (e.g. just 'Indie' or 'Adventure').", "Don't leave tags under 15."]
-      };
-
   const mediaRec = scores.shots.score >= 80 
     ? {
         title: "Screenshots & Media (Excellent)",
@@ -1260,14 +1070,7 @@ function renderAuditRecommendations(scores) {
         donts: ["Don't upload duplicate zones/biomes.", "Don't use raw editor screenshots with developer debug UI visible."]
       };
 
-  const brandRec = {
-    title: "Branding & Layout",
-    why: "Evaluates layout, capsule compatibility, and general consistency.",
-    dos: ["Extract dominant colors from your capsule and use them for header underlines/text highlights.", "Sync branding keywords between your trailer, capsules, and description text."],
-    donts: ["Don't use neon/saturated colors that contradict your main capsule art direction.", "Don't use pixelated fonts or mismatched logos."]
-  };
-
-  const recs = [descRec, tagRec, mediaRec, brandRec];
+  const recs = [descRec, mediaRec];
   
   const html = recs.map(r => `
     <div style="padding:1rem; background:var(--bg3); border-radius:8px; border-left:4px solid ${r.title.includes('Under-optimized') ? 'var(--danger)' : 'var(--primary)'}">
@@ -1305,7 +1108,7 @@ function updateVisibility() {
   }
 
   const metricCards = document.querySelectorAll('.metric-card');
-  const fallbackIcons = ['📝', '🏷️', '📸', '🎯'];
+  const fallbackIcons = ['📝', '📸'];
   metricCards.forEach((card, i) => {
     const labelEl = card.querySelector('.metric-label');
     const scoreEl = card.querySelector('.metric-score');
@@ -1356,7 +1159,7 @@ function updateVisibility() {
 // ══════════════════════════════════════════════════════════════════════════════
 function generateDescriptionTemplate() {
   const data = loadedGenreData[activeGenre];
-  if (!data || !data.blueprint) {
+  if (!data?.blueprint?.length) {
     showToast('⚠ No blueprint data available.');
     return;
   }
@@ -1517,80 +1320,20 @@ function generateStorePage() {
     return;
   }
 
-  // Show loading overlay
-  const overlay = document.getElementById('editor-loading-overlay');
-  const placeholder = document.getElementById('editor-placeholder');
-  const resultsWrap = document.getElementById('editor-results-wrap');
-  
-  overlay.style.display = 'flex';
-  placeholder.style.display = 'none';
-  resultsWrap.style.display = 'none';
-  
-  // Reset loading steps
-  const steps = ['step-1', 'step-2', 'step-3', 'step-4'];
-  steps.forEach(s => {
-    const el = document.getElementById(s);
-    el.className = 'step-item';
-  });
-
-  // Step 1: Competitor fetching simulation
-  setTimeout(() => {
-    document.getElementById('step-1').className = 'step-item active';
-    
-    // Step 2: Tone analysis simulation
-    setTimeout(() => {
-      document.getElementById('step-1').className = 'step-item done';
-      document.getElementById('step-2').className = 'step-item active';
-      
-      // Step 3: Structuring modules simulation
-      setTimeout(() => {
-        document.getElementById('step-2').className = 'step-item done';
-        document.getElementById('step-3').className = 'step-item active';
-        
-        // Step 4: Finalizing tags and reqs simulation
-        setTimeout(() => {
-          document.getElementById('step-3').className = 'step-item done';
-          document.getElementById('step-4').className = 'step-item active';
-          
-          // Complete and show results
-          setTimeout(() => {
-            document.getElementById('step-4').className = 'step-item done';
-            overlay.style.display = 'none';
-            resultsWrap.style.display = 'flex';
-            
-            // Generate the optimized text
-            buildOptimizedCopy(rawDraft, genre, tone, tags);
-          }, 400);
-        }, 600);
-      }, 700);
-    }, 650);
-  }, 300);
+  document.getElementById('editor-placeholder').style.display = 'none';
+  document.getElementById('editor-results-wrap').style.display = 'flex';
+  buildOptimizedCopy(rawDraft, genre, tone, tags);
 }
 
 function buildOptimizedCopy(draft, genre, tone, customTags) {
   // Simple smart draft parser: extract interesting looking words/short sentences
   const sentences = draft.split(/[.!?]+/).map(s => s.trim()).filter(s => s.length > 5);
-  const coreHookSentence = sentences[0] || "An exciting adventure awaits in this new indie game.";
+  const coreHookSentence = sentences[0] || "[FILL IN: one sentence that hooks the player]";
   
-  // Collect sandbox games to mention similar feel / references
-  const references = sandboxGames.map(g => g.name);
-  const referenceText = references.length 
-    ? `Influenced by the gameplay dynamics and mechanical depth of ${references.join(' and ')}.`
-    : `Designed as a modern evolution of classic ${genre} experiences.`;
+  const featureNames = customTags ? customTags.split(',').map(t => t.trim()).filter(Boolean) : [];
+  if (!featureNames.length) featureNames.push('[FILL IN: feature 1]', '[FILL IN: feature 2]', '[FILL IN: feature 3]');
+  const featureText = '[FILL IN: how your game delivers this]';
 
-  // Genre specific marketing features
-  const genreFeatures = {
-    horror: ["Visceral atmosphere and tense environment mapping.", "Psychological horror elements that twist player choices.", "Unpredictable sound design keeping you on edge."],
-    action: ["Fast-paced combat mechanics with customizable skills.", "Intense boss encounters testing reflexes and strategy.", "High-mobility exploration elements across vertical levels."],
-    rpg: ["Deep branching story paths where choice determines destiny.", "Expansive character progression and equipment crafting.", "Tactical combat systems layered with elemental synergies."],
-    strategy: ["Procedural campaigns requiring complex resource optimization.", "Modular base building and territory defense structures.", "Dynamic AI patterns that counter your tactical placement."],
-    puzzle: ["Mind-bending physics and spatial orientation mechanics.", "Satisfying difficulty curve designed for deep flow state.", "Minimalist aesthetic combined with soothing soundscapes."],
-    simulation: ["Accurate physics engine calculating authentic handling.", "Complex economics, scaling mechanics, and detailed telemetry.", "Sandbox customizability allowing complete creative control."],
-    adventure: ["Intriguing world-lore scattered through environmental logs.", "Charming puzzle-platforming elements hidden in secrets.", "Memorable cast of characters with interactive questlines."]
-  };
-
-  const selectedFeatures = genreFeatures[genre] || genreFeatures.action;
-  
   // Tone settings modifier
   const toneIntro = {
     dark: "Plunge into a cold, uncompromising world where danger waits behind every shadow.",
@@ -1603,35 +1346,23 @@ function buildOptimizedCopy(draft, genre, tone, customTags) {
   const introHook = toneIntro[tone] || toneIntro.cinematic;
 
   // Format short hook description (< 300 chars)
-  const shortHook = `${introHook} ${coreHookSentence.substring(0, 140)}${coreHookSentence.length > 140 ? '...' : ''} ${references.length ? 'For fans of ' + references[0] + '.' : ''}`.substring(0, 290);
+  const shortHook = `${introHook} ${coreHookSentence.substring(0, 140)}${coreHookSentence.length > 140 ? '...' : ''}`.substring(0, 290);
 
-  // System requirements benchmarks based on genre
-  const reqs = {
-    heavy: {
-      minOS: "Windows 10 64-bit", minCPU: "Intel Core i5-4460 or AMD FX-6300", minRAM: "8 GB RAM", minGPU: "NVIDIA GeForce GTX 760 or AMD Radeon R7 260x",
-      recOS: "Windows 10/11 64-bit", recCPU: "Intel Core i7-3770 or AMD FX-8350", recRAM: "16 GB RAM", recGPU: "NVIDIA GeForce GTX 1060 or AMD Radeon RX 480"
-    },
-    light: {
-      minOS: "Windows 7/10 64-bit", minCPU: "Dual Core 2.0 GHz", minRAM: "4 GB RAM", minGPU: "Intel HD 4000 or GeForce GT 710",
-      recOS: "Windows 10 64-bit", recCPU: "Quad Core 3.0 GHz", recRAM: "8 GB RAM", recGPU: "NVIDIA GeForce GTX 660 or AMD Radeon HD 7870"
-    }
-  };
-  const selectedReqClass = (genre === 'action' || genre === 'rpg' || genre === 'simulation') ? 'heavy' : 'light';
-  const systemReq = reqs[selectedReqClass];
+  const reqRows = ['OS', 'Processor', 'Memory', 'Graphics', 'Storage'].map(label => `${label}: [FILL IN]`);
 
   // 1. STEAM FORMAT (BBCode)
-  const steamBBAbout = `[h2]About This Game[/h2]\n${introHook}\n\n${coreHookSentence}. ${sentences.slice(1, 3).join('. ') + (sentences.length > 1 ? '.' : '')}\n\n${referenceText}\n\n[h2]Key Features[/h2]\n[list]\n${selectedFeatures.map(f => `[*] [b]${f.split(' ')[0]} ${f.split(' ')[1] || ''}[/b] - ${f.split(' ').slice(2).join(' ')}`).join('\n')}\n${customTags ? customTags.split(',').map(t => `[*] [b]${t.trim()}[/b] - Designed with optimized genre mechanics in mind.`).join('\n') : ''}\n[/list]`;
+  const steamBBAbout = `[h2]About This Game[/h2]\n${introHook}\n\n${coreHookSentence}. ${sentences.slice(1, 3).join('. ') + (sentences.length > 1 ? '.' : '')}\n\n[h2]Key Features[/h2]\n[list]\n${featureNames.map(f => `[*] [b]${f}[/b] - ${featureText}`).join('\n')}\n[/list]`;
 
-  const steamBBMinReq = `OS: ${systemReq.minOS}\nProcessor: ${systemReq.minCPU}\nMemory: ${systemReq.minRAM}\nGraphics: ${systemReq.minGPU}\nStorage: 2 GB available space`;
-  const steamBBRecReq = `OS: ${systemReq.recOS}\nProcessor: ${systemReq.recCPU}\nMemory: ${systemReq.recRAM}\nGraphics: ${systemReq.recGPU}\nStorage: 2 GB available space`;
+  const steamBBMinReq = reqRows.join('\n');
+  const steamBBRecReq = reqRows.join('\n');
 
   const steamFullBB = `${shortHook}\n\n=========================================\n\n${steamBBAbout}\n\n=========================================\n\n[b]MINIMUM REQUIREMENTS:[/b]\n${steamBBMinReq}\n\n[b]RECOMMENDED REQUIREMENTS:[/b]\n${steamBBRecReq}`;
 
   // 2. ITCH FORMAT (HTML)
-  const itchHTMLAbout = `<h2>About the Game</h2>\n<p><strong>${introHook}</strong></p>\n<p>${esc(coreHookSentence)}. ${esc(sentences.slice(1, 3).join('. ')) + (sentences.length > 1 ? '.' : '')}</p>\n<p><em>${esc(referenceText)}</em></p>\n<h2>Key Features</h2>\n<ul>\n${selectedFeatures.map(f => `<li><strong>${f.split(' ')[0]} ${f.split(' ')[1] || ''}</strong> - ${f.split(' ').slice(2).join(' ')}</li>`).join('\n')}\n${customTags ? customTags.split(',').map(t => `<li><strong>${esc(t.trim())}</strong> - Built for authentic indie game flow.</li>`).join('\n') : ''}\n</ul>`;
+  const itchHTMLAbout = `<h2>About the Game</h2>\n<p><strong>${introHook}</strong></p>\n<p>${esc(coreHookSentence)}. ${esc(sentences.slice(1, 3).join('. ')) + (sentences.length > 1 ? '.' : '')}</p>\n<h2>Key Features</h2>\n<ul>\n${featureNames.map(f => `<li><strong>${esc(f)}</strong> - ${featureText}</li>`).join('\n')}\n</ul>`;
   
-  const itchHTMLMinReq = `OS: ${systemReq.minOS}<br>Processor: ${systemReq.minCPU}<br>Memory: ${systemReq.minRAM}<br>Graphics: ${systemReq.minGPU}<br>Storage: 2 GB available space`;
-  const itchHTMLRecReq = `OS: ${systemReq.recOS}<br>Processor: ${systemReq.recCPU}<br>Memory: ${systemReq.recRAM}<br>Graphics: ${systemReq.recGPU}<br>Storage: 2 GB available space`;
+  const itchHTMLMinReq = reqRows.join('<br>');
+  const itchHTMLRecReq = reqRows.join('<br>');
 
   const itchFullHTML = `Tagline: ${shortHook}\n\n=========================================\n\n${itchHTMLAbout}\n\n=========================================\n\n<strong>MINIMUM REQUIREMENTS:</strong><br>${itchHTMLMinReq}\n\n<strong>RECOMMENDED REQUIREMENTS:</strong><br>${itchHTMLRecReq}`;
 

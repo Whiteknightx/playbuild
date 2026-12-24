@@ -74,7 +74,7 @@
     <div class="panel" style="max-width:800px; margin: 0 auto 3rem auto; padding: 2rem; position: relative; z-index: 20;">
       <div class="panel-title"><span class="dot purple"></span> STEP 1: DEFINE YOUR REFERENCE SANDBOX</div>
       <p style="font-size:0.9rem; color:var(--text-dim); margin-bottom:1.5rem;">
-        Before auditing your game, select your genre and add competitor/reference games. This establishes a custom baseline (average description length, tags, and capsule colors) for direct comparison.
+        Before auditing your game, select your genre and add competitor/reference games. This establishes a custom baseline (average description length, screenshot count and capsule colors) for direct comparison.
       </p>
       
       <div class="sandbox-controls" style="display:flex; flex-direction:column; gap:1.2rem;">
@@ -122,7 +122,7 @@
       <div class="feature-card" onclick="switchTab('capsule')">
         <div class="feature-icon purple">🎨</div>
         <h3>Capsule Analyzer</h3>
-        <p>Upload your Steam capsule art and receive an AI-powered analysis of logo readability, composition, genre clarity, and shelf visibility.</p>
+        <p>Upload your Steam capsule art and receive a browser-based estimate of logo readability, composition, genre clarity, and shelf visibility.</p>
         <span class="feature-tag ready">Ready</span>
       </div>
 
@@ -136,14 +136,14 @@
       <div class="feature-card" onclick="switchTab('page-analyzer')">
         <div class="feature-icon green">🌐</div>
         <h3>Store Auditors</h3>
-        <p>Paste your Steam URL and receive an audit of your description, tags, screenshots, and branding.</p>
+        <p>Paste your Steam URL and receive an audit of your description length and screenshot count.</p>
         <span class="feature-tag ready">Ready</span>
       </div>
 
       <div class="feature-card" onclick="switchTab('research')">
         <div class="feature-icon purple">🧬</div>
         <h3>Research & Blueprints</h3>
-        <p>Research your genre, analyze competitors, and build a structural blueprint for your Steam description page.</p>
+        <p>Research your genre, analyze competitors, and see a suggested structure for your Steam description page.</p>
         <span class="feature-tag ready">Ready</span>
       </div>
 
@@ -167,7 +167,7 @@
   <div class="section" id="sec-capsule">
     <div class="section-hero">
       <h2>🎨 Capsule Analyzer</h2>
-      <p>Upload your Steam capsule (460×215 or similar) to receive an AI-powered analysis with actionable improvements.</p>
+      <p>Upload your Steam capsule (460×215 or similar) for a rough estimate from colour and contrast checks run in your browser.</p>
     </div>
 
     <div class="analyzer-layout">
@@ -247,48 +247,24 @@
           <div class="metric-label" style="font-size:0.85rem">Description Length</div>
           <div style="display:flex; justify-content:space-between; align-items:baseline; margin:0.2rem 0;">
             <div class="metric-score neutral" id="score-desc">—</div>
-            <div style="font-size:0.7rem; color:var(--text-dim);">Global: <span id="global-desc">—</span> | Sandbox: <span id="sandbox-desc">—</span></div>
+            <div style="font-size:0.7rem; color:var(--text-dim);">Guide: <span id="global-desc">—</span> | Sandbox: <span id="sandbox-desc">—</span></div>
           </div>
-          <div style="font-size:0.6rem; color:var(--text-dim); margin-bottom:0.1rem;">GLOBAL BENCHMARK</div>
+          <div style="font-size:0.6rem; color:var(--text-dim); margin-bottom:0.1rem;">RULE OF THUMB</div>
           <div class="metric-bar"><div class="metric-bar-fill global-fill" id="fill-global-desc" style="width:0%"></div></div>
           <div style="font-size:0.6rem; color:var(--accent); margin:0.3rem 0 0.1rem 0;">SANDBOX BENCHMARK</div>
           <div class="metric-bar" style="border-color:var(--accent-muted)"><div class="metric-bar-fill sandbox-fill" id="fill-sandbox-desc" style="width:0%; background:var(--accent)"></div></div>
         </div>
 
         <div class="metric-card" style="display:flex; flex-direction:column; gap:0.4rem;">
-          <div class="metric-label" style="font-size:0.85rem">Tag Saturation</div>
-          <div style="display:flex; justify-content:space-between; align-items:baseline; margin:0.2rem 0;">
-            <div class="metric-score neutral" id="score-tags">—</div>
-            <div style="font-size:0.7rem; color:var(--text-dim);">Global: <span id="global-tags">—</span> | Sandbox: <span id="sandbox-tags">—</span></div>
-          </div>
-          <div style="font-size:0.6rem; color:var(--text-dim); margin-bottom:0.1rem;">GLOBAL BENCHMARK</div>
-          <div class="metric-bar"><div class="metric-bar-fill global-fill" id="fill-global-tags" style="width:0%"></div></div>
-          <div style="font-size:0.6rem; color:var(--accent); margin:0.3rem 0 0.1rem 0;">SANDBOX BENCHMARK</div>
-          <div class="metric-bar" style="border-color:var(--accent-muted)"><div class="metric-bar-fill sandbox-fill" id="fill-sandbox-tags" style="width:0%; background:var(--accent)"></div></div>
-        </div>
-
-        <div class="metric-card" style="display:flex; flex-direction:column; gap:0.4rem;">
           <div class="metric-label" style="font-size:0.85rem">Screenshots & Media</div>
           <div style="display:flex; justify-content:space-between; align-items:baseline; margin:0.2rem 0;">
             <div class="metric-score neutral" id="score-shots">—</div>
-            <div style="font-size:0.7rem; color:var(--text-dim);">Global: <span id="global-shots">—</span> | Sandbox: <span id="sandbox-shots">—</span></div>
+            <div style="font-size:0.7rem; color:var(--text-dim);">Guide: <span id="global-shots">—</span> | Sandbox: <span id="sandbox-shots">—</span></div>
           </div>
-          <div style="font-size:0.6rem; color:var(--text-dim); margin-bottom:0.1rem;">GLOBAL BENCHMARK</div>
+          <div style="font-size:0.6rem; color:var(--text-dim); margin-bottom:0.1rem;">RULE OF THUMB</div>
           <div class="metric-bar"><div class="metric-bar-fill global-fill" id="fill-global-shots" style="width:0%"></div></div>
           <div style="font-size:0.6rem; color:var(--accent); margin:0.3rem 0 0.1rem 0;">SANDBOX BENCHMARK</div>
           <div class="metric-bar" style="border-color:var(--accent-muted)"><div class="metric-bar-fill sandbox-fill" id="fill-sandbox-shots" style="width:0%; background:var(--accent)"></div></div>
-        </div>
-
-        <div class="metric-card" style="display:flex; flex-direction:column; gap:0.4rem;">
-          <div class="metric-label" style="font-size:0.85rem">Branding & Layout</div>
-          <div style="display:flex; justify-content:space-between; align-items:baseline; margin:0.2rem 0;">
-            <div class="metric-score neutral" id="score-brand">—</div>
-            <div style="font-size:0.7rem; color:var(--text-dim);">Global: <span id="global-brand">—</span> | Sandbox: <span id="sandbox-brand">—</span></div>
-          </div>
-          <div style="font-size:0.6rem; color:var(--text-dim); margin-bottom:0.1rem;">GLOBAL BENCHMARK</div>
-          <div class="metric-bar"><div class="metric-bar-fill global-fill" id="fill-global-brand" style="width:0%"></div></div>
-          <div style="font-size:0.6rem; color:var(--accent); margin:0.3rem 0 0.1rem 0;">SANDBOX BENCHMARK</div>
-          <div class="metric-bar" style="border-color:var(--accent-muted)"><div class="metric-bar-fill sandbox-fill" id="fill-sandbox-brand" style="width:0%; background:var(--accent)"></div></div>
         </div>
 
       </div>
@@ -308,7 +284,7 @@
   <div class="section" id="sec-research">
     <div class="section-hero">
       <h2>🧬 Research & Market Blueprints</h2>
-      <p>Analyze structural patterns and description flow structures of successful competitor Steam pages.</p>
+      <p>A suggested description structure for your genre. This is general guidance, not measured from other pages.</p>
     </div>
 
     <div class="shelf-controls" style="padding-bottom: 0.5rem;">
@@ -417,13 +393,6 @@
         </div>
       </div>
       <div class="vis-metric">
-        <div class="vis-metric-icon">🏷️</div>
-        <div class="vis-metric-info">
-          <div class="vis-metric-name">Tags</div>
-          <div class="vis-metric-score" style="color:var(--text-dim)">—</div>
-        </div>
-      </div>
-      <div class="vis-metric">
         <div class="vis-metric-icon">📸</div>
         <div class="vis-metric-info">
           <div class="vis-metric-name">Screenshots</div>
@@ -447,7 +416,7 @@
   <div class="section" id="sec-editor">
     <div class="section-hero">
       <h2>✍️ Description Editor & Generator</h2>
-      <p>Convert your raw game description and tags into a highly optimized, high-converting store page structure customized for Steam or Itch.io.</p>
+      <p>Convert your raw game description and tags into a store page draft for Steam or Itch.io. Fill in every [FILL IN] with facts about your game.</p>
     </div>
 
     <div class="editor-layout">
@@ -510,7 +479,7 @@
         </div>
 
         <button class="btn btn-primary" onclick="generateStorePage()" style="width:100%; justify-content:center; padding:0.9rem;">
-          ⚙️ Generate Optimized Description
+          ⚙️ Generate Description Draft
         </button>
       </div>
 
@@ -518,18 +487,6 @@
       <div class="panel" style="animation-delay:0.1s; position:relative; min-height:400px; display:flex; flex-direction:column;">
         <div class="panel-title" style="margin-bottom:0.5rem;"><span class="dot green"></span> STORE PAGE BLUEPRINT</div>
 
-        <!-- Generation Loading Stepper -->
-        <div id="editor-loading-overlay" class="editor-loading-overlay" style="display:none;">
-          <div class="spinner-container">
-            <div class="loading-spinner"></div>
-          </div>
-          <div class="stepper-wrap">
-            <div class="step-item" id="step-1">🔍 Fetching competitor blueprints...</div>
-            <div class="step-item" id="step-2">🎭 Analyzing semantic tone and hooks...</div>
-            <div class="step-item" id="step-3">⚙️ Structuring store page modules...</div>
-            <div class="step-item" id="step-4">✨ Adding platform tags & reqs...</div>
-          </div>
-        </div>
 
         <!-- Initial Placeholder State -->
         <div id="editor-placeholder" class="empty-state" style="margin:auto 0;">

@@ -2,6 +2,7 @@ import os
 import re
 import sys
 import json
+from datetime import datetime, timezone
 import time
 import requests
 from io import BytesIO
@@ -284,6 +285,7 @@ def main():
             
         genre_payload = {
             "genre_id": key,
+            "generated_at": datetime.now(timezone.utc).isoformat(),
             "genre_name": info["name"],
             "games": scraped_games,
             "blueprint": blueprint_data["blueprint"],
