@@ -3,6 +3,102 @@
   "genre_name": "Puzzle",
   "games": [
     {
+      "app_id": 990080,
+      "name": "Hogwarts Legacy",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/990080/header.jpg",
+      "dominant_colors": [
+        "#4e5a59",
+        "#9d9b8d",
+        "#d1ccb7"
+      ],
+      "tags": [
+        "Magic",
+        "Open World",
+        "Fantasy",
+        "Singleplayer",
+        "Adventure",
+        "RPG",
+        "Character Customization",
+        "Exploration",
+        "Story Rich",
+        "Third Person",
+        "Action-Adventure",
+        "Atmospheric",
+        "Action RPG",
+        "Action",
+        "Combat",
+        "Choices Matter",
+        "Puzzle",
+        "Great Soundtrack",
+        "Dark",
+        "Family Friendly"
+      ]
+    },
+    {
+      "app_id": 1478500,
+      "name": "Big Walk",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1478500/header.jpg",
+      "dominant_colors": [
+        "#655146",
+        "#9f9383",
+        "#cbcdbe"
+      ],
+      "tags": [
+        "Co-op Campaign",
+        "Puzzle",
+        "Exploration",
+        "Open World",
+        "Multiplayer",
+        "Adventure",
+        "Relaxing",
+        "Funny",
+        "First-Person",
+        "Casual",
+        "Atmospheric",
+        "Sandbox",
+        "Immersive Sim",
+        "Nature",
+        "Nonlinear",
+        "Colorful",
+        "Dialogue Heavy",
+        "Investigation",
+        "Mystery",
+        "Physics"
+      ]
+    },
+    {
+      "app_id": 668580,
+      "name": "Atomic Heart",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/668580/header.jpg",
+      "dominant_colors": [
+        "#3b3232",
+        "#e6e8e7",
+        "#cfcfcd"
+      ],
+      "tags": [
+        "Adventure",
+        "Sexual Content",
+        "FPS",
+        "Action",
+        "Open World",
+        "Singleplayer",
+        "Action-Adventure",
+        "Horror",
+        "Shooter",
+        "Sci-fi",
+        "Puzzle",
+        "First-Person",
+        "Alternate History",
+        "Cyberpunk",
+        "RPG",
+        "Mystery",
+        "Robots",
+        "Atmospheric",
+        "Exploration",
+        "Gore"
+      ]
+    },
+    {
       "app_id": 1659040,
       "name": "HITMAN World of Assassination",
       "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1659040/header.jpg",
@@ -20,50 +116,18 @@
         "Sandbox",
         "Multiplayer",
         "Violent",
-        "Shooter",
         "Third Person",
+        "Shooter",
         "Third-Person Shooter",
         "Open World",
-        "Realistic",
         "Puzzle",
+        "Realistic",
         "Adventure",
-        "Cinematic",
         "Gore",
+        "Cinematic",
         "Immersive Sim",
         "Funny",
         "Capitalism"
-      ]
-    },
-    {
-      "app_id": 4197610,
-      "name": "Librarian: Tidy Up the Arcane Library!",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4197610/header.jpg",
-      "dominant_colors": [
-        "#0c0c1d",
-        "#8b5cf6",
-        "#f59e0b"
-      ],
-      "tags": [
-        "Relaxing",
-        "Collectathon",
-        "Organizing",
-        "Artificial Intelligence",
-        "Puzzle",
-        "Hidden Object",
-        "Casual",
-        "Simulation",
-        "Singleplayer",
-        "3D",
-        "Magic",
-        "Fantasy",
-        "Immersive Sim",
-        "Funny",
-        "Atmospheric",
-        "Realistic",
-        "Tactical",
-        "Indie",
-        "Score Attack",
-        "Memes"
       ]
     },
     {
@@ -99,163 +163,35 @@
       ]
     },
     {
-      "app_id": 2995920,
-      "name": "It Takes Two Friend's Pass",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2995920/header.jpg",
+      "app_id": 2129530,
+      "name": "REANIMAL",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2129530/header.jpg",
       "dominant_colors": [
-        "#522727",
-        "#e4cea1",
-        "#957c68"
+        "#19496b",
+        "#2f273e",
+        "#1f5b7b"
       ],
       "tags": [
-        "Co-op",
-        "Multiplayer",
-        "Split Screen",
-        "Local Co-Op",
-        "Online Co-Op",
-        "Puzzle",
-        "Adventure",
-        "Story Rich",
-        "Co-op Campaign",
-        "Local Multiplayer",
-        "Puzzle Platformer",
-        "Action-Adventure",
-        "3D Platformer",
-        "Emotional",
-        "Platformer",
-        "Action",
-        "Exploration",
-        "Atmospheric",
-        "Minigames",
-        "Female Protagonist"
-      ]
-    },
-    {
-      "app_id": 2141730,
-      "name": "Backrooms: Escape Together",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2141730/header.jpg",
-      "dominant_colors": [
-        "#413209",
-        "#836d1e",
-        "#c4b75b"
-      ],
-      "tags": [
-        "Multiplayer",
         "Horror",
-        "Online Co-Op",
-        "Psychological Horror",
-        "Survival Horror",
         "Co-op",
-        "Atmospheric",
-        "First-Person",
-        "Realistic",
-        "Early Access",
-        "Exploration",
-        "Procedural Generation",
         "Adventure",
-        "Puzzle",
-        "Casual",
-        "Action",
-        "3D",
-        "Singleplayer",
-        "Action-Adventure",
-        "Sci-fi"
-      ]
-    },
-    {
-      "app_id": 1659420,
-      "name": "UNCHARTED\u2122: Legacy of Thieves Collection",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1659420/header.jpg",
-      "dominant_colors": [
-        "#243341",
-        "#1b242f",
-        "#586573"
-      ],
-      "tags": [
-        "Adventure",
-        "Story Rich",
-        "Action-Adventure",
-        "Singleplayer",
         "Multiplayer",
-        "Third Person",
+        "Atmospheric",
+        "Local Co-Op",
+        "Dark",
         "Puzzle",
-        "Third-Person Shooter",
-        "Action",
-        "Exploration",
-        "Shooter",
-        "Parkour",
+        "3D",
+        "Online Co-Op",
+        "Third Person",
         "Cinematic",
+        "Local Multiplayer",
+        "Exploration",
+        "Surreal",
         "Controller",
         "Stealth",
-        "Atmospheric",
-        "Female Protagonist",
-        "Combat",
-        "Funny",
-        "Platformer"
-      ]
-    },
-    {
-      "app_id": 1289670,
-      "name": "EA Play",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1289670/header.jpg",
-      "dominant_colors": [
-        "#261731",
-        "#754a4f",
-        "#93a18b"
-      ],
-      "tags": [
-        "Sports",
-        "Shooter",
-        "Multiplayer",
-        "RTS",
-        "Puzzle",
-        "Simulation",
-        "Racing",
-        "Action-Adventure",
-        "Adventure",
-        "Strategy",
-        "Family Friendly",
-        "Action",
-        "Co-op",
-        "RPG",
-        "Story Rich",
-        "Casual",
-        "Competitive",
-        "PvP",
-        "Early Access",
-        "Battle Royale"
-      ]
-    },
-    {
-      "app_id": 990080,
-      "name": "Hogwarts Legacy",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/990080/header.jpg",
-      "dominant_colors": [
-        "#4e5a59",
-        "#9d9b8d",
-        "#d1ccb7"
-      ],
-      "tags": [
-        "Magic",
-        "Open World",
-        "Fantasy",
-        "Singleplayer",
-        "Adventure",
-        "RPG",
-        "Character Customization",
-        "Exploration",
-        "Story Rich",
-        "Third Person",
-        "Action-Adventure",
-        "Atmospheric",
-        "Action RPG",
-        "Action",
-        "Combat",
-        "Choices Matter",
-        "Puzzle",
-        "Great Soundtrack",
-        "Dark",
-        "Family Friendly"
+        "Stylized",
+        "Mystery",
+        "Singleplayer"
       ]
     },
     {
@@ -279,8 +215,8 @@
         "Open World",
         "Singleplayer",
         "Indie",
-        "Sci-fi",
         "Horror",
+        "Sci-fi",
         "First-Person",
         "Beautiful",
         "Psychological Horror",
@@ -291,67 +227,131 @@
       ]
     },
     {
-      "app_id": 2129530,
-      "name": "REANIMAL",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2129530/header.jpg",
+      "app_id": 4656000,
+      "name": "BOMBANANA!",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4656000/header.jpg",
       "dominant_colors": [
-        "#19496b",
-        "#2f273e",
-        "#1f5b7b"
+        "#0c0c1d",
+        "#8b5cf6",
+        "#f59e0b"
       ],
       "tags": [
-        "Horror",
-        "Co-op",
-        "Adventure",
-        "Atmospheric",
         "Multiplayer",
-        "Dark",
-        "Local Co-Op",
-        "Puzzle",
-        "3D",
-        "Third Person",
         "Online Co-Op",
-        "Cinematic",
-        "Local Multiplayer",
-        "Exploration",
-        "Surreal",
-        "Controller",
-        "Stealth",
+        "Team-Based",
+        "Puzzle",
+        "Party Game",
+        "Comedy",
+        "Casual",
+        "Funny",
+        "Time Management",
+        "Indie",
+        "Co-op",
+        "3D",
+        "First-Person",
+        "Cute",
+        "Colorful",
+        "Choices Matter",
+        "Family Friendly",
+        "Dialogue Heavy",
         "Stylized",
-        "Mystery",
-        "Singleplayer"
+        "VR"
       ]
     },
     {
-      "app_id": 2677660,
-      "name": "Indiana Jones and the Great Circle",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2677660/header.jpg",
+      "app_id": 3224600,
+      "name": "Am I Nima",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3224600/header.jpg",
       "dominant_colors": [
-        "#a25816",
-        "#cc8b2f",
-        "#e4b659"
+        "#06080a",
+        "#112729",
+        "#6f3a22"
       ],
       "tags": [
-        "Action-Adventure",
-        "First-Person",
-        "Story Rich",
+        "Psychological Horror",
+        "Visual Novel",
+        "Hand-drawn",
+        "Interactive Fiction",
+        "Choose Your Own Adventure",
+        "Female Protagonist",
+        "Point & Click",
         "Puzzle",
-        "Singleplayer",
-        "Adventure",
+        "2D",
+        "Horror",
+        "Choices Matter",
+        "Transhumanism",
+        "Multiple Endings",
+        "Story Rich",
+        "Dialogue Heavy",
         "Exploration",
-        "Historical",
-        "Stealth",
-        "Open World",
-        "Action",
-        "World War II",
-        "Investigation",
-        "3D Platformer",
-        "Realistic",
+        "Stylized",
+        "Atmospheric",
+        "Adventure",
+        "Indie"
+      ]
+    },
+    {
+      "app_id": 5228920,
+      "name": "Brick by Brick: Tidy Up the Small Town!",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5228920/header.jpg",
+      "dominant_colors": [
+        "#0c0c1d",
+        "#8b5cf6",
+        "#f59e0b"
+      ],
+      "tags": [
+        "Casual",
+        "Simulation",
+        "Incremental",
+        "Online Co-Op",
+        "Organizing",
+        "Collectathon",
+        "Relaxing",
+        "Cleaning",
+        "Multiplayer",
+        "Co-op",
         "3D",
-        "Immersive Sim",
-        "Platformer",
-        "Political",
-        "Politics"
+        "First-Person",
+        "Singleplayer",
+        "Building",
+        "Management",
+        "Cozy",
+        "Artificial Intelligence",
+        "Indie",
+        "Puzzle",
+        "Cartoon"
+      ]
+    },
+    {
+      "app_id": 1551980,
+      "name": "Clive Barker's Hellraiser: Revival",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1551980/header.jpg",
+      "dominant_colors": [
+        "#1f1923",
+        "#212837",
+        "#3a475e"
+      ],
+      "tags": [
+        "Gore",
+        "Sexual Content",
+        "Nudity",
+        "Horror",
+        "Action",
+        "Atmospheric",
+        "First-Person",
+        "Violent",
+        "Dark",
+        "Psychological Horror",
+        "Adventure",
+        "Survival Horror",
+        "Demons",
+        "Singleplayer",
+        "Puzzle",
+        "Story Rich",
+        "Surreal",
+        "Survival",
+        "FPS",
+        "Walking Simulator"
       ]
     },
     {
@@ -370,20 +370,116 @@
         "Singleplayer",
         "VR",
         "Gore",
-        "Atmospheric",
         "Zombies",
+        "Atmospheric",
         "Psychological Horror",
         "Action",
         "Violent",
         "Survival",
         "Puzzle",
-        "Multiplayer",
         "Story Rich",
+        "Multiplayer",
         "Adventure",
         "FPS",
         "Exploration",
         "Shooter",
         "Classic"
+      ]
+    },
+    {
+      "app_id": 1569580,
+      "name": "Blue Prince",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1569580/header.jpg",
+      "dominant_colors": [
+        "#12243a",
+        "#183952",
+        "#3c657f"
+      ],
+      "tags": [
+        "Puzzle",
+        "Mystery",
+        "Exploration",
+        "Investigation",
+        "Roguelite",
+        "Singleplayer",
+        "Story Rich",
+        "First-Person",
+        "Indie",
+        "Adventure",
+        "Atmospheric",
+        "Roguelike",
+        "Escape Room",
+        "3D",
+        "Strategy",
+        "Nonlinear",
+        "Simulation",
+        "Stylized",
+        "Replay Value",
+        "Level Editor"
+      ]
+    },
+    {
+      "app_id": 1190000,
+      "name": "Car Mechanic Simulator 2021",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1190000/header.jpg",
+      "dominant_colors": [
+        "#362a25",
+        "#6b5c48",
+        "#c1a25a"
+      ],
+      "tags": [
+        "Simulation",
+        "Automobile Sim",
+        "Realistic",
+        "Sandbox",
+        "Moddable",
+        "Driving",
+        "Singleplayer",
+        "Racing",
+        "3D",
+        "Co-op",
+        "Education",
+        "First-Person",
+        "Puzzle",
+        "Immersive Sim",
+        "Open World",
+        "VR",
+        "Atmospheric",
+        "Adventure",
+        "Minigames",
+        "Indie"
+      ]
+    },
+    {
+      "app_id": 4824220,
+      "name": "Meltdown Crew",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4824220/header.jpg",
+      "dominant_colors": [
+        "#0c0c1d",
+        "#8b5cf6",
+        "#f59e0b"
+      ],
+      "tags": [
+        "Multiplayer",
+        "Online Co-Op",
+        "Simulation",
+        "Physics",
+        "3D",
+        "Funny",
+        "Puzzle",
+        "Action",
+        "Job Simulator",
+        "Strategy",
+        "Party Game",
+        "Roguelite",
+        "Time Management",
+        "First-Person",
+        "Exploration",
+        "Singleplayer",
+        "Stylized",
+        "Resource Management",
+        "1980s",
+        "Comedy"
       ]
     },
     {
@@ -399,10 +495,10 @@
         "Cats",
         "Adventure",
         "Atmospheric",
-        "Cyberpunk",
         "Singleplayer",
-        "Cute",
+        "Cyberpunk",
         "Exploration",
+        "Cute",
         "Robots",
         "Puzzle",
         "Beautiful",
@@ -419,35 +515,195 @@
       ]
     },
     {
-      "app_id": 752590,
-      "name": "A Plague Tale: Innocence",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/752590/header.jpg",
+      "app_id": 1289670,
+      "name": "EA Play",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1289670/header.jpg",
       "dominant_colors": [
-        "#ffffff",
-        "#8e8f91",
-        "#fefdfc"
+        "#261731",
+        "#754a4f",
+        "#93a18b"
       ],
       "tags": [
-        "Story Rich",
-        "Adventure",
-        "Stealth",
-        "Female Protagonist",
-        "Medieval",
-        "Atmospheric",
-        "Singleplayer",
-        "Third Person",
-        "Action",
-        "Dark",
-        "Horror",
-        "Historical",
-        "Great Soundtrack",
-        "Emotional",
-        "Violent",
-        "Survival",
+        "Sports",
+        "Shooter",
+        "Multiplayer",
+        "RTS",
+        "Racing",
+        "Simulation",
         "Puzzle",
-        "Dark Fantasy",
-        "Post-apocalyptic",
-        "Walking Simulator"
+        "Adventure",
+        "Strategy",
+        "Action-Adventure",
+        "Family Friendly",
+        "Action",
+        "Co-op",
+        "RPG",
+        "Story Rich",
+        "Casual",
+        "Competitive",
+        "PvP",
+        "Early Access",
+        "Battle Royale"
+      ]
+    },
+    {
+      "app_id": 1167630,
+      "name": "Teardown",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1167630/header.jpg",
+      "dominant_colors": [
+        "#322c2b",
+        "#6c6666",
+        "#9c9d9c"
+      ],
+      "tags": [
+        "Destruction",
+        "Physics",
+        "Sandbox",
+        "Voxel",
+        "Multiplayer",
+        "Heist",
+        "Singleplayer",
+        "First-Person",
+        "Indie",
+        "Replay Value",
+        "Co-op",
+        "Mod",
+        "3D",
+        "Co-op Campaign",
+        "Simulation",
+        "Action",
+        "Driving",
+        "Realistic",
+        "Puzzle",
+        "Racing"
+      ]
+    },
+    {
+      "app_id": 2495100,
+      "name": "Hello Kitty Island Adventure",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2495100/header.jpg",
+      "dominant_colors": [
+        "#78768a",
+        "#f9e6da",
+        "#b6d1c6"
+      ],
+      "tags": [
+        "Cozy",
+        "Open World",
+        "Cute",
+        "Adventure",
+        "Simulation",
+        "Life Sim",
+        "Exploration",
+        "Casual",
+        "Colorful",
+        "Relaxing",
+        "Family Friendly",
+        "Crafting",
+        "Cooking",
+        "Story Rich",
+        "Immersive Sim",
+        "Multiplayer",
+        "Action",
+        "Puzzle",
+        "3D",
+        "Isometric"
+      ]
+    },
+    {
+      "app_id": 3687090,
+      "name": "Dice Hoarder",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3687090/header.jpg",
+      "dominant_colors": [
+        "#0c0c1d",
+        "#8b5cf6",
+        "#f59e0b"
+      ],
+      "tags": [
+        "Casual",
+        "Organizing",
+        "Relaxing",
+        "Collectathon",
+        "Cozy",
+        "Puzzle",
+        "Hidden Object",
+        "3D",
+        "First-Person",
+        "Fantasy",
+        "Indie",
+        "Stylized",
+        "Atmospheric",
+        "Dice",
+        "Resource Management",
+        "Singleplayer",
+        "Controller",
+        "Medieval",
+        "Cleaning",
+        "Physics"
+      ]
+    },
+    {
+      "app_id": 641990,
+      "name": "The Escapists 2",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/641990/header.jpg",
+      "dominant_colors": [
+        "#5d291a",
+        "#a76534",
+        "#ceb88c"
+      ],
+      "tags": [
+        "Multiplayer",
+        "Strategy",
+        "Pixel Graphics",
+        "Online Co-Op",
+        "Co-op",
+        "2D",
+        "Local Co-Op",
+        "Crafting",
+        "Singleplayer",
+        "Simulation",
+        "Indie",
+        "Sandbox",
+        "Stealth",
+        "Split Screen",
+        "Character Customization",
+        "Puzzle",
+        "Funny",
+        "Open World",
+        "Action",
+        "Difficult"
+      ]
+    },
+    {
+      "app_id": 787480,
+      "name": "Phoenix Wright: Ace Attorney Trilogy",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/787480/header.jpg",
+      "dominant_colors": [
+        "#70666f",
+        "#d7d5d6",
+        "#f5f5f4"
+      ],
+      "tags": [
+        "Detective",
+        "Visual Novel",
+        "Story Rich",
+        "Mystery",
+        "Great Soundtrack",
+        "Anime",
+        "Singleplayer",
+        "Crime",
+        "Puzzle",
+        "Adventure",
+        "Point & Click",
+        "Funny",
+        "Classic",
+        "Comedy",
+        "2D",
+        "Dialogue Heavy",
+        "Memes",
+        "Dynamic Narration",
+        "Casual",
+        "LGBTQ+"
       ]
     },
     {
@@ -483,323 +739,67 @@
       ]
     },
     {
-      "app_id": 208650,
-      "name": "Batman\u2122: Arkham Knight",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/208650/header.jpg",
+      "app_id": 3161310,
+      "name": "Hela: of Mice &amp; Magic",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3161310/header.jpg",
       "dominant_colors": [
-        "#0c0c1d",
-        "#8b5cf6",
-        "#f59e0b"
+        "#a39266",
+        "#62533b",
+        "#d6d0ac"
       ],
       "tags": [
-        "Action",
-        "Open World",
-        "Superhero",
-        "Stealth",
-        "Singleplayer",
-        "Third Person",
         "Adventure",
-        "Detective",
-        "Story Rich",
-        "Fighting",
-        "Atmospheric",
-        "Dark",
-        "Comic Book",
-        "Beat 'em up",
-        "Puzzle",
-        "Horror",
-        "Sandbox",
-        "Epic",
-        "Strategy",
-        "Multiplayer"
-      ]
-    },
-    {
-      "app_id": 1167630,
-      "name": "Teardown",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1167630/header.jpg",
-      "dominant_colors": [
-        "#322c2b",
-        "#6c6666",
-        "#9c9d9c"
-      ],
-      "tags": [
-        "Destruction",
-        "Physics",
-        "Sandbox",
-        "Voxel",
-        "Multiplayer",
-        "Heist",
-        "Singleplayer",
-        "Indie",
-        "First-Person",
-        "Replay Value",
         "Co-op",
-        "Co-op Campaign",
-        "Mod",
-        "3D",
-        "Simulation",
-        "Action",
-        "Driving",
-        "Realistic",
-        "Online Co-Op",
-        "Puzzle"
-      ]
-    },
-    {
-      "app_id": 477160,
-      "name": "Human Fall Flat",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/477160/header.jpg",
-      "dominant_colors": [
-        "#594539",
-        "#8c9188",
-        "#b5c8c8"
-      ],
-      "tags": [
-        "Co-op",
-        "Funny",
-        "Puzzle",
-        "Multiplayer",
-        "Adventure",
-        "Physics",
-        "Sandbox",
-        "Puzzle Platformer",
-        "Open World",
-        "Action",
-        "Local Co-Op",
-        "Indie",
-        "Local Multiplayer",
-        "Comedy",
-        "Parkour",
-        "Casual",
-        "Split Screen",
-        "Singleplayer",
-        "3D Platformer",
-        "Simulation"
-      ]
-    },
-    {
-      "app_id": 4128580,
-      "name": "BidKing",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4128580/header.jpg",
-      "dominant_colors": [
-        "#0c0c1d",
-        "#8b5cf6",
-        "#f59e0b"
-      ],
-      "tags": [
-        "Strategy",
-        "Casual",
-        "Simulation",
-        "MOBA",
-        "Life Sim",
-        "Massively Multiplayer",
-        "Shop Keeper",
-        "Trivia",
-        "Puzzle",
         "Exploration",
-        "2D",
-        "Trading",
-        "Multiplayer",
-        "Resource Management",
-        "Solitaire",
-        "Realistic",
-        "Artificial Intelligence",
-        "Loot",
-        "Stylized",
-        "Military"
-      ]
-    },
-    {
-      "app_id": 953490,
-      "name": "CARRION",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/953490/header.jpg",
-      "dominant_colors": [
-        "#1d0817",
-        "#411728",
-        "#97575d"
-      ],
-      "tags": [
-        "Gore",
-        "Villain Protagonist",
-        "Pixel Graphics",
-        "Metroidvania",
-        "Action",
-        "Horror",
-        "Indie",
-        "Violent",
-        "2D",
-        "Singleplayer",
-        "Adventure",
-        "Puzzle",
-        "Physics",
-        "Lovecraftian",
-        "Sci-fi",
-        "Atmospheric",
-        "Platformer",
-        "Great Soundtrack",
-        "Stealth",
-        "Cute"
-      ]
-    },
-    {
-      "app_id": 1569580,
-      "name": "Blue Prince",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1569580/header.jpg",
-      "dominant_colors": [
-        "#12243a",
-        "#183952",
-        "#3c657f"
-      ],
-      "tags": [
-        "Puzzle",
-        "Mystery",
-        "Exploration",
-        "Investigation",
-        "Roguelite",
-        "Singleplayer",
-        "Story Rich",
-        "First-Person",
-        "Indie",
-        "Adventure",
-        "Atmospheric",
-        "Roguelike",
-        "Escape Room",
-        "3D",
-        "Strategy",
-        "Simulation",
-        "Nonlinear",
-        "Stylized",
-        "Replay Value",
-        "Level Editor"
-      ]
-    },
-    {
-      "app_id": 3326230,
-      "name": "Hozy",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3326230/header.jpg",
-      "dominant_colors": [
-        "#504f4d",
-        "#f2f2f2",
-        "#979695"
-      ],
-      "tags": [
-        "Relaxing",
-        "Cozy",
-        "Casual",
-        "Sandbox",
         "Puzzle",
         "Cute",
-        "Physics",
-        "Colorful",
-        "Simulation",
-        "Building",
-        "Immersive Sim",
-        "3D",
-        "Family Friendly",
-        "Realistic",
-        "Singleplayer",
-        "Indie",
-        "Stylized",
-        "Management",
+        "Relaxing",
+        "Open World",
         "Wholesome",
-        "Replay Value"
+        "3D Platformer",
+        "Nature",
+        "Atmospheric",
+        "Family Friendly",
+        "Physics",
+        "Local Co-Op",
+        "Magic",
+        "Third Person",
+        "Online Co-Op",
+        "Colorful",
+        "Nonlinear",
+        "Story Rich"
       ]
     },
     {
-      "app_id": 668580,
-      "name": "Atomic Heart",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/668580/header.jpg",
+      "app_id": 2684630,
+      "name": "Endacopia",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2684630/header.jpg",
       "dominant_colors": [
-        "#3b3232",
-        "#e6e8e7",
-        "#cfcfcd"
+        "#000000",
+        "#424040",
+        "#0e0001"
       ],
       "tags": [
+        "Point & Click",
         "Adventure",
-        "Action",
-        "FPS",
-        "Sexual Content",
-        "Open World",
-        "Singleplayer",
-        "Action-Adventure",
+        "Psychological Horror",
+        "Surreal",
         "Horror",
         "Puzzle",
-        "Mystery",
-        "Shooter",
-        "Sci-fi",
-        "RPG",
-        "First-Person",
-        "Cyberpunk",
-        "Alternate History",
-        "Robots",
+        "Pixel Graphics",
         "Exploration",
-        "Gore",
-        "Atmospheric"
-      ]
-    },
-    {
-      "app_id": 1190000,
-      "name": "Car Mechanic Simulator 2021",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1190000/header.jpg",
-      "dominant_colors": [
-        "#362a25",
-        "#6b5c48",
-        "#c1a25a"
-      ],
-      "tags": [
-        "Simulation",
-        "Automobile Sim",
-        "Realistic",
-        "Sandbox",
-        "Moddable",
-        "Driving",
-        "Singleplayer",
-        "Racing",
-        "3D",
-        "Education",
-        "First-Person",
-        "Co-op",
-        "Puzzle",
-        "Immersive Sim",
-        "Open World",
+        "Dark",
         "Atmospheric",
-        "Adventure",
-        "VR",
-        "Minigames",
-        "Indie"
-      ]
-    },
-    {
-      "app_id": 2879840,
-      "name": "Escape Simulator 2",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2879840/header.jpg",
-      "dominant_colors": [
-        "#0c0c1d",
-        "#8b5cf6",
-        "#f59e0b"
-      ],
-      "tags": [
-        "Co-op",
-        "Logic",
-        "Puzzle",
-        "Escape Room",
-        "Level Editor",
-        "Atmospheric",
-        "Adventure",
-        "Casual",
-        "Indie",
-        "First-Person",
-        "Hidden Object",
-        "Exploration",
-        "Online Co-Op",
-        "Character Customization",
-        "Mystery",
-        "Simulation",
-        "Detective",
-        "Point & Click",
-        "Singleplayer",
-        "Investigation"
+        "Multiple Endings",
+        "Retro",
+        "Nonlinear",
+        "Choices Matter",
+        "Old School",
+        "Colorful",
+        "Dialogue Heavy",
+        "2D",
+        "Cute",
+        "Comedy"
       ]
     }
   ],
@@ -846,27 +846,27 @@
       "percentage": 100
     },
     {
-      "tag": "Singleplayer",
-      "count": 21,
-      "percentage": 84
-    },
-    {
       "tag": "Adventure",
-      "count": 21,
-      "percentage": 84
+      "count": 19,
+      "percentage": 76
     },
     {
-      "tag": "Action",
-      "count": 18,
-      "percentage": 72
+      "tag": "Singleplayer",
+      "count": 17,
+      "percentage": 68
     },
     {
       "tag": "Atmospheric",
-      "count": 18,
-      "percentage": 72
+      "count": 16,
+      "percentage": 64
     },
     {
       "tag": "Exploration",
+      "count": 14,
+      "percentage": 56
+    },
+    {
+      "tag": "Action",
       "count": 14,
       "percentage": 56
     },
@@ -881,7 +881,17 @@
       "percentage": 48
     },
     {
-      "tag": "Simulation",
+      "tag": "First-Person",
+      "count": 12,
+      "percentage": 48
+    },
+    {
+      "tag": "Open World",
+      "count": 10,
+      "percentage": 40
+    },
+    {
+      "tag": "3D",
       "count": 10,
       "percentage": 40
     },
@@ -892,16 +902,6 @@
     },
     {
       "tag": "Horror",
-      "count": 10,
-      "percentage": 40
-    },
-    {
-      "tag": "Open World",
-      "count": 9,
-      "percentage": 36
-    },
-    {
-      "tag": "3D",
       "count": 9,
       "percentage": 36
     },
@@ -911,7 +911,7 @@
       "percentage": 36
     },
     {
-      "tag": "First-Person",
+      "tag": "Simulation",
       "count": 9,
       "percentage": 36
     }

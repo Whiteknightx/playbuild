@@ -1,402 +1,402 @@
 [
   {
+    "tag": "Action",
+    "count": 121
+  },
+  {
+    "tag": "Multiplayer",
+    "count": 109
+  },
+  {
+    "tag": "Singleplayer",
+    "count": 105
+  },
+  {
+    "tag": "Adventure",
+    "count": 91
+  },
+  {
+    "tag": "Co-op",
+    "count": 78
+  },
+  {
+    "tag": "RPG",
+    "count": 76
+  },
+  {
+    "tag": "Open World",
+    "count": 76
+  },
+  {
+    "tag": "First-Person",
+    "count": 71
+  },
+  {
+    "tag": "Atmospheric",
+    "count": 63
+  },
+  {
+    "tag": "Online Co-Op",
+    "count": 60
+  },
+  {
+    "tag": "Story Rich",
+    "count": 60
+  },
+  {
+    "tag": "Character Customization",
+    "count": 59
+  },
+  {
+    "tag": "Simulation",
+    "count": 57
+  },
+  {
+    "tag": "3D",
+    "count": 56
+  },
+  {
+    "tag": "Exploration",
+    "count": 56
+  },
+  {
+    "tag": "Shooter",
+    "count": 55
+  },
+  {
+    "tag": "PvP",
+    "count": 51
+  },
+  {
+    "tag": "Third Person",
+    "count": 49
+  },
+  {
+    "tag": "Horror",
+    "count": 48
+  },
+  {
+    "tag": "Strategy",
+    "count": 47
+  },
+  {
+    "tag": "Realistic",
+    "count": 45
+  },
+  {
+    "tag": "Sandbox",
+    "count": 45
+  },
+  {
+    "tag": "FPS",
+    "count": 44
+  },
+  {
+    "tag": "Fantasy",
+    "count": 40
+  },
+  {
+    "tag": "Combat",
+    "count": 39
+  },
+  {
+    "tag": "Action RPG",
+    "count": 36
+  },
+  {
+    "tag": "Crafting",
+    "count": 36
+  },
+  {
+    "tag": "Survival",
+    "count": 36
+  },
+  {
+    "tag": "Sci-fi",
+    "count": 35
+  },
+  {
+    "tag": "Early Access",
+    "count": 33
+  },
+  {
+    "tag": "Violent",
+    "count": 33
+  },
+  {
+    "tag": "Indie",
+    "count": 33
+  },
+  {
+    "tag": "Gore",
+    "count": 32
+  },
+  {
+    "tag": "PvE",
+    "count": 31
+  },
+  {
+    "tag": "Tactical",
+    "count": 29
+  },
+  {
+    "tag": "Action-Adventure",
+    "count": 28
+  },
+  {
+    "tag": "Free to Play",
+    "count": 27
+  },
+  {
+    "tag": "Sexual Content",
+    "count": 27
+  },
+  {
     "tag": "Puzzle",
     "count": 25
   },
   {
-    "tag": "Singleplayer",
-    "count": 21
-  },
-  {
-    "tag": "Adventure",
-    "count": 21
-  },
-  {
-    "tag": "Action",
-    "count": 18
-  },
-  {
-    "tag": "Atmospheric",
-    "count": 18
-  },
-  {
-    "tag": "Exploration",
-    "count": 14
-  },
-  {
-    "tag": "Multiplayer",
-    "count": 13
-  },
-  {
-    "tag": "Story Rich",
-    "count": 12
-  },
-  {
-    "tag": "Simulation",
-    "count": 10
-  },
-  {
-    "tag": "Indie",
-    "count": 10
-  },
-  {
-    "tag": "Horror",
-    "count": 10
-  },
-  {
-    "tag": "Open World",
-    "count": 9
-  },
-  {
-    "tag": "3D",
-    "count": 9
-  },
-  {
-    "tag": "Co-op",
-    "count": 9
-  },
-  {
-    "tag": "First-Person",
-    "count": 9
-  },
-  {
-    "tag": "Stealth",
-    "count": 8
-  },
-  {
-    "tag": "Third Person",
-    "count": 8
-  },
-  {
-    "tag": "Realistic",
-    "count": 8
-  },
-  {
-    "tag": "Action-Adventure",
-    "count": 8
-  },
-  {
-    "tag": "Casual",
-    "count": 7
-  },
-  {
-    "tag": "Sandbox",
-    "count": 6
-  },
-  {
-    "tag": "Shooter",
-    "count": 6
-  },
-  {
-    "tag": "Online Co-Op",
-    "count": 6
-  },
-  {
-    "tag": "Mystery",
-    "count": 6
-  },
-  {
-    "tag": "Violent",
-    "count": 5
-  },
-  {
-    "tag": "Gore",
-    "count": 5
-  },
-  {
     "tag": "Immersive Sim",
-    "count": 5
+    "count": 23
   },
   {
-    "tag": "Platformer",
-    "count": 5
-  },
-  {
-    "tag": "Female Protagonist",
-    "count": 5
-  },
-  {
-    "tag": "Sci-fi",
-    "count": 5
-  },
-  {
-    "tag": "Dark",
-    "count": 5
-  },
-  {
-    "tag": "Funny",
-    "count": 4
-  },
-  {
-    "tag": "Local Co-Op",
-    "count": 4
-  },
-  {
-    "tag": "Local Multiplayer",
-    "count": 4
-  },
-  {
-    "tag": "3D Platformer",
-    "count": 4
-  },
-  {
-    "tag": "Strategy",
-    "count": 4
-  },
-  {
-    "tag": "Great Soundtrack",
-    "count": 4
-  },
-  {
-    "tag": "Stylized",
-    "count": 4
-  },
-  {
-    "tag": "Physics",
-    "count": 4
-  },
-  {
-    "tag": "VR",
-    "count": 3
-  },
-  {
-    "tag": "Cinematic",
-    "count": 3
-  },
-  {
-    "tag": "Split Screen",
-    "count": 3
-  },
-  {
-    "tag": "Co-op Campaign",
-    "count": 3
-  },
-  {
-    "tag": "Puzzle Platformer",
-    "count": 3
-  },
-  {
-    "tag": "Emotional",
-    "count": 3
-  },
-  {
-    "tag": "Minigames",
-    "count": 3
-  },
-  {
-    "tag": "Psychological Horror",
-    "count": 3
-  },
-  {
-    "tag": "Survival Horror",
-    "count": 3
-  },
-  {
-    "tag": "Family Friendly",
-    "count": 3
-  },
-  {
-    "tag": "RPG",
-    "count": 3
-  },
-  {
-    "tag": "Investigation",
-    "count": 3
-  },
-  {
-    "tag": "Survival",
-    "count": 3
-  },
-  {
-    "tag": "Cute",
-    "count": 3
-  },
-  {
-    "tag": "Replay Value",
-    "count": 3
+    "tag": "Souls-like",
+    "count": 23
   },
   {
     "tag": "Third-Person Shooter",
-    "count": 2
+    "count": 23
   },
   {
-    "tag": "Relaxing",
-    "count": 2
+    "tag": "Casual",
+    "count": 23
+  },
+  {
+    "tag": "Great Soundtrack",
+    "count": 22
+  },
+  {
+    "tag": "Building",
+    "count": 22
+  },
+  {
+    "tag": "Team-Based",
+    "count": 21
+  },
+  {
+    "tag": "Dark Fantasy",
+    "count": 21
+  },
+  {
+    "tag": "Base Building",
+    "count": 21
+  },
+  {
+    "tag": "War",
+    "count": 21
+  },
+  {
+    "tag": "Dark",
+    "count": 20
+  },
+  {
+    "tag": "Psychological Horror",
+    "count": 20
   },
   {
     "tag": "Artificial Intelligence",
-    "count": 2
+    "count": 20
   },
   {
-    "tag": "Hidden Object",
-    "count": 2
+    "tag": "LGBTQ+",
+    "count": 19
   },
   {
-    "tag": "Magic",
-    "count": 2
-  },
-  {
-    "tag": "Fantasy",
-    "count": 2
-  },
-  {
-    "tag": "Early Access",
-    "count": 2
-  },
-  {
-    "tag": "Parkour",
-    "count": 2
-  },
-  {
-    "tag": "Controller",
-    "count": 2
-  },
-  {
-    "tag": "Combat",
-    "count": 2
-  },
-  {
-    "tag": "Racing",
-    "count": 2
-  },
-  {
-    "tag": "Character Customization",
-    "count": 2
-  },
-  {
-    "tag": "Beautiful",
-    "count": 2
-  },
-  {
-    "tag": "Epic",
-    "count": 2
-  },
-  {
-    "tag": "Historical",
-    "count": 2
-  },
-  {
-    "tag": "Zombies",
-    "count": 2
-  },
-  {
-    "tag": "FPS",
-    "count": 2
-  },
-  {
-    "tag": "Classic",
-    "count": 2
-  },
-  {
-    "tag": "Cyberpunk",
-    "count": 2
-  },
-  {
-    "tag": "Robots",
-    "count": 2
-  },
-  {
-    "tag": "Colorful",
-    "count": 2
-  },
-  {
-    "tag": "Detective",
-    "count": 2
-  },
-  {
-    "tag": "Driving",
-    "count": 2
-  },
-  {
-    "tag": "2D",
-    "count": 2
-  },
-  {
-    "tag": "Escape Room",
-    "count": 2
-  },
-  {
-    "tag": "Level Editor",
-    "count": 2
-  },
-  {
-    "tag": "Assassins",
-    "count": 1
-  },
-  {
-    "tag": "Capitalism",
-    "count": 1
-  },
-  {
-    "tag": "Collectathon",
-    "count": 1
-  },
-  {
-    "tag": "Organizing",
-    "count": 1
-  },
-  {
-    "tag": "Tactical",
-    "count": 1
-  },
-  {
-    "tag": "Score Attack",
-    "count": 1
-  },
-  {
-    "tag": "Memes",
-    "count": 1
-  },
-  {
-    "tag": "Procedural Generation",
-    "count": 1
-  },
-  {
-    "tag": "Sports",
-    "count": 1
-  },
-  {
-    "tag": "RTS",
-    "count": 1
-  },
-  {
-    "tag": "Competitive",
-    "count": 1
-  },
-  {
-    "tag": "PvP",
-    "count": 1
-  },
-  {
-    "tag": "Battle Royale",
-    "count": 1
-  },
-  {
-    "tag": "Action RPG",
-    "count": 1
+    "tag": "Nudity",
+    "count": 19
   },
   {
     "tag": "Choices Matter",
-    "count": 1
+    "count": 19
+  },
+  {
+    "tag": "Massively Multiplayer",
+    "count": 19
+  },
+  {
+    "tag": "Survival Horror",
+    "count": 18
+  },
+  {
+    "tag": "Cinematic",
+    "count": 18
+  },
+  {
+    "tag": "Military",
+    "count": 17
+  },
+  {
+    "tag": "Controller",
+    "count": 17
+  },
+  {
+    "tag": "Competitive",
+    "count": 17
+  },
+  {
+    "tag": "VR",
+    "count": 16
+  },
+  {
+    "tag": "Post-apocalyptic",
+    "count": 16
+  },
+  {
+    "tag": "Funny",
+    "count": 16
+  },
+  {
+    "tag": "Difficult",
+    "count": 16
+  },
+  {
+    "tag": "Relaxing",
+    "count": 16
+  },
+  {
+    "tag": "Zombies",
+    "count": 15
+  },
+  {
+    "tag": "Loot",
+    "count": 14
+  },
+  {
+    "tag": "Stealth",
+    "count": 14
+  },
+  {
+    "tag": "Family Friendly",
+    "count": 14
+  },
+  {
+    "tag": "Hack and Slash",
+    "count": 13
+  },
+  {
+    "tag": "MMORPG",
+    "count": 13
+  },
+  {
+    "tag": "Replay Value",
+    "count": 13
+  },
+  {
+    "tag": "Medieval",
+    "count": 13
+  },
+  {
+    "tag": "Turn-Based Combat",
+    "count": 13
+  },
+  {
+    "tag": "Comedy",
+    "count": 12
+  },
+  {
+    "tag": "Co-op Campaign",
+    "count": 12
+  },
+  {
+    "tag": "Magic",
+    "count": 12
+  },
+  {
+    "tag": "Physics",
+    "count": 11
+  },
+  {
+    "tag": "Isometric",
+    "count": 11
+  },
+  {
+    "tag": "Female Protagonist",
+    "count": 11
+  },
+  {
+    "tag": "Multiple Endings",
+    "count": 11
+  },
+  {
+    "tag": "Cute",
+    "count": 11
+  },
+  {
+    "tag": "Local Co-Op",
+    "count": 11
   },
   {
     "tag": "Space",
-    "count": 1
+    "count": 11
   },
   {
-    "tag": "Surreal",
-    "count": 1
+    "tag": "Driving",
+    "count": 11
   },
   {
-    "tag": "World War II",
-    "count": 1
+    "tag": "Management",
+    "count": 11
   },
   {
-    "tag": "Political",
-    "count": 1
+    "tag": "Modern",
+    "count": 10
   },
   {
-    "tag": "Politics",
-    "count": 1
+    "tag": "Cyberpunk",
+    "count": 10
+  },
+  {
+    "tag": "2D",
+    "count": 10
+  },
+  {
+    "tag": "Moddable",
+    "count": 10
+  },
+  {
+    "tag": "RTS",
+    "count": 10
+  },
+  {
+    "tag": "Sports",
+    "count": 10
+  },
+  {
+    "tag": "Historical",
+    "count": 10
+  },
+  {
+    "tag": "Inventory Management",
+    "count": 9
+  },
+  {
+    "tag": "Hero Shooter",
+    "count": 9
+  },
+  {
+    "tag": "Lore-Rich",
+    "count": 9
+  },
+  {
+    "tag": "Crime",
+    "count": 9
+  },
+  {
+    "tag": "Class-Based",
+    "count": 9
+  },
+  {
+    "tag": "Mystery",
+    "count": 9
   }
 ]
