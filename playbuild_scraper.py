@@ -32,10 +32,8 @@ COOKIES = {
     "wants_mature_content": "1",
 }
 
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
-
-# Standard Fallback blueprints when Gemini API is unavailable
-FALLBACK_BLUEPRINTS = {
+# Hand-written store page blueprints. These are editorial guidance, not scraped data.
+BLUEPRINTS = {
     "horror": {
         "blueprint": [
             {"section": "Atmospheric Hook", "description": "Immediate visceral description designed to evoke dread, isolation, or mystery in the first 2 sentences.", "avg_percent": "15%"},
@@ -209,50 +207,11 @@ def scrape_game_details(app_id):
         print(f"  [WARN] Scrape app details failed for {app_id}: {e}")
         return None
 
-def analyze_blueprints_with_gemini(genre_name, descriptions):
-    if not GEMINI_API_KEY:
-        return None
-        
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={GEMINI_API_KEY}"
-    prompt = f"""
-Analyze these 5 top-performing Steam game store descriptions in the "{genre_name}" genre.
-Extract their structural patterns and output a JSON representation containing the optimal description layout blueprint.
-
-Competitor Descriptions:
-{chr(10).join([f"Game {i+1}: {d}" for i, d in enumerate(descriptions)])}
-
-Respond with raw, valid JSON only. Do not wrap in markdown code blocks. The JSON must match this structure exactly:
-{{
-  "blueprint": [
-    {{"section": "Section Name", "description": "Specific structural guidelines on what to write here", "avg_percent": "percentage of page space"}}
-  ],
-  "key_phrases": ["phrase 1", "phrase 2", "phrase 3", "phrase 4", "phrase 5"],
-  "common_features": ["Feature 1", "Feature 2", "Feature 3", "Feature 4", "Feature 5"]
-}}
-"""
-    try:
-        payload = {
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json"}
-        }
-        r = requests.post(url, json=payload, headers={"Content-Type": "application/json"}, timeout=20)
-        if r.status_code == 200:
-            res_json = r.json()
-            raw_text = res_json["contents"][0]["parts"][0]["text"].strip()
-            # Clean JSON response if wrapped in code blocks
-            if raw_text.startswith("```json"):
-                raw_text = raw_text.split("```json")[1].split("```")[0].strip()
-            elif raw_text.startswith("```"):
-                raw_text = raw_text.split("```")[1].split("```")[0].strip()
-            return json.loads(raw_text)
-    except Exception as e:
-        print(f"  [WARN] Gemini blueprint analysis failed: {e}")
-    return None
-
 def main():
     os.makedirs("data/genres", exist_ok=True)
     
     global_tags = {}
+    failed = []
     
     for key, info in GENRES.items():
         print(f"\n===== Scrapes starting for genre: {info['name']} (Tag: {info['tag_id']}) =====")
@@ -260,7 +219,6 @@ def main():
         print(f"Found {len(items)} popular games in search index.")
         
         scraped_games = []
-        descriptions_to_analyze = []
         tag_counts = {}
         
         def process_item(idx, item):
@@ -281,8 +239,7 @@ def main():
                 "name": name,
                 "capsule_url": f"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/{app_id}/header.jpg",
                 "dominant_colors": colors,
-                "tags": details["tags"],
-                "details": details
+                "tags": details["tags"]
             }
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
@@ -306,10 +263,6 @@ def main():
                     "tags": tags
                 }
                 scraped_games.append(game_record)
-                
-                details = res["details"]
-                if len(descriptions_to_analyze) < 5 and details["long_description"]:
-                    descriptions_to_analyze.append(details["long_description"][:1000])
             
         # Top Tags mapping
         sorted_tags = sorted(tag_counts.items(), key=lambda x: x[1], reverse=True)
@@ -322,11 +275,12 @@ def main():
                 "percentage": round((count / total_records) * 100) if total_records else 0
             })
             
-        # Blueprint logic (Gemini analysis or fallback)
-        blueprint_data = analyze_blueprints_with_gemini(info["name"], descriptions_to_analyze)
-        if not blueprint_data:
-            print("  Using static fallback blueprint data...")
-            blueprint_data = FALLBACK_BLUEPRINTS[key]
+        if not scraped_games:
+            print(f"[ERROR] No games scraped for {info['name']}; keeping the previous file.")
+            failed.append(info["name"])
+            continue
+
+        blueprint_data = BLUEPRINTS[key]
             
         genre_payload = {
             "genre_id": key,
@@ -347,9 +301,12 @@ def main():
     # Global tags data output
     sorted_global = sorted(global_tags.items(), key=lambda x: x[1], reverse=True)
     out_global = [{"tag": t, "count": c} for t, c in sorted_global[:100]]
-    with open("data/global_tags.json", "w", encoding="utf-8") as f:
-        json.dump(out_global, f, indent=2)
+    if not failed:
+        with open("data/global_tags.json", "w", encoding="utf-8") as f:
+            json.dump(out_global, f, indent=2)
     print("\n===== Finished playbuild scraping program! =====")
+    if failed:
+        sys.exit("No data for: " + ", ".join(failed))
 
 if __name__ == "__main__":
     main()
