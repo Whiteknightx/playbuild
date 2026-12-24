@@ -1,7 +1,7 @@
 [
   {
     "tag": "Action",
-    "count": 121
+    "count": 120
   },
   {
     "tag": "Multiplayer",
@@ -9,47 +9,51 @@
   },
   {
     "tag": "Singleplayer",
-    "count": 105
+    "count": 106
   },
   {
     "tag": "Adventure",
-    "count": 91
+    "count": 89
   },
   {
     "tag": "Co-op",
-    "count": 78
+    "count": 79
   },
   {
     "tag": "RPG",
-    "count": 76
+    "count": 75
   },
   {
     "tag": "Open World",
-    "count": 76
+    "count": 75
   },
   {
     "tag": "First-Person",
-    "count": 71
+    "count": 70
   },
   {
     "tag": "Atmospheric",
-    "count": 63
+    "count": 64
+  },
+  {
+    "tag": "Story Rich",
+    "count": 61
   },
   {
     "tag": "Online Co-Op",
     "count": 60
   },
   {
-    "tag": "Story Rich",
-    "count": 60
-  },
-  {
     "tag": "Character Customization",
-    "count": 59
+    "count": 58
   },
   {
     "tag": "Simulation",
     "count": 57
+  },
+  {
+    "tag": "Shooter",
+    "count": 56
   },
   {
     "tag": "3D",
@@ -60,19 +64,15 @@
     "count": 56
   },
   {
-    "tag": "Shooter",
-    "count": 55
-  },
-  {
     "tag": "PvP",
     "count": 51
   },
   {
-    "tag": "Third Person",
-    "count": 49
+    "tag": "Horror",
+    "count": 48
   },
   {
-    "tag": "Horror",
+    "tag": "Third Person",
     "count": 48
   },
   {
@@ -80,15 +80,15 @@
     "count": 47
   },
   {
+    "tag": "FPS",
+    "count": 45
+  },
+  {
     "tag": "Realistic",
     "count": 45
   },
   {
     "tag": "Sandbox",
-    "count": 45
-  },
-  {
-    "tag": "FPS",
     "count": 44
   },
   {
@@ -108,15 +108,15 @@
     "count": 36
   },
   {
+    "tag": "Sci-fi",
+    "count": 36
+  },
+  {
     "tag": "Survival",
     "count": 36
   },
   {
-    "tag": "Sci-fi",
-    "count": 35
-  },
-  {
-    "tag": "Early Access",
+    "tag": "Gore",
     "count": 33
   },
   {
@@ -128,8 +128,8 @@
     "count": 33
   },
   {
-    "tag": "Gore",
-    "count": 32
+    "tag": "Early Access",
+    "count": 31
   },
   {
     "tag": "PvE",
@@ -144,23 +144,23 @@
     "count": 28
   },
   {
-    "tag": "Free to Play",
+    "tag": "Sexual Content",
     "count": 27
   },
   {
-    "tag": "Sexual Content",
-    "count": 27
+    "tag": "Free to Play",
+    "count": 26
   },
   {
     "tag": "Puzzle",
     "count": 25
   },
   {
-    "tag": "Immersive Sim",
+    "tag": "Souls-like",
     "count": 23
   },
   {
-    "tag": "Souls-like",
+    "tag": "Immersive Sim",
     "count": 23
   },
   {
@@ -172,27 +172,23 @@
     "count": 23
   },
   {
+    "tag": "Building",
+    "count": 23
+  },
+  {
     "tag": "Great Soundtrack",
     "count": 22
-  },
-  {
-    "tag": "Building",
-    "count": 22
-  },
-  {
-    "tag": "Team-Based",
-    "count": 21
   },
   {
     "tag": "Dark Fantasy",
     "count": 21
   },
   {
-    "tag": "Base Building",
+    "tag": "Team-Based",
     "count": 21
   },
   {
-    "tag": "War",
+    "tag": "Base Building",
     "count": 21
   },
   {
@@ -204,12 +200,12 @@
     "count": 20
   },
   {
-    "tag": "Artificial Intelligence",
+    "tag": "War",
     "count": 20
   },
   {
-    "tag": "LGBTQ+",
-    "count": 19
+    "tag": "Artificial Intelligence",
+    "count": 20
   },
   {
     "tag": "Nudity",
@@ -220,11 +216,7 @@
     "count": 19
   },
   {
-    "tag": "Massively Multiplayer",
-    "count": 19
-  },
-  {
-    "tag": "Survival Horror",
+    "tag": "LGBTQ+",
     "count": 18
   },
   {
@@ -232,7 +224,15 @@
     "count": 18
   },
   {
+    "tag": "Massively Multiplayer",
+    "count": 18
+  },
+  {
     "tag": "Military",
+    "count": 17
+  },
+  {
+    "tag": "Survival Horror",
     "count": 17
   },
   {
@@ -244,11 +244,11 @@
     "count": 17
   },
   {
-    "tag": "VR",
-    "count": 16
+    "tag": "Relaxing",
+    "count": 17
   },
   {
-    "tag": "Post-apocalyptic",
+    "tag": "Zombies",
     "count": 16
   },
   {
@@ -260,11 +260,15 @@
     "count": 16
   },
   {
-    "tag": "Relaxing",
+    "tag": "Post-apocalyptic",
     "count": 16
   },
   {
-    "tag": "Zombies",
+    "tag": "VR",
+    "count": 15
+  },
+  {
+    "tag": "Family Friendly",
     "count": 15
   },
   {
@@ -276,15 +280,7 @@
     "count": 14
   },
   {
-    "tag": "Family Friendly",
-    "count": 14
-  },
-  {
     "tag": "Hack and Slash",
-    "count": 13
-  },
-  {
-    "tag": "MMORPG",
     "count": 13
   },
   {
@@ -292,15 +288,11 @@
     "count": 13
   },
   {
-    "tag": "Medieval",
-    "count": 13
-  },
-  {
     "tag": "Turn-Based Combat",
     "count": 13
   },
   {
-    "tag": "Comedy",
+    "tag": "MMORPG",
     "count": 12
   },
   {
@@ -308,15 +300,31 @@
     "count": 12
   },
   {
+    "tag": "Cute",
+    "count": 12
+  },
+  {
+    "tag": "Medieval",
+    "count": 12
+  },
+  {
     "tag": "Magic",
     "count": 12
+  },
+  {
+    "tag": "Management",
+    "count": 12
+  },
+  {
+    "tag": "Isometric",
+    "count": 11
   },
   {
     "tag": "Physics",
     "count": 11
   },
   {
-    "tag": "Isometric",
+    "tag": "Comedy",
     "count": 11
   },
   {
@@ -325,10 +333,6 @@
   },
   {
     "tag": "Multiple Endings",
-    "count": 11
-  },
-  {
-    "tag": "Cute",
     "count": 11
   },
   {
@@ -344,11 +348,7 @@
     "count": 11
   },
   {
-    "tag": "Management",
-    "count": 11
-  },
-  {
-    "tag": "Modern",
+    "tag": "Hero Shooter",
     "count": 10
   },
   {
@@ -356,11 +356,15 @@
     "count": 10
   },
   {
+    "tag": "Modern",
+    "count": 10
+  },
+  {
     "tag": "2D",
     "count": 10
   },
   {
-    "tag": "Moddable",
+    "tag": "Futuristic",
     "count": 10
   },
   {
@@ -372,15 +376,7 @@
     "count": 10
   },
   {
-    "tag": "Historical",
-    "count": 10
-  },
-  {
     "tag": "Inventory Management",
-    "count": 9
-  },
-  {
-    "tag": "Hero Shooter",
     "count": 9
   },
   {
@@ -397,6 +393,10 @@
   },
   {
     "tag": "Mystery",
+    "count": 9
+  },
+  {
+    "tag": "Looter Shooter",
     "count": 9
   }
 ]

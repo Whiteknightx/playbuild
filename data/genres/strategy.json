@@ -1,71 +1,8 @@
 {
   "genre_id": "strategy",
+  "generated_at": "2026-12-24T02:21:55.562437+00:00",
   "genre_name": "Strategy",
   "games": [
-    {
-      "app_id": 730,
-      "name": "Counter-Strike 2",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg",
-      "dominant_colors": [
-        "#40260e",
-        "#e48a1d",
-        "#d8cfc4"
-      ],
-      "tags": [
-        "FPS",
-        "Shooter",
-        "Multiplayer",
-        "Competitive",
-        "Action",
-        "Team-Based",
-        "eSports",
-        "Tactical",
-        "First-Person",
-        "PvP",
-        "Online Co-Op",
-        "Co-op",
-        "Strategy",
-        "Military",
-        "War",
-        "Trading",
-        "Difficult",
-        "Realistic",
-        "Fast-Paced",
-        "Moddable"
-      ]
-    },
-    {
-      "app_id": 1086940,
-      "name": "Baldur's Gate 3",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg",
-      "dominant_colors": [
-        "#232834",
-        "#405366",
-        "#6a8b9d"
-      ],
-      "tags": [
-        "RPG",
-        "Character Customization",
-        "Choices Matter",
-        "Turn-Based Combat",
-        "Story Rich",
-        "Sexual Content",
-        "CRPG",
-        "Fantasy",
-        "Adventure",
-        "Romance",
-        "Online Co-Op",
-        "Multiplayer",
-        "Nudity",
-        "Strategy",
-        "Singleplayer",
-        "Co-op Campaign",
-        "Class-Based",
-        "Dark Fantasy",
-        "Combat",
-        "LGBTQ+"
-      ]
-    },
     {
       "app_id": 2272360,
       "name": "Warhammer 40,000: Dawn of War IV",
@@ -96,38 +33,6 @@
         "War",
         "Character Customization",
         "Combat"
-      ]
-    },
-    {
-      "app_id": 359550,
-      "name": "Tom Clancy's Rainbow Six Siege",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/359550/header.jpg",
-      "dominant_colors": [
-        "#323235",
-        "#e4ded7",
-        "#94908d"
-      ],
-      "tags": [
-        "FPS",
-        "PvP",
-        "Multiplayer",
-        "Shooter",
-        "Tactical",
-        "eSports",
-        "Competitive",
-        "Online Co-Op",
-        "Action",
-        "Hero Shooter",
-        "Team-Based",
-        "Military",
-        "Strategy",
-        "First-Person",
-        "Co-op",
-        "Realistic",
-        "Destruction",
-        "War",
-        "Difficult",
-        "3D"
       ]
     },
     {
@@ -163,6 +68,102 @@
       ]
     },
     {
+      "app_id": 1086940,
+      "name": "Baldur's Gate 3",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg",
+      "dominant_colors": [
+        "#232834",
+        "#405366",
+        "#6a8b9d"
+      ],
+      "tags": [
+        "RPG",
+        "Character Customization",
+        "Choices Matter",
+        "Turn-Based Combat",
+        "Story Rich",
+        "Sexual Content",
+        "CRPG",
+        "Fantasy",
+        "Adventure",
+        "Romance",
+        "Online Co-Op",
+        "Multiplayer",
+        "Nudity",
+        "Strategy",
+        "Singleplayer",
+        "Co-op Campaign",
+        "Class-Based",
+        "Dark Fantasy",
+        "Combat",
+        "LGBTQ+"
+      ]
+    },
+    {
+      "app_id": 730,
+      "name": "Counter-Strike 2",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg",
+      "dominant_colors": [
+        "#40260e",
+        "#e48a1d",
+        "#d8cfc4"
+      ],
+      "tags": [
+        "FPS",
+        "Shooter",
+        "Multiplayer",
+        "Competitive",
+        "Action",
+        "Team-Based",
+        "eSports",
+        "Tactical",
+        "First-Person",
+        "PvP",
+        "Online Co-Op",
+        "Co-op",
+        "Strategy",
+        "Military",
+        "War",
+        "Trading",
+        "Difficult",
+        "Realistic",
+        "Fast-Paced",
+        "Moddable"
+      ]
+    },
+    {
+      "app_id": 359550,
+      "name": "Tom Clancy's Rainbow Six Siege",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/359550/header.jpg",
+      "dominant_colors": [
+        "#323235",
+        "#e4ded7",
+        "#94908d"
+      ],
+      "tags": [
+        "FPS",
+        "PvP",
+        "Multiplayer",
+        "Shooter",
+        "Tactical",
+        "eSports",
+        "Competitive",
+        "Online Co-Op",
+        "Action",
+        "Hero Shooter",
+        "Team-Based",
+        "Military",
+        "Strategy",
+        "First-Person",
+        "Co-op",
+        "Realistic",
+        "Destruction",
+        "War",
+        "Difficult",
+        "3D"
+      ]
+    },
+    {
       "app_id": 5246700,
       "name": "Defilade",
       "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5246700/header.jpg",
@@ -191,38 +192,6 @@
         "Sandbox",
         "Simulation",
         "Indie"
-      ]
-    },
-    {
-      "app_id": 2868840,
-      "name": "Slay the Spire 2",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2868840/header.jpg",
-      "dominant_colors": [
-        "#2f222c",
-        "#684d41",
-        "#af995e"
-      ],
-      "tags": [
-        "Roguelike",
-        "Card Game",
-        "Deckbuilding",
-        "Co-op",
-        "Strategy",
-        "Multiplayer",
-        "Roguelike Deckbuilder",
-        "Turn-Based Combat",
-        "Card Battler",
-        "Indie",
-        "Difficult",
-        "Roguelite",
-        "Early Access",
-        "2D",
-        "Singleplayer",
-        "Replay Value",
-        "Dungeon Crawler",
-        "Fantasy",
-        "Procedural Generation",
-        "Mouse Only"
       ]
     },
     {
@@ -290,6 +259,38 @@
       ]
     },
     {
+      "app_id": 2868840,
+      "name": "Slay the Spire 2",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2868840/header.jpg",
+      "dominant_colors": [
+        "#2f222c",
+        "#684d41",
+        "#af995e"
+      ],
+      "tags": [
+        "Roguelike",
+        "Card Game",
+        "Deckbuilding",
+        "Co-op",
+        "Strategy",
+        "Multiplayer",
+        "Roguelike Deckbuilder",
+        "Turn-Based Combat",
+        "Card Battler",
+        "Indie",
+        "Difficult",
+        "Roguelite",
+        "Early Access",
+        "2D",
+        "Singleplayer",
+        "Replay Value",
+        "Dungeon Crawler",
+        "Fantasy",
+        "Procedural Generation",
+        "Mouse Only"
+      ]
+    },
+    {
       "app_id": 381210,
       "name": "Dead by Daylight",
       "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/381210/header.jpg",
@@ -319,6 +320,32 @@
         "Difficult",
         "Sexual Content",
         "LGBTQ+"
+      ]
+    },
+    {
+      "app_id": 3940610,
+      "name": "EA SPORTS\u2122 Madden NFL 27",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3940610/header.jpg",
+      "dominant_colors": [
+        "#0c0c1d",
+        "#8b5cf6",
+        "#f59e0b"
+      ],
+      "tags": [
+        "Simulation",
+        "Strategy",
+        "Sports",
+        "Football (American)",
+        "Competitive",
+        "PvP",
+        "Local Co-Op",
+        "Co-op",
+        "Online Co-Op",
+        "Multiplayer",
+        "Singleplayer",
+        "Local Multiplayer",
+        "Artificial Intelligence",
+        "Gambling"
       ]
     },
     {
@@ -418,61 +445,35 @@
       ]
     },
     {
-      "app_id": 2186680,
-      "name": "Warhammer 40,000: Rogue Trader",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2186680/header.jpg",
+      "app_id": 1142710,
+      "name": "Total War: WARHAMMER III",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1142710/header.jpg",
       "dominant_colors": [
-        "#0f1619",
-        "#293336",
-        "#686a5e"
+        "#32313f",
+        "#47566c",
+        "#6a8ba1"
       ],
       "tags": [
-        "RPG",
-        "Choices Matter",
-        "CRPG",
-        "Character Customization",
+        "Strategy",
         "Turn-Based Strategy",
-        "Turn-Based Combat",
-        "Strategy",
-        "Tactical RPG",
-        "Adventure",
-        "Co-op",
-        "Atmospheric",
-        "Space",
-        "Dark Fantasy",
+        "Grand Strategy",
+        "RTS",
         "Fantasy",
+        "Real Time Tactics",
         "War",
-        "Story Rich",
-        "Romance",
+        "Dark Fantasy",
+        "Dwarves",
+        "Action",
+        "Tactical",
         "Multiplayer",
-        "Sci-fi",
-        "Isometric"
-      ]
-    },
-    {
-      "app_id": 3940610,
-      "name": "EA SPORTS\u2122 Madden NFL 27",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3940610/header.jpg",
-      "dominant_colors": [
-        "#0c0c1d",
-        "#8b5cf6",
-        "#f59e0b"
-      ],
-      "tags": [
-        "Simulation",
-        "Strategy",
-        "Sports",
-        "Football (American)",
-        "Competitive",
-        "PvP",
-        "Local Co-Op",
+        "Atmospheric",
         "Co-op",
-        "Online Co-Op",
-        "Multiplayer",
+        "Colorful",
+        "PvP",
         "Singleplayer",
-        "Local Multiplayer",
-        "Artificial Intelligence",
-        "Gambling"
+        "Online Co-Op",
+        "Story Rich",
+        "Tower Defense"
       ]
     },
     {
@@ -508,35 +509,35 @@
       ]
     },
     {
-      "app_id": 1142710,
-      "name": "Total War: WARHAMMER III",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1142710/header.jpg",
+      "app_id": 2186680,
+      "name": "Warhammer 40,000: Rogue Trader",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2186680/header.jpg",
       "dominant_colors": [
-        "#32313f",
-        "#47566c",
-        "#6a8ba1"
+        "#0f1619",
+        "#293336",
+        "#686a5e"
       ],
       "tags": [
-        "Strategy",
+        "RPG",
+        "Choices Matter",
+        "CRPG",
+        "Character Customization",
         "Turn-Based Strategy",
-        "Grand Strategy",
-        "RTS",
-        "Fantasy",
-        "Real Time Tactics",
-        "War",
-        "Dark Fantasy",
-        "Dwarves",
-        "Action",
-        "Tactical",
-        "Multiplayer",
-        "Atmospheric",
+        "Turn-Based Combat",
+        "Strategy",
+        "Tactical RPG",
+        "Adventure",
         "Co-op",
-        "Colorful",
-        "PvP",
-        "Singleplayer",
-        "Online Co-Op",
+        "Atmospheric",
+        "Space",
+        "Dark Fantasy",
+        "Fantasy",
+        "War",
         "Story Rich",
-        "Tower Defense"
+        "Romance",
+        "Multiplayer",
+        "Sci-fi",
+        "Isometric"
       ]
     },
     {
@@ -572,38 +573,6 @@
       ]
     },
     {
-      "app_id": 394360,
-      "name": "Hearts of Iron IV",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/394360/header.jpg",
-      "dominant_colors": [
-        "#7d634f",
-        "#463027",
-        "#b09b87"
-      ],
-      "tags": [
-        "Strategy",
-        "World War II",
-        "Grand Strategy",
-        "War",
-        "Historical",
-        "Military",
-        "Alternate History",
-        "Multiplayer",
-        "Simulation",
-        "Tactical",
-        "Singleplayer",
-        "RTS",
-        "Real-Time with Pause",
-        "Diplomacy",
-        "Sandbox",
-        "Co-op",
-        "Strategy RPG",
-        "Open World",
-        "Competitive",
-        "Action"
-      ]
-    },
-    {
       "app_id": 281990,
       "name": "Stellaris",
       "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/281990/header.jpg",
@@ -633,37 +602,6 @@
         "Replay Value",
         "Atmospheric",
         "PvP"
-      ]
-    },
-    {
-      "app_id": 2141910,
-      "name": "Magic: The Gathering Arena",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2141910/header.jpg",
-      "dominant_colors": [
-        "#6b5240",
-        "#4a332a",
-        "#ac9e61"
-      ],
-      "tags": [
-        "Strategy",
-        "Card Game",
-        "Free to Play",
-        "Trading Card Game",
-        "Deckbuilding",
-        "PvP",
-        "Multiplayer",
-        "Turn-Based Strategy",
-        "Magic",
-        "Fantasy",
-        "eSports",
-        "Tactical",
-        "Card Battler",
-        "Turn-Based",
-        "Competitive",
-        "Singleplayer",
-        "Nudity",
-        "LGBTQ+",
-        "Psychological Horror"
       ]
     },
     {
@@ -699,6 +637,69 @@
       ]
     },
     {
+      "app_id": 2141910,
+      "name": "Magic: The Gathering Arena",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2141910/header.jpg",
+      "dominant_colors": [
+        "#6b5240",
+        "#4a332a",
+        "#ac9e61"
+      ],
+      "tags": [
+        "Strategy",
+        "Card Game",
+        "Free to Play",
+        "Trading Card Game",
+        "Deckbuilding",
+        "PvP",
+        "Multiplayer",
+        "Turn-Based Strategy",
+        "Magic",
+        "Fantasy",
+        "eSports",
+        "Tactical",
+        "Card Battler",
+        "Turn-Based",
+        "Competitive",
+        "Singleplayer",
+        "Nudity",
+        "LGBTQ+",
+        "Psychological Horror"
+      ]
+    },
+    {
+      "app_id": 394360,
+      "name": "Hearts of Iron IV",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/394360/header.jpg",
+      "dominant_colors": [
+        "#7d634f",
+        "#463027",
+        "#b09b87"
+      ],
+      "tags": [
+        "Strategy",
+        "World War II",
+        "Grand Strategy",
+        "War",
+        "Historical",
+        "Military",
+        "Alternate History",
+        "Multiplayer",
+        "Simulation",
+        "Tactical",
+        "Singleplayer",
+        "RTS",
+        "Real-Time with Pause",
+        "Diplomacy",
+        "Sandbox",
+        "Co-op",
+        "Strategy RPG",
+        "Open World",
+        "Competitive",
+        "Action"
+      ]
+    },
+    {
       "app_id": 1158310,
       "name": "Crusader Kings III",
       "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1158310/header.jpg",
@@ -731,38 +732,6 @@
       ]
     },
     {
-      "app_id": 261550,
-      "name": "Mount &amp; Blade II: Bannerlord",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/261550/header.jpg",
-      "dominant_colors": [
-        "#2e1e1b",
-        "#695b56",
-        "#c3ae8c"
-      ],
-      "tags": [
-        "Medieval",
-        "Strategy",
-        "Open World",
-        "RPG",
-        "War",
-        "Multiplayer",
-        "Sandbox",
-        "Singleplayer",
-        "Action",
-        "Character Customization",
-        "Simulation",
-        "Moddable",
-        "Adventure",
-        "Horses",
-        "Realistic",
-        "Third Person",
-        "Historical",
-        "First-Person",
-        "Great Soundtrack",
-        "Early Access"
-      ]
-    },
-    {
       "app_id": 582660,
       "name": "Black Desert",
       "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/582660/header.jpg",
@@ -792,6 +761,38 @@
         "Action",
         "Magic",
         "Cinematic"
+      ]
+    },
+    {
+      "app_id": 3219030,
+      "name": "Planet Zoo 2",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3219030/header.jpg",
+      "dominant_colors": [
+        "#0c0c1d",
+        "#8b5cf6",
+        "#f59e0b"
+      ],
+      "tags": [
+        "Simulation",
+        "Strategy",
+        "Sandbox",
+        "Casual",
+        "Zoo",
+        "Animals",
+        "City Builder",
+        "Building",
+        "Management",
+        "Cute",
+        "Realistic",
+        "Economy",
+        "Multiplayer",
+        "Nature",
+        "Family Friendly",
+        "Relaxing",
+        "Funny",
+        "Open World",
+        "Resource Management",
+        "Singleplayer"
       ]
     }
   ],
@@ -859,13 +860,13 @@
     },
     {
       "tag": "Action",
-      "count": 12,
-      "percentage": 48
+      "count": 11,
+      "percentage": 44
     },
     {
       "tag": "War",
-      "count": 11,
-      "percentage": 44
+      "count": 10,
+      "percentage": 40
     },
     {
       "tag": "PvP",
@@ -883,29 +884,29 @@
       "percentage": 36
     },
     {
-      "tag": "Character Customization",
-      "count": 9,
-      "percentage": 36
-    },
-    {
       "tag": "Sandbox",
       "count": 9,
       "percentage": 36
     },
     {
-      "tag": "First-Person",
-      "count": 8,
-      "percentage": 32
-    },
-    {
-      "tag": "RPG",
-      "count": 8,
-      "percentage": 32
-    },
-    {
       "tag": "Fantasy",
       "count": 8,
       "percentage": 32
+    },
+    {
+      "tag": "Character Customization",
+      "count": 8,
+      "percentage": 32
+    },
+    {
+      "tag": "Open World",
+      "count": 8,
+      "percentage": 32
+    },
+    {
+      "tag": "Sci-fi",
+      "count": 7,
+      "percentage": 28
     }
   ]
 }

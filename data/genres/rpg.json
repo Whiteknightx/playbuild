@@ -1,5 +1,6 @@
 {
   "genre_id": "rpg",
+  "generated_at": "2026-12-24T02:21:52.872490+00:00",
   "genre_name": "RPG",
   "games": [
     {
@@ -67,35 +68,35 @@
       ]
     },
     {
-      "app_id": 230410,
-      "name": "Warframe",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/230410/header.jpg",
+      "app_id": 1086940,
+      "name": "Baldur's Gate 3",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg",
       "dominant_colors": [
-        "#2c362c",
-        "#475644",
-        "#6f8b75"
+        "#232834",
+        "#405366",
+        "#6a8b9d"
       ],
       "tags": [
-        "Free to Play",
-        "Looter Shooter",
-        "Action RPG",
-        "Third-Person Shooter",
-        "Action",
         "RPG",
-        "Third Person",
-        "Massively Multiplayer",
-        "Online Co-Op",
         "Character Customization",
-        "Co-op",
-        "PvE",
-        "Sci-fi",
+        "Choices Matter",
+        "Turn-Based Combat",
+        "Story Rich",
+        "Sexual Content",
+        "CRPG",
+        "Fantasy",
+        "Adventure",
+        "Romance",
+        "Online Co-Op",
+        "Multiplayer",
+        "Nudity",
+        "Strategy",
         "Singleplayer",
-        "Space",
-        "Lore-Rich",
-        "Shooter",
-        "Hack and Slash",
-        "Parkour",
-        "Ninja"
+        "Co-op Campaign",
+        "Class-Based",
+        "Dark Fantasy",
+        "Combat",
+        "LGBTQ+"
       ]
     },
     {
@@ -131,35 +132,67 @@
       ]
     },
     {
-      "app_id": 1086940,
-      "name": "Baldur's Gate 3",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg",
+      "app_id": 230410,
+      "name": "Warframe",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/230410/header.jpg",
       "dominant_colors": [
-        "#232834",
-        "#405366",
-        "#6a8b9d"
+        "#2c362c",
+        "#475644",
+        "#6f8b75"
       ],
       "tags": [
+        "Free to Play",
+        "Looter Shooter",
+        "Action RPG",
+        "Third-Person Shooter",
+        "Action",
         "RPG",
-        "Character Customization",
-        "Choices Matter",
-        "Turn-Based Combat",
-        "Story Rich",
-        "Sexual Content",
-        "CRPG",
-        "Fantasy",
-        "Adventure",
-        "Romance",
+        "Third Person",
+        "Massively Multiplayer",
         "Online Co-Op",
-        "Multiplayer",
-        "Nudity",
-        "Strategy",
+        "Character Customization",
+        "Co-op",
+        "PvE",
+        "Sci-fi",
         "Singleplayer",
-        "Co-op Campaign",
-        "Class-Based",
-        "Dark Fantasy",
-        "Combat",
-        "LGBTQ+"
+        "Space",
+        "Lore-Rich",
+        "Shooter",
+        "Hack and Slash",
+        "Parkour",
+        "Ninja"
+      ]
+    },
+    {
+      "app_id": 4262460,
+      "name": "ROB RUN",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4262460/header.jpg",
+      "dominant_colors": [
+        "#0c0c1d",
+        "#8b5cf6",
+        "#f59e0b"
+      ],
+      "tags": [
+        "Early Access",
+        "Multiplayer",
+        "Extraction Shooter",
+        "Crime",
+        "Sandbox",
+        "Survival",
+        "Open World",
+        "Looter Shooter",
+        "Heist",
+        "PvP",
+        "Online Co-Op",
+        "Shooter",
+        "Base Building",
+        "Action",
+        "Third-Person Shooter",
+        "Crafting",
+        "RPG",
+        "Building",
+        "Tactical",
+        "Automobile Sim"
       ]
     },
     {
@@ -227,70 +260,6 @@
       ]
     },
     {
-      "app_id": 216150,
-      "name": "MapleStory",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/216150/header.jpg",
-      "dominant_colors": [
-        "#4b2a73",
-        "#846d95",
-        "#cbc1bf"
-      ],
-      "tags": [
-        "MMORPG",
-        "2D Platformer",
-        "Free to Play",
-        "Character Customization",
-        "Loot",
-        "PvE",
-        "Side Scroller",
-        "Multiplayer",
-        "Anime",
-        "Cute",
-        "Co-op",
-        "Multiple Endings",
-        "Platformer",
-        "Massively Multiplayer",
-        "PvP",
-        "Third Person",
-        "Story Rich",
-        "RPG",
-        "2D",
-        "Casual"
-      ]
-    },
-    {
-      "app_id": 4262460,
-      "name": "ROB RUN",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4262460/header.jpg",
-      "dominant_colors": [
-        "#0c0c1d",
-        "#8b5cf6",
-        "#f59e0b"
-      ],
-      "tags": [
-        "Early Access",
-        "Multiplayer",
-        "Extraction Shooter",
-        "Crime",
-        "Sandbox",
-        "Survival",
-        "Open World",
-        "Looter Shooter",
-        "Heist",
-        "PvP",
-        "Online Co-Op",
-        "Shooter",
-        "Base Building",
-        "Action",
-        "Third-Person Shooter",
-        "Crafting",
-        "RPG",
-        "Building",
-        "Tactical",
-        "Automobile Sim"
-      ]
-    },
-    {
       "app_id": 1799840,
       "name": "Queen's Domain",
       "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1799840/header.jpg",
@@ -323,35 +292,35 @@
       ]
     },
     {
-      "app_id": 1203620,
-      "name": "Enshrouded",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1203620/header.jpg",
+      "app_id": 216150,
+      "name": "MapleStory",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/216150/header.jpg",
       "dominant_colors": [
-        "#172434",
-        "#395870",
-        "#69a7c3"
+        "#4b2a73",
+        "#846d95",
+        "#cbc1bf"
       ],
       "tags": [
-        "Open World",
-        "Survival",
-        "Base Building",
-        "Multiplayer",
-        "Online Co-Op",
-        "Crafting",
-        "RPG",
-        "Adventure",
-        "Exploration",
-        "Building",
-        "Action RPG",
-        "Fantasy",
-        "Singleplayer",
-        "Sandbox",
+        "MMORPG",
+        "2D Platformer",
+        "Free to Play",
         "Character Customization",
+        "Loot",
         "PvE",
-        "Action",
-        "Early Access",
-        "3D",
-        "Indie"
+        "Side Scroller",
+        "Multiplayer",
+        "Anime",
+        "Cute",
+        "Co-op",
+        "Multiple Endings",
+        "Platformer",
+        "Massively Multiplayer",
+        "PvP",
+        "Third Person",
+        "Story Rich",
+        "RPG",
+        "2D",
+        "Casual"
       ]
     },
     {
@@ -387,35 +356,35 @@
       ]
     },
     {
-      "app_id": 3751260,
-      "name": "The Blood of Dawnwalker",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3751260/header.jpg",
+      "app_id": 1203620,
+      "name": "Enshrouded",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1203620/header.jpg",
       "dominant_colors": [
-        "#0c0c1d",
-        "#8b5cf6",
-        "#f59e0b"
+        "#172434",
+        "#395870",
+        "#69a7c3"
       ],
       "tags": [
-        "RPG",
         "Open World",
-        "Dark Fantasy",
-        "Action RPG",
+        "Survival",
+        "Base Building",
+        "Multiplayer",
+        "Online Co-Op",
+        "Crafting",
+        "RPG",
         "Adventure",
-        "Vampires",
-        "Singleplayer",
-        "Third Person",
+        "Exploration",
+        "Building",
+        "Action RPG",
         "Fantasy",
-        "Story Rich",
+        "Singleplayer",
+        "Sandbox",
+        "Character Customization",
+        "PvE",
         "Action",
-        "Atmospheric",
-        "Time Management",
-        "Choices Matter",
-        "Combat",
-        "Action-Adventure",
-        "Realistic",
-        "Historical",
-        "Gore",
-        "Multiple Endings"
+        "Early Access",
+        "3D",
+        "Indie"
       ]
     },
     {
@@ -483,67 +452,35 @@
       ]
     },
     {
-      "app_id": 39210,
-      "name": "FINAL FANTASY XIV Online",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/39210/header.jpg",
+      "app_id": 3751260,
+      "name": "The Blood of Dawnwalker",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3751260/header.jpg",
       "dominant_colors": [
-        "#151614",
-        "#2c2c2a",
-        "#6e6b65"
+        "#0c0c1d",
+        "#8b5cf6",
+        "#f59e0b"
       ],
       "tags": [
-        "MMORPG",
         "RPG",
-        "Massively Multiplayer",
-        "Character Customization",
-        "Fantasy",
-        "JRPG",
-        "Story Rich",
         "Open World",
-        "Multiplayer",
-        "Online Co-Op",
-        "Magic",
+        "Dark Fantasy",
+        "Action RPG",
         "Adventure",
-        "Co-op",
+        "Vampires",
+        "Singleplayer",
         "Third Person",
-        "Crafting",
-        "Exploration",
+        "Fantasy",
+        "Story Rich",
         "Action",
         "Atmospheric",
-        "Action RPG",
-        "Female Protagonist"
-      ]
-    },
-    {
-      "app_id": 3156770,
-      "name": "Witchfire",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3156770/header.jpg",
-      "dominant_colors": [
-        "#191815",
-        "#5c5446",
-        "#bfa687"
-      ],
-      "tags": [
-        "FPS",
-        "Dark Fantasy",
-        "Roguelite",
-        "Shooter",
-        "RPG",
-        "Souls-like",
-        "Early Access",
-        "PvE",
-        "Exploration",
-        "First-Person",
-        "Action RPG",
-        "Loot",
-        "Singleplayer",
-        "Horror",
-        "Character Customization",
-        "Extraction Shooter",
-        "Action",
-        "Roguelike",
-        "Controller",
-        "Action Roguelike"
+        "Time Management",
+        "Choices Matter",
+        "Combat",
+        "Action-Adventure",
+        "Realistic",
+        "Historical",
+        "Gore",
+        "Multiple Endings"
       ]
     },
     {
@@ -579,6 +516,70 @@
       ]
     },
     {
+      "app_id": 3156770,
+      "name": "Witchfire",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3156770/header.jpg",
+      "dominant_colors": [
+        "#191815",
+        "#5c5446",
+        "#bfa687"
+      ],
+      "tags": [
+        "FPS",
+        "Dark Fantasy",
+        "Roguelite",
+        "Shooter",
+        "RPG",
+        "Souls-like",
+        "Early Access",
+        "PvE",
+        "Exploration",
+        "First-Person",
+        "Action RPG",
+        "Loot",
+        "Singleplayer",
+        "Horror",
+        "Character Customization",
+        "Extraction Shooter",
+        "Action",
+        "Roguelike",
+        "Controller",
+        "Action Roguelike"
+      ]
+    },
+    {
+      "app_id": 39210,
+      "name": "FINAL FANTASY XIV Online",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/39210/header.jpg",
+      "dominant_colors": [
+        "#151614",
+        "#2c2c2a",
+        "#6e6b65"
+      ],
+      "tags": [
+        "MMORPG",
+        "RPG",
+        "Massively Multiplayer",
+        "Character Customization",
+        "Fantasy",
+        "JRPG",
+        "Story Rich",
+        "Open World",
+        "Multiplayer",
+        "Online Co-Op",
+        "Magic",
+        "Adventure",
+        "Co-op",
+        "Third Person",
+        "Crafting",
+        "Exploration",
+        "Action",
+        "Atmospheric",
+        "Action RPG",
+        "Female Protagonist"
+      ]
+    },
+    {
       "app_id": 1771300,
       "name": "Kingdom Come: Deliverance II",
       "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1771300/header.jpg",
@@ -608,38 +609,6 @@
         "3D",
         "LGBTQ+",
         "Sexual Content"
-      ]
-    },
-    {
-      "app_id": 2075800,
-      "name": "STAR WARS Zero Company\u2122",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2075800/header.jpg",
-      "dominant_colors": [
-        "#0c0c1d",
-        "#8b5cf6",
-        "#f59e0b"
-      ],
-      "tags": [
-        "Turn-Based Tactics",
-        "Turn-Based Strategy",
-        "Sci-fi",
-        "Singleplayer",
-        "Turn-Based Combat",
-        "Strategy",
-        "Tactical",
-        "Turn-Based",
-        "Character Customization",
-        "PvE",
-        "Isometric",
-        "Cinematic",
-        "Replay Value",
-        "RPG",
-        "Strategy RPG",
-        "Comedy",
-        "Action RTS",
-        "Grid-Based Movement",
-        "Shooter",
-        "Controller"
       ]
     },
     {
@@ -707,35 +676,35 @@
       ]
     },
     {
-      "app_id": 2399830,
-      "name": "ARK: Survival Ascended",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2399830/header.jpg",
+      "app_id": 2075800,
+      "name": "STAR WARS Zero Company\u2122",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2075800/header.jpg",
       "dominant_colors": [
-        "#4e4846",
-        "#8a8981",
-        "#afbdbf"
+        "#0c0c1d",
+        "#8b5cf6",
+        "#f59e0b"
       ],
       "tags": [
-        "Survival",
-        "Open World",
-        "Multiplayer",
-        "Dinosaurs",
-        "Base Building",
-        "Crafting",
-        "Building",
-        "Adventure",
-        "Sandbox",
-        "Action",
+        "Turn-Based Tactics",
+        "Turn-Based Strategy",
+        "Sci-fi",
+        "Singleplayer",
+        "Turn-Based Combat",
+        "Strategy",
+        "Tactical",
+        "Turn-Based",
         "Character Customization",
         "PvE",
-        "Singleplayer",
-        "PvP",
-        "Massively Multiplayer",
-        "Inventory Management",
+        "Isometric",
+        "Cinematic",
+        "Replay Value",
         "RPG",
-        "Fantasy",
-        "Sci-fi",
-        "Early Access"
+        "Strategy RPG",
+        "Comedy",
+        "Action RTS",
+        "Grid-Based Movement",
+        "Shooter",
+        "Controller"
       ]
     },
     {
@@ -768,6 +737,38 @@
         "Futuristic",
         "Adventure",
         "LGBTQ+"
+      ]
+    },
+    {
+      "app_id": 2399830,
+      "name": "ARK: Survival Ascended",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2399830/header.jpg",
+      "dominant_colors": [
+        "#4e4846",
+        "#8a8981",
+        "#afbdbf"
+      ],
+      "tags": [
+        "Survival",
+        "Open World",
+        "Multiplayer",
+        "Dinosaurs",
+        "Base Building",
+        "Crafting",
+        "Building",
+        "Adventure",
+        "Sandbox",
+        "Action",
+        "Character Customization",
+        "PvE",
+        "Singleplayer",
+        "PvP",
+        "Massively Multiplayer",
+        "Inventory Management",
+        "RPG",
+        "Fantasy",
+        "Sci-fi",
+        "Early Access"
       ]
     },
     {

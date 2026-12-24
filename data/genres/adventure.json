@@ -1,5 +1,6 @@
 {
   "genre_id": "adventure",
+  "generated_at": "2026-12-24T02:22:03.404951+00:00",
   "genre_name": "Adventure",
   "games": [
     {
@@ -35,35 +36,35 @@
       ]
     },
     {
-      "app_id": 3393110,
-      "name": "AION 2",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3393110/header.jpg",
+      "app_id": 2767030,
+      "name": "Marvel Rivals",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2767030/header.jpg",
       "dominant_colors": [
-        "#0c0c1d",
-        "#8b5cf6",
-        "#f59e0b"
+        "#48161a",
+        "#743a3a",
+        "#b79282"
       ],
       "tags": [
         "Free to Play",
-        "Artificial Intelligence",
-        "MMORPG",
-        "Character Customization",
-        "Open World",
-        "Massively Multiplayer",
-        "Adventure",
-        "RPG",
+        "Multiplayer",
+        "Hero Shooter",
+        "Third-Person Shooter",
+        "Superhero",
+        "Sexual Content",
         "PvP",
-        "Fantasy",
         "Action",
-        "PvE",
-        "Third Person",
-        "Exploration",
-        "Crafting",
-        "Class-Based",
-        "Combat",
+        "Team-Based",
+        "Competitive",
+        "Shooter",
         "3D",
-        "Trading",
-        "Nudity"
+        "Online Co-Op",
+        "Third Person",
+        "Strategy",
+        "Co-op",
+        "Sci-fi",
+        "FPS",
+        "Casual",
+        "Adventure"
       ]
     },
     {
@@ -131,35 +132,35 @@
       ]
     },
     {
-      "app_id": 2767030,
-      "name": "Marvel Rivals",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2767030/header.jpg",
+      "app_id": 3393110,
+      "name": "AION 2",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3393110/header.jpg",
       "dominant_colors": [
-        "#48161a",
-        "#743a3a",
-        "#b79282"
+        "#0c0c1d",
+        "#8b5cf6",
+        "#f59e0b"
       ],
       "tags": [
         "Free to Play",
-        "Multiplayer",
-        "Hero Shooter",
-        "Third-Person Shooter",
-        "Superhero",
-        "Sexual Content",
+        "Artificial Intelligence",
+        "MMORPG",
+        "Character Customization",
+        "Open World",
+        "Massively Multiplayer",
+        "Adventure",
+        "RPG",
         "PvP",
+        "Fantasy",
         "Action",
-        "Team-Based",
-        "Competitive",
-        "Shooter",
-        "3D",
-        "Online Co-Op",
+        "PvE",
         "Third Person",
-        "Strategy",
-        "Co-op",
-        "Sci-fi",
-        "FPS",
-        "Casual",
-        "Adventure"
+        "Exploration",
+        "Crafting",
+        "Class-Based",
+        "Combat",
+        "3D",
+        "Trading",
+        "Nudity"
       ]
     },
     {
@@ -192,70 +193,6 @@
         "First-Person",
         "FPS",
         "Sexual Content"
-      ]
-    },
-    {
-      "app_id": 252490,
-      "name": "Rust",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/252490/header.jpg",
-      "dominant_colors": [
-        "#25201e",
-        "#654e49",
-        "#686665"
-      ],
-      "tags": [
-        "Survival",
-        "Crafting",
-        "Multiplayer",
-        "Open World",
-        "Open World Survival Craft",
-        "Building",
-        "PvP",
-        "Sandbox",
-        "Adventure",
-        "First-Person",
-        "Nudity",
-        "Action",
-        "FPS",
-        "Shooter",
-        "Co-op",
-        "Online Co-Op",
-        "Indie",
-        "Post-apocalyptic",
-        "Early Access",
-        "Simulation"
-      ]
-    },
-    {
-      "app_id": 3513350,
-      "name": "Wuthering Waves",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3513350/header.jpg",
-      "dominant_colors": [
-        "#0c0c1d",
-        "#8b5cf6",
-        "#f59e0b"
-      ],
-      "tags": [
-        "Open World",
-        "Anime",
-        "Free to Play",
-        "Action",
-        "Story Rich",
-        "RPG",
-        "Adventure",
-        "Combat",
-        "Exploration",
-        "3D",
-        "Singleplayer",
-        "Third Person",
-        "Souls-like",
-        "Post-apocalyptic",
-        "Co-op",
-        "Multiplayer",
-        "Great Soundtrack",
-        "Hack and Slash",
-        "Sexual Content",
-        "Hentai"
       ]
     },
     {
@@ -323,35 +260,67 @@
       ]
     },
     {
-      "app_id": 4078430,
-      "name": "STAR WARS: Galactic Racer\u2122",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4078430/header.jpg",
+      "app_id": 252490,
+      "name": "Rust",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/252490/header.jpg",
+      "dominant_colors": [
+        "#25201e",
+        "#654e49",
+        "#686665"
+      ],
+      "tags": [
+        "Survival",
+        "Crafting",
+        "Multiplayer",
+        "Open World",
+        "Open World Survival Craft",
+        "Building",
+        "PvP",
+        "Sandbox",
+        "Adventure",
+        "First-Person",
+        "Nudity",
+        "Action",
+        "FPS",
+        "Shooter",
+        "Co-op",
+        "Online Co-Op",
+        "Indie",
+        "Post-apocalyptic",
+        "Early Access",
+        "Simulation"
+      ]
+    },
+    {
+      "app_id": 3513350,
+      "name": "Wuthering Waves",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3513350/header.jpg",
       "dominant_colors": [
         "#0c0c1d",
         "#8b5cf6",
         "#f59e0b"
       ],
       "tags": [
-        "Racing",
-        "Multiplayer",
-        "Roguelike",
-        "Singleplayer",
-        "Adventure",
-        "Cinematic",
-        "Competitive",
+        "Open World",
+        "Anime",
+        "Free to Play",
         "Action",
-        "PvP",
-        "Driving",
-        "Choices Matter",
-        "Sci-fi",
-        "Atmospheric",
-        "Replay Value",
-        "Controller",
-        "Combat Racing",
-        "Asynchronous Multiplayer",
-        "Sports",
-        "Vehicular Combat",
-        "Destruction"
+        "Story Rich",
+        "RPG",
+        "Adventure",
+        "Combat",
+        "Exploration",
+        "3D",
+        "Singleplayer",
+        "Third Person",
+        "Souls-like",
+        "Post-apocalyptic",
+        "Co-op",
+        "Multiplayer",
+        "Great Soundtrack",
+        "Hack and Slash",
+        "Sexual Content",
+        "Hentai"
       ]
     },
     {
@@ -387,6 +356,38 @@
       ]
     },
     {
+      "app_id": 4078430,
+      "name": "STAR WARS: Galactic Racer\u2122",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4078430/header.jpg",
+      "dominant_colors": [
+        "#0c0c1d",
+        "#8b5cf6",
+        "#f59e0b"
+      ],
+      "tags": [
+        "Racing",
+        "Multiplayer",
+        "Roguelike",
+        "Singleplayer",
+        "Adventure",
+        "Cinematic",
+        "Competitive",
+        "Action",
+        "PvP",
+        "Driving",
+        "Choices Matter",
+        "Sci-fi",
+        "Atmospheric",
+        "Replay Value",
+        "Controller",
+        "Combat Racing",
+        "Asynchronous Multiplayer",
+        "Sports",
+        "Vehicular Combat",
+        "Destruction"
+      ]
+    },
+    {
       "app_id": 3768760,
       "name": "007 First Light",
       "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3768760/header.jpg",
@@ -419,38 +420,6 @@
       ]
     },
     {
-      "app_id": 1172710,
-      "name": "Dune: Awakening",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1172710/header.jpg",
-      "dominant_colors": [
-        "#261d19",
-        "#cac0ad",
-        "#7b604a"
-      ],
-      "tags": [
-        "Open World Survival Craft",
-        "Survival",
-        "Exploration",
-        "Base Building",
-        "Story Rich",
-        "Adventure",
-        "PvE",
-        "Sandbox",
-        "Singleplayer",
-        "Multiplayer",
-        "Open World",
-        "Crafting",
-        "RPG",
-        "Sci-fi",
-        "Character Customization",
-        "Building",
-        "Online Co-Op",
-        "Action",
-        "Third Person",
-        "PvP"
-      ]
-    },
-    {
       "app_id": 3751260,
       "name": "The Blood of Dawnwalker",
       "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3751260/header.jpg",
@@ -480,6 +449,38 @@
         "Historical",
         "Gore",
         "Multiple Endings"
+      ]
+    },
+    {
+      "app_id": 1172710,
+      "name": "Dune: Awakening",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1172710/header.jpg",
+      "dominant_colors": [
+        "#261d19",
+        "#cac0ad",
+        "#7b604a"
+      ],
+      "tags": [
+        "Open World Survival Craft",
+        "Survival",
+        "Exploration",
+        "Base Building",
+        "Story Rich",
+        "Adventure",
+        "PvE",
+        "Sandbox",
+        "Singleplayer",
+        "Multiplayer",
+        "Open World",
+        "Crafting",
+        "RPG",
+        "Sci-fi",
+        "Character Customization",
+        "Building",
+        "Online Co-Op",
+        "Action",
+        "Third Person",
+        "PvP"
       ]
     },
     {
@@ -547,38 +548,6 @@
       ]
     },
     {
-      "app_id": 1401590,
-      "name": "Disney Dreamlight Valley",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1401590/header.jpg",
-      "dominant_colors": [
-        "#7752a2",
-        "#382563",
-        "#9d8cbe"
-      ],
-      "tags": [
-        "Relaxing",
-        "Life Sim",
-        "Character Customization",
-        "Exploration",
-        "Adventure",
-        "Simulation",
-        "Sandbox",
-        "Fantasy",
-        "Casual",
-        "Singleplayer",
-        "Story Rich",
-        "Family Friendly",
-        "Farming Sim",
-        "Cooking",
-        "Crafting",
-        "Fishing",
-        "Magic",
-        "Immersive Sim",
-        "3D",
-        "Choose Your Own Adventure"
-      ]
-    },
-    {
       "app_id": 1222670,
       "name": "The Sims\u2122 4",
       "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222670/header.jpg",
@@ -611,35 +580,35 @@
       ]
     },
     {
-      "app_id": 2399830,
-      "name": "ARK: Survival Ascended",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2399830/header.jpg",
+      "app_id": 1401590,
+      "name": "Disney Dreamlight Valley",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1401590/header.jpg",
       "dominant_colors": [
-        "#4e4846",
-        "#8a8981",
-        "#afbdbf"
+        "#7752a2",
+        "#382563",
+        "#9d8cbe"
       ],
       "tags": [
-        "Survival",
-        "Open World",
-        "Multiplayer",
-        "Dinosaurs",
-        "Base Building",
-        "Crafting",
-        "Building",
-        "Adventure",
-        "Sandbox",
-        "Action",
+        "Relaxing",
+        "Life Sim",
         "Character Customization",
-        "PvE",
-        "Singleplayer",
-        "PvP",
-        "Massively Multiplayer",
-        "Inventory Management",
-        "RPG",
+        "Exploration",
+        "Adventure",
+        "Simulation",
+        "Sandbox",
         "Fantasy",
-        "Sci-fi",
-        "Early Access"
+        "Casual",
+        "Singleplayer",
+        "Story Rich",
+        "Family Friendly",
+        "Farming Sim",
+        "Cooking",
+        "Crafting",
+        "Fishing",
+        "Magic",
+        "Immersive Sim",
+        "3D",
+        "Choose Your Own Adventure"
       ]
     },
     {
@@ -675,67 +644,35 @@
       ]
     },
     {
-      "app_id": 1285190,
-      "name": "Borderlands 4",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1285190/header.jpg",
+      "app_id": 2399830,
+      "name": "ARK: Survival Ascended",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2399830/header.jpg",
       "dominant_colors": [
-        "#030c14",
-        "#2c4c51",
-        "#e8e31a"
+        "#4e4846",
+        "#8a8981",
+        "#afbdbf"
       ],
       "tags": [
-        "FPS",
-        "Looter Shooter",
-        "PvE",
+        "Survival",
         "Open World",
-        "Loot",
-        "Co-op",
-        "Action RPG",
-        "First-Person",
-        "Action-Adventure",
-        "RPG",
         "Multiplayer",
-        "Action",
-        "Sci-fi",
-        "Controller",
-        "Online Co-Op",
-        "Funny",
-        "Space",
-        "Futuristic",
+        "Dinosaurs",
+        "Base Building",
+        "Crafting",
+        "Building",
         "Adventure",
-        "LGBTQ+"
-      ]
-    },
-    {
-      "app_id": 3357650,
-      "name": "PRAGMATA",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3357650/header.jpg",
-      "dominant_colors": [
-        "#0c0c1d",
-        "#8b5cf6",
-        "#f59e0b"
-      ],
-      "tags": [
-        "Cute",
-        "Sci-fi",
+        "Sandbox",
         "Action",
-        "Third-Person Shooter",
-        "Funny",
-        "Adventure",
-        "Robots",
-        "Futuristic",
-        "Singleplayer",
-        "Action-Adventure",
-        "Third Person",
-        "Hacking",
-        "Story Rich",
-        "Space",
-        "3D",
-        "Artificial Intelligence",
+        "Character Customization",
         "PvE",
-        "Realistic",
-        "Female Protagonist",
-        "Souls-like"
+        "Singleplayer",
+        "PvP",
+        "Massively Multiplayer",
+        "Inventory Management",
+        "RPG",
+        "Fantasy",
+        "Sci-fi",
+        "Early Access"
       ]
     },
     {
@@ -771,6 +708,38 @@
       ]
     },
     {
+      "app_id": 1285190,
+      "name": "Borderlands 4",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1285190/header.jpg",
+      "dominant_colors": [
+        "#030c14",
+        "#2c4c51",
+        "#e8e31a"
+      ],
+      "tags": [
+        "FPS",
+        "Looter Shooter",
+        "PvE",
+        "Open World",
+        "Loot",
+        "Co-op",
+        "Action RPG",
+        "First-Person",
+        "Action-Adventure",
+        "RPG",
+        "Multiplayer",
+        "Action",
+        "Sci-fi",
+        "Controller",
+        "Online Co-Op",
+        "Funny",
+        "Space",
+        "Futuristic",
+        "Adventure",
+        "LGBTQ+"
+      ]
+    },
+    {
       "app_id": 3259780,
       "name": "FINAL FANTASY RESONANCE",
       "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3259780/header.jpg",
@@ -800,6 +769,38 @@
         "Tactical RPG",
         "Medieval",
         "Sexual Content"
+      ]
+    },
+    {
+      "app_id": 3357650,
+      "name": "PRAGMATA",
+      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3357650/header.jpg",
+      "dominant_colors": [
+        "#0c0c1d",
+        "#8b5cf6",
+        "#f59e0b"
+      ],
+      "tags": [
+        "Cute",
+        "Sci-fi",
+        "Action",
+        "Third-Person Shooter",
+        "Funny",
+        "Adventure",
+        "Robots",
+        "Futuristic",
+        "Singleplayer",
+        "Action-Adventure",
+        "Third Person",
+        "Hacking",
+        "Story Rich",
+        "Space",
+        "3D",
+        "Artificial Intelligence",
+        "PvE",
+        "Realistic",
+        "Female Protagonist",
+        "Souls-like"
       ]
     }
   ],
@@ -861,12 +862,12 @@
       "percentage": 64
     },
     {
-      "tag": "Open World",
+      "tag": "Story Rich",
       "count": 14,
       "percentage": 56
     },
     {
-      "tag": "Story Rich",
+      "tag": "Open World",
       "count": 14,
       "percentage": 56
     },
@@ -891,12 +892,12 @@
       "percentage": 48
     },
     {
-      "tag": "Third Person",
+      "tag": "3D",
       "count": 11,
       "percentage": 44
     },
     {
-      "tag": "3D",
+      "tag": "Third Person",
       "count": 11,
       "percentage": 44
     },
