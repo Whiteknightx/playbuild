@@ -1,521 +1,177 @@
-// ══════════════════════════════════════════════════════════════════════════════
-// PLAYBUILD — Core JavaScript
-// ══════════════════════════════════════════════════════════════════════════════
-
 // ── OUTPUT SAFETY ──
 // Game names, URLs and scraped text are controlled by publishers: escape before innerHTML.
 function esc(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
 function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
+const $ = id => document.getElementById(id);
+
+// ── STORE LOOKUPS ──
+// Steam blocks browsers from reading store pages, so lookups go through our own server (groundwork/server.py).
+// Set this to its public address once it is online. Until then the live site says lookups are off.
+const STORE_API = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://127.0.0.1:8140' : '';
+
+async function api(path) {
+  let r;
+  try { r = await fetch(STORE_API + '/api/' + path); } catch { throw new Error('The lookup server is not answering.'); }
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'The lookup failed. Try again.');
+  return d;
+}
+
+const findGames = text => api('search?q=' + encodeURIComponent(text));
+
+async function storePage(text) {
+  const [hit] = await findGames(text);
+  if (!hit) throw new Error(`"${text}" was not found on Steam.`);
+  const [page] = await api('store?ids=' + hit.appid);
+  return page;
+}
+
+if (!STORE_API) {
+  document.querySelectorAll('[data-lookup]').forEach(el => { el.disabled = true; });
+  document.querySelectorAll('.lookup-off').forEach(el => {
+    el.hidden = false;
+    el.textContent = 'Game lookups are off for now. Steam does not let a website read its pages directly, and our lookup server is not online yet.';
+  });
+}
 
 // ── STATE ──
+const GENRES = ['horror', 'action', 'rpg', 'strategy', 'puzzle', 'simulation', 'adventure'];
+const genreName = g => g === 'rpg' ? 'RPG' : g[0].toUpperCase() + g.slice(1);
 let uploadedCapsule = null;
 let capsuleScores = null;
+let auditScores = null;
 let shelfPosition = 4;
+let shelfOrder = null;
 let checklistState = {};
-let activeGenre = "horror";
+let activeGenre = 'horror';
 let loadedGenreData = {};
-
-// ── REFERENCE SANDBOX STATE ──
 let sandboxGames = [];
 
+// ── REFERENCE GAMES ──
 async function addReferenceGame() {
-  const input = document.getElementById('sandbox-input').value.trim();
-  if (!input) { showToast('⚠ Enter a game name or URL'); return; }
-
-  showToast(`🔍 Resolving reference game: "${input}"...`);
-  
-  const isItchUrl = input.includes('itch.io');
-  const isSteamUrl = input.includes('steampowered.com/app/');
-  
-  const sourceSelect = document.getElementById('search-source');
-  const selectedSource = sourceSelect ? sourceSelect.value : 'all';
-
+  const input = $('sandbox-input'), text = input.value.trim(), btn = $('sandbox-add');
+  if (!text) { showToast('Enter a game name or Steam link'); return; }
+  btn.disabled = true;
   try {
-    if (isSteamUrl || (!isItchUrl && (selectedSource === 'steam' || selectedSource === 'all'))) {
-      // STEAM RESOLUTION FLOW
-      let appId = '';
-      if (isSteamUrl) {
-        const match = input.match(/\/app\/(\d+)/);
-        if (match) appId = match[1];
-      }
-
-      if (!appId) {
-        // Resolve by name search on Steam
-        const steamUrl = `https://store.steampowered.com/search/suggest?term=${encodeURIComponent(input)}&f=games&cc=US&realm=1&l=english`;
-        const proxyUrl = `https://corsproxy.io/?url=${encodeURIComponent(steamUrl)}`;
-        const resText = await fetch(proxyUrl).then(r => r.text());
-        
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(resText, 'text/html');
-        const firstLink = doc.querySelector('a');
-        if (firstLink) {
-          const linkUrl = firstLink.getAttribute('href') || '';
-          const match = linkUrl.match(/\/app\/(\d+)/);
-          if (match) appId = match[1];
-        }
-      }
-
-      if (!appId) {
-        // If we also tried combined search, fallback to check Itch.io
-        if (selectedSource === 'all') {
-          return await resolveItchGame(input);
-        }
-        showToast(`⚠ Game "${input}" not found on Steam.`);
-        return;
-      }
-
-      if (sandboxGames.some(g => g.app_id === appId)) {
-        showToast('⚠ This game is already in your sandbox.');
-        return;
-      }
-
-      // Fetch Steam details
-      const pageProxyUrl = `https://corsproxy.io/?url=${encodeURIComponent('https://store.steampowered.com/api/appdetails?appids=' + appId)}`;
-      const pageRes = await fetch(pageProxyUrl);
-      const parsed = await pageRes.json();
-      const appData = parsed[appId].data;
-
-      if (!appData) {
-        showToast(`⚠ Failed to load detailed data for Steam game ID ${appId}`);
-        return;
-      }
-
-      const game = {
-        app_id: appId,
-        name: appData.name,
-        capsule_url: appData.header_image || `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${appId}/header.jpg`,
-        description_length: (appData.detailed_description || '').length,
-        screenshots: appData.screenshots ? appData.screenshots.length : 0,
-        source: 'steam'
-      };
-
-      sandboxGames.push(game);
-      document.getElementById('sandbox-input').value = '';
-      renderSandboxList();
-      showToast(`✅ Added ${game.name} (Steam) to sandbox.`);
-
-    } else {
-      // ITCH.IO RESOLUTION FLOW
-      await resolveItchGame(input);
-    }
+    const game = await storePage(text);
+    if (sandboxGames.some(g => g.appid === game.appid)) { showToast('That game is already on the list'); return; }
+    sandboxGames.push(game);
+    input.value = '';
+    renderSandboxList();
   } catch (e) {
-    showToast('⚠ Failed to fetch reference game details.');
-    console.error(e);
+    showToast(e.message);
+  } finally {
+    btn.disabled = false;
   }
 }
 
-async function resolveItchGame(input) {
-  let gameUrl = '';
-  const isItchUrl = input.includes('itch.io');
-
-  if (isItchUrl) {
-    gameUrl = input;
-  } else {
-    // Search Itch by name to get URL
-    const searchUrl = `https://itch.io/search?q=${encodeURIComponent(input)}`;
-    const proxyUrl = `https://corsproxy.io/?url=${encodeURIComponent(searchUrl)}`;
-    const resText = await fetch(proxyUrl).then(r => r.text());
-    
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(resText, 'text/html');
-    const firstGameLink = doc.querySelector('.game_cell .game_title a');
-    if (firstGameLink) {
-      gameUrl = firstGameLink.getAttribute('href') || '';
-    }
-  }
-
-  if (!gameUrl) {
-    showToast(`⚠ Game "${input}" not found on Itch.io.`);
-    return;
-  }
-
-  if (sandboxGames.some(g => g.app_id === gameUrl)) {
-    showToast('⚠ This game is already in your sandbox.');
-    return;
-  }
-
-  // Fetch Itch.io details
-  const pageProxyUrl = `https://corsproxy.io/?url=${encodeURIComponent(gameUrl)}`;
-  const pageResText = await fetch(pageProxyUrl).then(r => r.text());
-  
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(pageResText, 'text/html');
-  
-  const titleEl = doc.querySelector('.game_title') || doc.querySelector('h1.title') || doc.querySelector('h1');
-  const gameName = titleEl ? titleEl.textContent.trim() : doc.title.split(' by ')[0];
-  
-  const ogImg = doc.querySelector('meta[property="og:image"]');
-  const capsuleUrl = ogImg ? ogImg.getAttribute('content') : (doc.querySelector('.header_image') ? doc.querySelector('.header_image').getAttribute('src') : '');
-  
-  const descEl = doc.querySelector('.formatted_description') || doc.querySelector('.game_info_panel_widget') || doc.body;
-  const descriptionLength = descEl ? descEl.textContent.trim().length : 0;
-  
-  const screenshotsCount = doc.querySelectorAll('.screenshot_grid img').length || doc.querySelectorAll('.screenshot_list img').length;
-
-  const game = {
-    app_id: gameUrl,
-    name: gameName,
-    capsule_url: capsuleUrl,
-    description_length: descriptionLength,
-    screenshots: screenshotsCount,
-    source: 'itch'
-  };
-
-  sandboxGames.push(game);
-  document.getElementById('sandbox-input').value = '';
+function removeReferenceGame(appid) {
+  sandboxGames = sandboxGames.filter(g => g.appid !== appid);
   renderSandboxList();
-  showToast(`✅ Added ${game.name} (Itch.io) to sandbox.`);
-}
-
-function removeReferenceGame(appId) {
-  sandboxGames = sandboxGames.filter(g => g.app_id !== appId);
-  renderSandboxList();
-  showToast('🗑 Reference game removed.');
 }
 
 function renderSandboxList() {
-  const panel = document.getElementById('sandbox-list-panel');
-  const container = document.getElementById('sandbox-games-list');
-  
-  if (sandboxGames.length === 0) {
-    panel.style.display = 'none';
-    return;
-  }
-  
-  panel.style.display = 'block';
-  container.innerHTML = sandboxGames.map(g => `
-    <div class="competitor-item" style="position:relative; display:flex; align-items:center; gap:0.8rem; padding:0.8rem; background:var(--bg3); border:1px solid var(--border-light); border-radius:var(--radius);">
-      <button data-id="${esc(g.app_id)}" onclick="removeReferenceGame(this.dataset.id)" style="position:absolute; top:6px; right:6px; background:rgba(0,0,0,0.6); border:none; color:var(--text); cursor:pointer; padding:0.2rem 0.4rem; border-radius:4px; font-size:0.65rem; transition: background 0.2s;">✕</button>
-      <img class="competitor-img" src="${esc(safeUrl(g.capsule_url))}" alt="${esc(g.name)}" style="height:45px; width:96px; object-fit:cover; border-radius:4px; border:1px solid var(--border-light); flex-shrink:0;" onerror="this.src='https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/460/header.jpg'" />
-      <div class="competitor-info" style="flex:1; min-width:0; display:flex; flex-direction:column; gap:0.2rem;">
-        <div class="competitor-name" style="font-size:0.82rem; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:16px;" title="${esc(g.name)}">
-          ${g.source === 'itch' ? '🍃' : '🎮'} ${esc(g.name)}
-        </div>
-        <div class="competitor-id" style="font-size:0.68rem; color:var(--text-dim); font-family:var(--font-mono);">
-          ${g.source === 'itch' ? 'Itch.io Game' : `App ID: ${esc(g.app_id)}`}
-        </div>
-      </div>
-    </div>
-  `).join('');
-
-  // Synchronize count in Description Editor panel
-  const countEl = document.getElementById('editor-sandbox-count');
-  if (countEl) countEl.textContent = sandboxGames.length;
+  $('sandbox-games-list').innerHTML = sandboxGames.map(g => `
+    <div class="game">
+      <img src="${esc(safeUrl(g.image))}" alt=""/>
+      <div><b>${esc(g.name)}</b><small>${g.about_words} words, ${g.screenshots} screenshots</small></div>
+      <button class="btn" aria-label="Remove ${esc(g.name)}" onclick="removeReferenceGame(${Number(g.appid)})">Remove</button>
+    </div>`).join('');
 }
 
-// ── MULTI-PROVIDER AUTOCOMPLETE SEARCH ──
-(function() {
-  const AC_MAX_RESULTS = 4;
-  const AC_DEBOUNCE_MS = 150;
-  const acCache = {};
-  let acTimers = {};
-  let acActiveIndex = {};
+// ── GAME NAME SUGGESTIONS ──
+function initAutocomplete(inputId, listId) {
+  const input = $(inputId), list = $(listId);
+  let timer, active = -1, latest = 0;
+  const hide = () => { list.classList.remove('visible'); active = -1; };
 
-  function initAutocomplete(inputId, dropdownId) {
-    const input = document.getElementById(inputId);
-    const dropdown = document.getElementById(dropdownId);
-    if (!input || !dropdown) return;
-
-    acActiveIndex[dropdownId] = -1;
-
-    input.addEventListener('input', () => {
-      const term = input.value.trim();
-      clearTimeout(acTimers[inputId]);
-
-      // Don't search if it looks like a URL
-      if (!term || term.length < 2 || term.includes('http') || term.includes('.com') || term.includes('.io')) {
-        hideDropdown(dropdown, dropdownId);
-        return;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    const term = input.value.trim(), mine = ++latest;
+    if (term.length < 2 || /https?:|\.com/.test(term)) { hide(); return; }
+    timer = setTimeout(async () => {
+      let html;
+      try {
+        const games = (await findGames(term)).slice(0, 6);
+        html = games.map(g => `
+          <button type="button" class="ac-item" data-id="${Number(g.appid)}"><img src="${esc(safeUrl(g.image))}" alt=""/><span>${esc(g.name)}</span></button>`).join('')
+          || '<p class="note">No games found</p>';
+      } catch (e) {
+        html = `<p class="note">${esc(e.message)}</p>`;
       }
+      if (mine !== latest) return; // a newer search has started
+      list.innerHTML = html;
+      list.classList.add('visible');
+      active = -1;
+    }, 250);
+  });
 
-      const sourceSelectId = inputId === 'sandbox-input' ? 'search-source' : 'auditor-search-source';
-      const sourceSelect = document.getElementById(sourceSelectId);
-      const source = sourceSelect ? sourceSelect.value : 'all';
+  list.addEventListener('click', e => {
+    const item = e.target.closest('.ac-item');
+    if (!item) return;
+    e.preventDefault();
+    input.value = `https://store.steampowered.com/app/${item.dataset.id}/`;
+    hide();
+    input.focus();
+  });
 
-      acTimers[inputId] = setTimeout(() => fetchSuggestions(term, dropdown, input, dropdownId, source), AC_DEBOUNCE_MS);
-    });
-
-    input.addEventListener('keydown', (e) => {
-      if (!dropdown.classList.contains('visible')) return;
-      const items = dropdown.querySelectorAll('.ac-item');
-      if (!items.length) return;
-
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        acActiveIndex[dropdownId] = Math.min(acActiveIndex[dropdownId] + 1, items.length - 1);
-        updateActiveItem(items, acActiveIndex[dropdownId]);
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        acActiveIndex[dropdownId] = Math.max(acActiveIndex[dropdownId] - 1, 0);
-        updateActiveItem(items, acActiveIndex[dropdownId]);
-      } else if (e.key === 'Enter' && acActiveIndex[dropdownId] >= 0) {
-        e.preventDefault();
-        items[acActiveIndex[dropdownId]].click();
-      } else if (e.key === 'Escape') {
-        hideDropdown(dropdown, dropdownId);
-      }
-    });
-
-    input.addEventListener('focus', () => {
-      const term = input.value.trim();
-      if (term.length >= 2 && dropdown.children.length > 0 && !term.includes('http')) {
-        dropdown.classList.add('visible');
-      }
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!input.contains(e.target) && !dropdown.contains(e.target)) {
-        hideDropdown(dropdown, dropdownId);
-      }
-    });
-  }
-
-  function hideDropdown(dropdown, dropdownId) {
-    dropdown.classList.remove('visible');
-    acActiveIndex[dropdownId] = -1;
-  }
-
-  function updateActiveItem(items, activeIdx) {
-    items.forEach((item, i) => {
-      item.classList.toggle('ac-active', i === activeIdx);
-    });
-  }
-
-  async function searchSteam(term) {
-    try {
-      const steamUrl = `https://store.steampowered.com/search/suggest?term=${encodeURIComponent(term)}&f=games&cc=US&realm=1&l=english`;
-      const proxyUrl = `https://corsproxy.io/?url=${encodeURIComponent(steamUrl)}`;
-      const resText = await fetch(proxyUrl).then(r => r.text());
-      
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(resText || '', 'text/html');
-      const links = doc.querySelectorAll('a');
-      
-      const results = [];
-      links.forEach(link => {
-        const href = link.getAttribute('href') || '';
-        const appMatch = href.match(/\/app\/(\d+)/);
-        if (!appMatch) return;
-        
-        let targetUrl = href;
-        if (targetUrl.startsWith('/')) {
-          targetUrl = 'https://store.steampowered.com' + targetUrl;
-        }
-        
-        const appId = appMatch[1];
-        const nameEl = link.querySelector('.match_name');
-        const imgEl = link.querySelector('img');
-        const priceEl = link.querySelector('.match_subtitle');
-        
-        const name = nameEl ? nameEl.textContent.trim() : 'Unknown';
-        const img = imgEl ? (imgEl.getAttribute('src') || '') : `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${appId}/capsule_sm_120.jpg`;
-        const priceText = priceEl ? priceEl.textContent.trim() : 'Free';
-        
-        results.push({
-          source: 'steam',
-          appId: appId,
-          name: name,
-          img: img,
-          priceText: priceText,
-          url: targetUrl
-        });
-      });
-      return results;
-    } catch (e) {
-      console.error('Steam search failed:', e);
-      return [];
-    }
-  }
-
-  async function searchItch(term) {
-    try {
-      const itchUrl = `https://itch.io/search?q=${encodeURIComponent(term)}`;
-      const proxyUrl = `https://corsproxy.io/?url=${encodeURIComponent(itchUrl)}`;
-      const resText = await fetch(proxyUrl).then(r => r.text());
-      
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(resText || '', 'text/html');
-      const gameCells = doc.querySelectorAll('.game_cell');
-      
-      const results = [];
-      gameCells.forEach(cell => {
-        const linkEl = cell.querySelector('.game_title a');
-        const imgEl = cell.querySelector('.game_thumb img');
-        const priceEl = cell.querySelector('.price_value');
-        const discountEl = cell.querySelector('.sale_tag');
-        
-        if (linkEl) {
-          const url = linkEl.getAttribute('href') || '';
-          const name = linkEl.textContent.trim();
-          const img = imgEl ? (imgEl.getAttribute('data-lazy_src') || imgEl.getAttribute('src') || '') : '';
-          const priceText = priceEl ? priceEl.textContent.trim() : 'Free';
-          const discount = discountEl ? discountEl.textContent.trim() : '';
-          
-          results.push({
-            source: 'itch',
-            appId: url,
-            name: name,
-            img: img,
-            priceText: discount ? `${discount} ${priceText}` : priceText,
-            url: url
-          });
-        }
-      });
-      return results;
-    } catch (e) {
-      console.error('Itch search failed:', e);
-      return [];
-    }
-  }
-
-  async function fetchSuggestions(term, dropdown, input, dropdownId, source) {
-    const cacheKey = `${source}:${term.toLowerCase()}`;
-    
-    if (acCache[cacheKey]) {
-      dropdown.innerHTML = acCache[cacheKey];
-      dropdown.classList.add('visible');
-      acActiveIndex[dropdownId] = -1;
-      bindClickHandlers(dropdown, input, dropdownId);
+  input.addEventListener('keydown', e => {
+    const items = list.classList.contains('visible') ? [...list.querySelectorAll('.ac-item')] : [];
+    if (e.key === 'Escape') { hide(); return; }
+    if (e.key === 'Enter') {
+      if (active >= 0 && items[active]) items[active].click();
+      else { latest++; clearTimeout(timer); hide(); (inputId === 'steam-url' ? analyzePage : addReferenceGame)(); }
       return;
     }
+    if (!items.length || !['ArrowDown', 'ArrowUp'].includes(e.key)) return;
+    e.preventDefault();
+    active = Math.max(0, Math.min(items.length - 1, active + (e.key === 'ArrowDown' ? 1 : -1)));
+    items.forEach((el, i) => el.classList.toggle('ac-active', i === active));
+  });
 
-    dropdown.innerHTML = `<div class="ac-loading">Searching ${source === 'all' ? 'Steam & Itch' : source === 'steam' ? 'Steam' : 'Itch.io'}…</div>`;
-    dropdown.classList.add('visible');
-
-    try {
-      let results = [];
-      if (source === 'steam') {
-        results = await searchSteam(term);
-      } else if (source === 'itch') {
-        results = await searchItch(term);
-      } else {
-        const [steamRes, itchRes] = await Promise.all([searchSteam(term), searchItch(term)]);
-        results = [...steamRes.slice(0, 3), ...itchRes.slice(0, 3)];
-      }
-
-      if (!results.length) {
-        dropdown.innerHTML = '<div class="ac-loading">No games found</div>';
-        setTimeout(() => hideDropdown(dropdown, dropdownId), 1500);
-        return;
-      }
-
-      let html = '<div class="ac-header">Search results</div>';
-      results.forEach((r) => {
-        const priceHtml = formatPrice(r.priceText);
-        html += `
-          <div class="ac-item" data-name="${esc(r.name)}" data-url="${esc(safeUrl(r.url))}">
-            <img class="ac-img" src="${esc(safeUrl(r.img))}" alt="" loading="lazy" onerror="this.src='https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/460/header.jpg'" />
-            <div class="ac-info">
-              <div class="ac-name" style="display:flex; align-items:center; gap:0.3rem;">
-                <span class="ac-source-badge ${r.source}" style="font-size:0.62rem; font-weight:700; padding:2px 5px; border-radius:3px; text-transform:uppercase; letter-spacing:0.05em; flex-shrink:0; background:${r.source === 'itch' ? 'rgba(250,92,92,0.15)' : 'rgba(102,143,182,0.2)'}; color:${r.source === 'itch' ? '#fa5c5c' : '#668fb6'};">${r.source === 'itch' ? '🍃 Itch' : '🎮 Steam'}</span>
-                <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(r.name)}</span>
-              </div>
-              <div class="ac-price">${priceHtml}</div>
-            </div>
-          </div>`;
-      });
-
-      acCache[cacheKey] = html;
-      dropdown.innerHTML = html;
-      acActiveIndex[dropdownId] = -1;
-      bindClickHandlers(dropdown, input, dropdownId);
-
-    } catch (err) {
-      console.error('Autocomplete error:', err);
-      dropdown.innerHTML = '<div class="ac-loading">Search failed</div>';
-      setTimeout(() => hideDropdown(dropdown, dropdownId), 1500);
-    }
-  }
-
-  function bindClickHandlers(dropdown, input, dropdownId) {
-    dropdown.querySelectorAll('.ac-item').forEach(item => {
-      item.addEventListener('click', () => {
-        input.value = item.dataset.url;
-        hideDropdown(dropdown, dropdownId);
-        input.focus();
-        input.dispatchEvent(new Event('change'));
-      });
-    });
-  }
-
-  function formatPrice(raw) {
-    if (!raw) return 'Free';
-    const text = esc(raw.trim());
-    if (text.toLowerCase() === 'free' || text.toLowerCase() === 'free to play' || text === '') return 'Free';
-    const discountMatch = text.match(/(-?\d+%)\s+[\$€£]?([\d,.]+)\s+[\$€£]?([\d,.]+)/);
-    if (discountMatch) {
-      return `<span class="ac-discount">${discountMatch[1]}</span><span class="ac-original">$${discountMatch[2]}</span>$${discountMatch[3]}`;
-    }
-    if (text.match(/[\$€£]?[\d,.]+/)) return text;
-    return text || 'Free';
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      initAutocomplete('sandbox-input', 'sandbox-ac-dropdown');
-      initAutocomplete('steam-url', 'steam-ac-dropdown');
-    });
-  } else {
-    initAutocomplete('sandbox-input', 'sandbox-ac-dropdown');
-    initAutocomplete('steam-url', 'steam-ac-dropdown');
-  }
-})();
-
-// ── BOOT ──
-window.addEventListener('load', () => {
-  setTimeout(async () => {
-    document.getElementById('boot').classList.add('gone');
-    document.getElementById('app').classList.add('on');
-    await syncGenreSelection("horror");
-    renderChecklist();
-    loadChecklistState();
-  }, 2600);
-});
+  document.addEventListener('click', e => { if (!input.contains(e.target) && !list.contains(e.target)) hide(); });
+}
 
 // ── NAVIGATION ──
 function switchTab(tab) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.mobile-nav-btn').forEach(t => t.classList.remove('active'));
-
-  const sec = document.getElementById('sec-' + tab);
-  if (sec) sec.classList.add('active');
-
-  document.querySelectorAll(`.nav-tab[data-tab="${tab}"]`).forEach(t => t.classList.add('active'));
-  document.querySelectorAll(`.mobile-nav-btn[data-tab="${tab}"]`).forEach(t => t.classList.add('active'));
-
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'sec-' + tab));
+  document.querySelectorAll('.nav-tab').forEach(t => {
+    const on = t.dataset.tab === tab;
+    t.classList.toggle('active', on);
+    if (on) { t.setAttribute('aria-current', 'page'); t.scrollIntoView({ block: 'nearest', inline: 'center' }); } else t.removeAttribute('aria-current');
+  });
+  window.scrollTo(0, 0);
 }
 
-document.querySelectorAll('.nav-tab').forEach(btn => {
-  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-});
-document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-tab],[data-go]');
+  if (el) switchTab(el.dataset.tab || el.dataset.go);
 });
 
 // ── TOAST ──
 function showToast(msg) {
-  const t = document.getElementById('toast');
+  const t = $('toast');
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(t._timer);
   t._timer = setTimeout(() => t.classList.remove('show'), 3500);
 }
 
-// ── SYNC GENRE SELECTIONS ACROSS TABS ──
+function copyText(id) {
+  navigator.clipboard.writeText($(id).value).then(() => showToast('Copied'), () => showToast('Copying was blocked. Select the text and copy it.'));
+}
+
+// ── GENRE, SHARED BY ALL TABS ──
 async function syncGenreSelection(genre) {
+  if (genre !== activeGenre) { // a different genre needs different reference games
+    sandboxGames = [];
+    renderSandboxList();
+  }
   activeGenre = genre;
-  document.getElementById('shelf-genre').value = genre;
-  document.getElementById('research-genre').value = genre;
-  document.getElementById('analytics-genre').value = genre;
-  document.getElementById('sandbox-genre').value = genre;
-  
-  // Clear reference sandbox on genre shift to keep comparison clean
-  sandboxGames = [];
-  renderSandboxList();
-  
+  shelfOrder = null;
+  ['shelf-genre', 'research-genre', 'analytics-genre', 'sandbox-genre'].forEach(id => { $(id).value = genre; });
   await loadGenreData(genre);
+  if (genre !== activeGenre) return;
   renderShelf();
   renderResearchTab();
   renderAnalyticsTab();
@@ -523,105 +179,62 @@ async function syncGenreSelection(genre) {
 
 async function loadGenreData(genre) {
   if (loadedGenreData[genre]?.games?.length) return; // Already cached
-  
   try {
     const r = await fetch(`data/genres/${genre}.json?t=${Date.now()}`);
-    if (r.ok) {
-      loadedGenreData[genre] = await r.json();
-    } else {
-      throw new Error("Local stats JSON not generated yet");
-    }
+    if (!r.ok) throw new Error('No data file');
+    loadedGenreData[genre] = await r.json();
   } catch (e) {
     // Never substitute sample figures: show nothing instead
-    loadedGenreData[genre] = {
-      genre_id: genre,
-      genre_name: genre.charAt(0).toUpperCase() + genre.slice(1),
-      games: [], blueprint: [], top_tags: []
-    };
-    showToast('⚠ Genre data is unavailable right now.');
+    loadedGenreData[genre] = { genre_id: genre, genre_name: genreName(genre), games: [], blueprint: [], top_tags: [] };
+    showToast('Genre data is unavailable right now');
   }
 }
 
-// ══════════════════════════════════════════════════════════════════════════════
-// CAPSULE ANALYZER
-// ══════════════════════════════════════════════════════════════════════════════
-const uploadZone = document.getElementById('capsule-upload');
-const fileInput = document.getElementById('capsule-file');
-
-uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('dragover'); });
-uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+// ── CAPSULE ANALYZER ──
+const uploadZone = $('capsule-upload'), fileInput = $('capsule-file');
+uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('over'); });
+uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('over'));
 uploadZone.addEventListener('drop', e => {
   e.preventDefault();
-  uploadZone.classList.remove('dragover');
+  uploadZone.classList.remove('over');
   if (e.dataTransfer.files.length) handleCapsuleFile(e.dataTransfer.files[0]);
 });
-
-fileInput.addEventListener('change', e => {
-  if (e.target.files.length) handleCapsuleFile(e.target.files[0]);
+fileInput.addEventListener('change', () => {
+  if (fileInput.files.length) handleCapsuleFile(fileInput.files[0]);
+  fileInput.value = ''; // so the same file can be picked again after clearing
 });
 
 function handleCapsuleFile(file) {
-  if (!file.type.startsWith('image/')) { showToast('⚠ Please upload an image file'); return; }
-  if (file.size > 5 * 1024 * 1024) { showToast('⚠ File too large. Max 5MB.'); return; }
-
+  if (!file.type.startsWith('image/')) { showToast('That file is not an image'); return; }
+  if (file.size > 5 * 1024 * 1024) { showToast('That file is larger than 5 MB'); return; }
   const reader = new FileReader();
-  reader.onload = e => {
-    uploadedCapsule = e.target.result;
-    uploadZone.classList.add('has-image');
-    uploadZone.innerHTML = `<img class="upload-preview" src="${uploadedCapsule}" alt="Uploaded capsule"/>`;
-    document.getElementById('capsule-actions').style.display = 'flex';
-    renderShelf();
-  };
+  reader.onload = e => { uploadedCapsule = e.target.result; capsuleScores = null; renderCapsule(); };
   reader.readAsDataURL(file);
 }
 
 function clearCapsule() {
-  uploadedCapsule = null;
-  capsuleScores = null;
-  uploadZone.classList.remove('has-image');
-  uploadZone.innerHTML = `
-    <div class="upload-icon">🖼️</div>
-    <div class="upload-text">Drag & drop your capsule here</div>
-    <div class="upload-hint">or click to browse • PNG, JPG, WebP • max 5MB</div>
-    <input type="file" id="capsule-file" accept="image/png,image/jpeg,image/webp"/>
-  `;
-  document.getElementById('capsule-actions').style.display = 'none';
-  document.getElementById('capsule-results').innerHTML = `
-    <div class="empty-state">
-      <div class="empty-icon">📊</div>
-      <p>Upload a capsule image to see<br/>your analysis results here</p>
-    </div>
-  `;
+  uploadedCapsule = capsuleScores = null;
+  renderCapsule();
+}
 
-  // Re-bind file input
-  document.getElementById('capsule-file').addEventListener('change', e => {
-    if (e.target.files.length) handleCapsuleFile(e.target.files[0]);
-  });
-
+function renderCapsule() {
+  $('capsule-preview').innerHTML = uploadedCapsule ? `<img src="${uploadedCapsule}" alt="Your capsule"/>` : 'Choose or drop an image<br/>PNG, JPG or WebP, up to 5 MB';
+  $('capsule-actions').hidden = !uploadedCapsule;
+  $('capsule-results').innerHTML = `<p class="note">${uploadedCapsule ? 'Ready to analyze' : 'Add a capsule to see its results'}</p>`;
   renderShelf();
+  updateVisibility();
 }
 
 function analyzeCapsule() {
-  if (!uploadedCapsule) { showToast('⚠ Upload a capsule first'); return; }
-
-  const resultsEl = document.getElementById('capsule-results');
-  resultsEl.innerHTML = `
-    <div class="empty-state">
-      <div style="font-size:2rem;animation:spin 1s linear infinite">⚙️</div>
-      <p>Analyzing capsule...<br/><span style="font-size:0.75rem;color:var(--text-muted)">Local heuristic algorithm processing colors, edges, and contrast...</span></p>
-    </div>
-  `;
-
-  setTimeout(() => {
-    const img = new Image();
-    img.onload = () => {
-      const scores = runLocalAnalysis(img);
-      capsuleScores = scores;
-      renderCapsuleResults(scores);
-      updateVisibility();
-    };
-    img.src = uploadedCapsule;
-  }, 1200);
+  if (!uploadedCapsule) return;
+  const img = new Image();
+  img.onload = () => {
+    capsuleScores = runLocalAnalysis(img);
+    renderCapsuleResults(capsuleScores);
+    updateVisibility();
+  };
+  img.onerror = () => showToast('That image could not be read');
+  img.src = uploadedCapsule;
 }
 
 function runLocalAnalysis(img) {
@@ -633,772 +246,272 @@ function runLocalAnalysis(img) {
 
   const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
   const pixelCount = canvas.width * canvas.height;
+  const light = i => data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
 
-  let totalBrightness = 0;
-  let darkPixels = 0;
-  let brightPixels = 0;
+  let total = 0;
+  for (let i = 0; i < data.length; i += 4) total += light(i);
+  const avgBrightness = total / pixelCount;
 
-  for (let i = 0; i < data.length; i += 4) {
-    const r = data[i], g = data[i+1], b = data[i+2];
-    const brightness = (r * 0.299 + g * 0.587 + b * 0.114);
-    totalBrightness += brightness;
-    if (brightness < 40) darkPixels++;
-    if (brightness > 220) brightPixels++;
-  }
-
-  const avgBrightness = totalBrightness / pixelCount;
-  const darkRatio = darkPixels / pixelCount;
-  const brightRatio = brightPixels / pixelCount;
-
-  // Simple contrast std deviation
+  // Contrast: how far pixels spread from the average
   let sumSqDiff = 0;
-  for (let i = 0; i < data.length; i += 4) {
-    const brightness = (data[i] * 0.299 + data[i+1] * 0.587 + data[i+2] * 0.114);
-    sumSqDiff += (brightness - avgBrightness) ** 2;
-  }
-  const contrast = Math.sqrt(sumSqDiff / pixelCount);
-  const contrastScore = Math.min(100, Math.round((contrast / 80) * 100));
+  for (let i = 0; i < data.length; i += 4) sumSqDiff += (light(i) - avgBrightness) ** 2;
+  const contrastScore = Math.min(100, Math.round((Math.sqrt(sumSqDiff / pixelCount) / 80) * 100));
 
-  // Ratio check
-  const ratio = canvas.width / canvas.height;
-  const idealRatio = 460 / 215;
-  const ratioDiff = Math.abs(ratio - idealRatio);
+  const ratioDiff = Math.abs(canvas.width / canvas.height - 460 / 215);
   const ratioScore = ratioDiff < 0.1 ? 100 : ratioDiff < 0.3 ? 80 : 40;
 
-  // Composition / Focal Balance
-  const centerW = Math.floor(canvas.width * 0.4);
-  const centerH = Math.floor(canvas.height * 0.4);
-  const cx = Math.floor((canvas.width - centerW) / 2);
-  const cy = Math.floor((canvas.height - centerH) / 2);
-  let centerBrightness = 0;
-  let centerCount = 0;
-  for (let y = cy; y < cy + centerH; y++) {
-    for (let x = cx; x < cx + centerW; x++) {
-      const idx = (y * canvas.width + x) * 4;
-      centerBrightness += (data[idx] * 0.299 + data[idx+1] * 0.587 + data[idx+2] * 0.114);
-      centerCount++;
-    }
-  }
-  const avgCenter = centerBrightness / centerCount;
-  const focalContrast = Math.abs(avgCenter - avgBrightness);
+  // Balance: does the middle differ from the rest?
+  const centerW = Math.floor(canvas.width * 0.4), centerH = Math.floor(canvas.height * 0.4);
+  const cx = Math.floor((canvas.width - centerW) / 2), cy = Math.floor((canvas.height - centerH) / 2);
+  let center = 0;
+  for (let y = cy; y < cy + centerH; y++) for (let x = cx; x < cx + centerW; x++) center += light((y * canvas.width + x) * 4);
+  const focalContrast = Math.abs(center / Math.max(1, centerW * centerH) - avgBrightness);
   const compositionScore = Math.min(100, Math.round(55 + focalContrast * 0.7));
 
   const brightnessScore = avgBrightness > 30 && avgBrightness < 200 ? 85 : avgBrightness > 20 ? 65 : 45;
-  const overall = Math.round(
-    brightnessScore * 0.2 +
-    contrastScore * 0.3 +
-    compositionScore * 0.25 +
-    ratioScore * 0.25
-  );
+  const overall = Math.round(brightnessScore * 0.2 + contrastScore * 0.3 + compositionScore * 0.25 + ratioScore * 0.25);
 
   const suggestions = [];
-  if (avgBrightness < 45) suggestions.push({ type: 'warn', text: '<strong>Very dark art style.</strong> Capsule background may bleed too much into Steam\'s native dark background.' });
-  if (contrastScore < 55) suggestions.push({ type: 'fix', text: '<strong>Low visual contrast.</strong> The typography and focal elements blend together. Consider outlining logo text.' });
-  if (ratioScore < 80) suggestions.push({ type: 'fix', text: '<strong>Dimension mismatch.</strong> Target exactly 460×215 pixels to prevent scaling compression on grid displays.' });
-  if (compositionScore < 60) suggestions.push({ type: 'tip', text: '<strong>Subtle visual focal center.</strong> Add a brighter outline or highlight onto the main character logo.' });
-  
-  if (!suggestions.length) suggestions.push({ type: 'tip', text: '<strong>Focal composition looks balanced.</strong> Standout pop is clear. Verify on Simulator.' });
+  if (avgBrightness < 45) suggestions.push(['Very dark', 'It may sink into Steam\'s dark background.']);
+  // 44 is where the lowest tenth of 68 popular capsules sat when measured on 25 Dec 2026
+  if (contrastScore < 44) suggestions.push(['Less contrast than most popular capsules', 'That can be a style choice. Check that the logo still reads when small.']);
+  if (ratioScore < 80) suggestions.push(['Different shape', 'A header capsule is 920 × 430. Steam will not accept other shapes in that slot.']);
+  if (compositionScore < 60) suggestions.push(['Even light', 'The middle is as bright as the edges, so nothing pulls the eye to the center.']);
+  if (!suggestions.length) suggestions.push(['Nothing stands out as a problem', 'Look at it on the shelf next.']);
 
-  return {
-    overall,
-    brightness: brightnessScore,
-    contrast: contrastScore,
-    composition: compositionScore,
-    ratio: ratioScore,
-    suggestions,
-    dimensions: `${canvas.width}×${canvas.height}`
-  };
+  return { overall, contrast: contrastScore, composition: compositionScore, ratio: ratioScore, suggestions, dimensions: `${canvas.width} × ${canvas.height}` };
 }
 
-function renderCapsuleResults(scores) {
-  const grade = scores.overall >= 80 ? 'good' : scores.overall >= 55 ? 'ok' : 'bad';
-  const gradeText = scores.overall >= 80 ? 'Strong Capsule' : scores.overall >= 55 ? 'Needs Improvement' : 'Needs Work';
+const grade = n => n >= 80 ? 'good' : n >= 55 ? 'ok' : 'bad';
 
-  document.getElementById('capsule-results').innerHTML = `
-    <div class="score-display">
-      <div class="score-ring-wrap">
-        <svg viewBox="0 0 100 100">
-          <circle class="score-ring-bg" cx="50" cy="50" r="45"/>
-          <circle class="score-ring-fill ${grade}" cx="50" cy="50" r="45"
-            style="stroke-dashoffset: ${283 - (283 * scores.overall / 100)}; animation: ringFill 1.5s ease forwards;"/>
-        </svg>
-        <div class="score-value">${scores.overall}<small>/100</small></div>
-      </div>
-      <div class="score-label">Capsule Score</div>
-      <div class="score-grade ${grade}">${gradeText}</div>
+function renderCapsuleResults(s) {
+  const row = (name, n) => `<div class="row"><span>${name}</span><b class="${grade(n)}">${n}</b></div>`;
+  $('capsule-results').innerHTML = `
+    <div class="figure">${s.overall}<small>of 100, rough estimate</small></div>
+    <div class="rows">
+      <div class="row"><span>Size</span><b>${s.dimensions}</b></div>
+      ${row('Contrast', s.contrast)}${row('Center focus', s.composition)}${row('Shape', s.ratio)}
     </div>
-
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;margin:1rem 0">
-      <div style="text-align:center;padding:0.6rem;background:var(--bg3);border-radius:8px">
-        <div style="font-size:0.65rem;color:var(--text-dim);margin-bottom:0.3rem">CONTRAST</div>
-        <div style="font-size:1.1rem;font-weight:700;color:${scores.contrast>=70?'var(--success)':scores.contrast>=45?'var(--accent)':'var(--danger)'}">${scores.contrast}%</div>
-      </div>
-      <div style="text-align:center;padding:0.6rem;background:var(--bg3);border-radius:8px">
-        <div style="font-size:0.65rem;color:var(--text-dim);margin-bottom:0.3rem">COMPOSITION</div>
-        <div style="font-size:1.1rem;font-weight:700;color:${scores.composition>=70?'var(--success)':scores.composition>=45?'var(--accent)':'var(--danger)'}">${scores.composition}%</div>
-      </div>
-      <div style="text-align:center;padding:0.6rem;background:var(--bg3);border-radius:8px">
-        <div style="font-size:0.65rem;color:var(--text-dim);margin-bottom:0.3rem">ASPECT RATIO</div>
-        <div style="font-size:1.1rem;font-weight:700;color:${scores.ratio>=80?'var(--success)':scores.ratio>=60?'var(--accent)':'var(--danger)'}">${scores.ratio}%</div>
-      </div>
-    </div>
-
-    <div class="panel-title" style="margin-top:1.2rem"><span class="dot green"></span> ACTION CHECKLIST</div>
-    <ul class="suggestions-list">
-      ${scores.suggestions.map(s => `
-        <li class="suggestion-item">
-          <div class="suggestion-icon ${s.type}">
-            ${s.type === 'warn' ? '⚠️' : s.type === 'fix' ? '🔴' : '💡'}
-          </div>
-          <div class="suggestion-text">${s.text}</div>
-        </li>
-      `).join('')}
-    </ul>
-  `;
+    <ul class="tips">${s.suggestions.map(([t, d]) => `<li><strong>${t}</strong><br/>${d}</li>`).join('')}</ul>`;
 }
 
-// ══════════════════════════════════════════════════════════════════════════════
-// SHELF SIMULATOR
-// ══════════════════════════════════════════════════════════════════════════════
+// ── SHELF SIMULATOR ──
 function renderShelf() {
-  const data = loadedGenreData[activeGenre];
-  if (!data || !data.games) return;
+  const games = loadedGenreData[activeGenre]?.games || [];
+  const img = g => `<div><img src="${esc(safeUrl(g.capsule_url))}" alt="${esc(g.name)}" loading="lazy" onerror="this.replaceWith(this.alt)"/></div>`;
+  const mine = uploadedCapsule
+    ? `<div class="crop"><img src="${uploadedCapsule}" alt="Your capsule"/></div>`
+    : '<button class="crop" data-go="capsule">Your capsule</button>';
 
-  const capsules = data.games.map(g => ({
-    title: g.name,
-    img: g.capsule_url || `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${g.app_id}/header.jpg`
-  }));
+  const hero = games.slice(0, 11).map(img);
+  hero.splice(4, 0, mine);
+  $('hero-shelf').innerHTML = hero.join('');
 
-  const grid = document.getElementById('shelf-grid');
-  
-  // Pad grid if we have fewer games
-  while (capsules.length < 20 && capsules.length > 0) {
-    capsules.push(...capsules);
-  }
-  const display = capsules.slice(0, 20);
-
-  if (uploadedCapsule) {
-    const pos = Math.min(shelfPosition, display.length);
-    display.splice(pos, 0, { title: 'YOUR GAME', img: uploadedCapsule, isUser: true });
-  }
-
-  grid.innerHTML = display.map(c => {
-    if (c.isUser) {
-      return `<div class="shelf-item user-capsule"><img src="${c.img}" alt="Your capsule" /></div>`;
-    }
-    return `<div class="shelf-item"><img src="${esc(safeUrl(c.img))}" alt="${esc(c.title)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'), { className: 'shelf-item-placeholder', textContent: this.alt }))" /></div>`;
-  }).join('');
+  const shelf = (shelfOrder ? shelfOrder.map(i => games[i]) : games).slice(0, 23).map(img);
+  shelf.splice(Math.min(shelfPosition, shelf.length), 0, mine);
+  $('shelf-grid').innerHTML = games.length ? shelf.join('') : '<div>No games to show</div>';
 }
 
 function shuffleShelf() {
+  const n = loadedGenreData[activeGenre]?.games?.length || 0;
+  shelfOrder = Array.from({ length: n }, (_, i) => [Math.random(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   renderShelf();
-  showToast('🔀 Simulator randomized layout');
 }
 
 function randomizePosition() {
-  shelfPosition = Math.floor(Math.random() * 20);
+  const spots = Math.min(23, loadedGenreData[activeGenre]?.games?.length || 0) + 1;
+  shelfPosition = (shelfPosition + 1 + Math.floor(Math.random() * (spots - 1))) % spots;
   renderShelf();
-  showToast('📍 Position randomized');
 }
 
-// ══════════════════════════════════════════════════════════════════════════════
-// RESEARCH & BLUEPRINTS
-// ══════════════════════════════════════════════════════════════════════════════
+// ── DESCRIPTION BLUEPRINT ──
 function renderResearchTab() {
   const data = loadedGenreData[activeGenre];
   if (!data) return;
-
-  // Render Blueprint Pacing timeline
-  const flowContainer = document.getElementById('blueprint-flow');
-  flowContainer.innerHTML = (data.blueprint || []).map((node, i) => `
-    <div class="blueprint-node" style="animation-delay: ${i*0.05}s">
-      <div class="blueprint-node-title">
-        <span>${esc(node.section)}</span>
-        <span class="blueprint-node-pct">${esc(node.avg_percent)}</span>
-      </div>
-      <div class="blueprint-node-desc">${esc(node.description)}</div>
-    </div>
-  `).join('');
-
-  // Render Keywords
-  const wordContainer = document.getElementById('blueprint-keywords');
-  wordContainer.innerHTML = (data.key_phrases || []).map(w => `
-    <span class="keyword-chip">${esc(w)}</span>
-  `).join('');
-
-  // Render Features list
-  const featContainer = document.getElementById('blueprint-features');
-  featContainer.innerHTML = (data.common_features || []).map(f => `
-    <span class="keyword-chip" style="color:var(--accent);background:var(--accent-muted);border-color:rgba(245,158,11,0.2)">${esc(f)}</span>
-  `).join('');
-
-  // Render Competitors list
-  const compContainer = document.getElementById('blueprint-competitors');
-  compContainer.innerHTML = (data.games || []).slice(0, 5).map(g => `
-    <a class="competitor-item" href="https://store.steampowered.com/app/${esc(g.app_id)}/" target="_blank" rel="noopener">
-      <img class="competitor-img" src="${esc(safeUrl(g.capsule_url))}" alt="${esc(g.name)}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2250%22 style=%22background:%231e1e3e%22></svg>'"/>
-      <div class="competitor-info">
-        <div class="competitor-name">${esc(g.name)}</div>
-        <div class="competitor-id">App ID: ${esc(g.app_id)}</div>
-      </div>
-    </a>
-  `).join('');
+  const chips = list => (list || []).map(w => `<span>${esc(w)}</span>`).join('') || '<p class="note">No data</p>';
+  $('blueprint-flow').innerHTML = (data.blueprint || []).map(n => `<li><strong>${esc(n.section)}</strong><span>${esc(n.avg_percent)} of the text</span><p>${esc(n.description)}</p></li>`).join('');
+  $('blueprint-keywords').innerHTML = chips(data.key_phrases);
+  $('blueprint-features').innerHTML = chips(data.common_features);
+  $('blueprint-competitors').innerHTML = (data.games || []).slice(0, 5).map(g => `
+    <a class="game" href="https://store.steampowered.com/app/${esc(g.app_id)}/" target="_blank" rel="noopener"><img src="${esc(safeUrl(g.capsule_url))}" alt=""/><b>${esc(g.name)}</b></a>`).join('');
 }
 
-// ══════════════════════════════════════════════════════════════════════════════
-// ANALYTICS & TRENDS
-// ══════════════════════════════════════════════════════════════════════════════
+function generateDescriptionTemplate() {
+  const data = loadedGenreData[activeGenre];
+  if (!data?.blueprint?.length) { showToast('There is no blueprint for this genre'); return; }
+  let template = '';
+  data.blueprint.forEach(n => { template += `[h2]${n.section}[/h2]\n[FILL IN, about ${n.avg_percent} of the text: ${n.description}]\n\n`; });
+  if (data.common_features?.length) template += `[h2]Key features[/h2]\n[list]\n${data.common_features.map(f => `[*] ${f}`).join('\n')}\n[/list]\n`;
+  $('template-textarea').value = template;
+  $('template-modal').showModal();
+}
+
+// ── COLORS AND TAGS ──
 function copyHexValue(hex) {
-  navigator.clipboard.writeText(hex).then(() => {
-    showToast(`📋 Copied color hex: ${hex}`);
-  });
+  navigator.clipboard.writeText(hex).then(() => showToast(`Copied ${hex}`), () => showToast(hex));
 }
 
 function renderAnalyticsTab() {
   const data = loadedGenreData[activeGenre];
   if (!data) return;
-
-  // Render Color Palettes list
-  const colorContainer = document.getElementById('analytics-colors');
-  colorContainer.innerHTML = (data.games || []).slice(0, 10).map((g, idx) => `
-    <div class="color-palette-item" style="animation-delay: ${idx*0.04}s">
-      <div class="color-palette-game">${esc(g.name)}</div>
-      <div class="color-palette-swatches">
-        ${(g.dominant_colors || []).map(color => `
-          <div class="color-swatch" style="background:${esc(color)}" data-hex="${esc(color)}" onclick="copyHexValue(this.dataset.hex)"></div>
-        `).join('')}
-      </div>
-    </div>
-  `).join('');
-
-  // Render tag breakdown progress bars
-  const tagContainer = document.getElementById('analytics-tags');
-  tagContainer.innerHTML = (data.top_tags || []).slice(0, 10).map((t, idx) => `
-    <div class="tag-analytics-item" style="animation-delay: ${idx*0.04}s">
-      <div class="tag-name">${esc(t.tag)}</div>
-      <div class="tag-progress-bar">
-        <div class="tag-progress-fill" style="width:0%"></div>
-      </div>
-      <div class="tag-percentage">${esc(t.percentage || 100)}%</div>
-    </div>
-  `).join('');
-
-  // Set timeout to animate the fills
-  setTimeout(() => {
-    const fills = tagContainer.querySelectorAll('.tag-progress-fill');
-    (data.top_tags || []).slice(0, 10).forEach((t, idx) => {
-      if (fills[idx]) fills[idx].style.width = (t.percentage || 100) + '%';
-    });
-  }, 100);
-}
-
-// ══════════════════════════════════════════════════════════════════════════════
-// STORE AUDITORS
-// ══════════════════════════════════════════════════════════════════════════════
-async function analyzePage() {
-  const url = document.getElementById('steam-url').value.trim();
-  if (!url) { showToast('⚠ Enter a store URL or game name'); return; }
-  
-  const isItch = url.includes('itch.io');
-  const isSteamUrl = url.includes('steampowered.com/app/');
-  const isNameSearch = !url.includes('http') && !url.includes('.com') && !url.includes('.io');
-  
-  if (!isItch && !isSteamUrl && !isNameSearch) {
-    showToast('⚠ Please enter a valid URL or a game name');
-    return;
-  }
-
-  resetAudit();
-
-  if (isItch) {
-    showToast('⚠ Itch.io page auditing is not available yet. Paste a Steam URL or game name.');
-    return;
-  }
-
-  const targetName = isNameSearch ? `"${url}"` : 'Steam';
-  showToast(`🔍 Fetching live data for ${targetName}...`);
-
-  // Target metrics definitions
-  const globalDescTarget = 2000;
-  const globalShotsTarget = 8;
-
-  let sandboxDescAvg = sandboxGames.length ? Math.round(sandboxGames.reduce((s, g) => s + g.description_length, 0) / sandboxGames.length) : null;
-  let sandboxShotsAvg = sandboxGames.length ? Math.round(sandboxGames.reduce((s, g) => s + g.screenshots, 0) / sandboxGames.length) : null;
-
-  let scores = {};
-  // REAL SEARCH API LOGIC
-  let appId = '';
-  if (isSteamUrl) {
-    const match = url.match(/\/app\/(\d+)/);
-    if (match) appId = match[1];
-  }
-  
-  try {
-    if (!appId) {
-      // Name search via Steam search API using allorigins proxy
-      const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent('https://store.steampowered.com/search/suggest?term=' + url + '&f=games&cc=US&realm=1&l=english')}`;
-      const res = await fetch(proxyUrl);
-      const data = await res.json();
-      
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(data.contents, 'text/html');
-      const firstLink = doc.querySelector('a');
-      if (firstLink) {
-         const linkUrl = firstLink.getAttribute('href');
-         const match = linkUrl ? linkUrl.match(/\/app\/(\d+)/) : null;
-         if (match) appId = match[1];
-      }
-    }
-    
-    if (appId) {
-      // Fetch Steam store page data via appdetails API
-      const pageProxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent('https://store.steampowered.com/api/appdetails?appids=' + appId)}`;
-      const pageRes = await fetch(pageProxyUrl);
-      const pageData = await pageRes.json();
-      
-      const parsed = JSON.parse(pageData.contents);
-      const appData = parsed[appId].data;
-      
-      const desc = appData.detailed_description || '';
-      const descLength = desc.length;
-      
-      const screenshotsCount = appData.screenshots ? appData.screenshots.length : 0;
-
-      // Dual benchmarking calculations
-      const globalDescScore = Math.min(100, Math.round((descLength / globalDescTarget) * 100));
-      const globalShotsScore = Math.min(100, Math.round((screenshotsCount / globalShotsTarget) * 100));
-
-      const sandboxDescScore = sandboxDescAvg ? Math.min(100, Math.round((descLength / sandboxDescAvg) * 100)) : globalDescScore;
-      const sandboxShotsScore = sandboxShotsAvg ? Math.min(100, Math.round((screenshotsCount / sandboxShotsAvg) * 100)) : globalShotsScore;
-
-      // Current overall user scores (prefer sandbox benchmarking if available)
-      const descScore = sandboxDescAvg ? sandboxDescScore : globalDescScore;
-      const shotsScore = sandboxShotsAvg ? sandboxShotsScore : globalShotsScore;
-      
-      scores = {
-        desc: { score: descScore, grade: descScore >= 80 ? 'good' : (descScore >= 55 ? 'ok' : 'bad'), label: 'Description Length' },
-        shots: { score: shotsScore, grade: shotsScore >= 80 ? 'good' : (shotsScore >= 55 ? 'ok' : 'bad'), label: 'Screenshots & Media' },
-      };
-
-      // Render values in HTML
-      document.getElementById('global-desc').textContent = `${globalDescTarget} char`;
-      document.getElementById('sandbox-desc').textContent = sandboxDescAvg ? `${sandboxDescAvg} char` : '—';
-      document.getElementById('global-shots').textContent = `${globalShotsTarget} items`;
-      document.getElementById('sandbox-shots').textContent = sandboxShotsAvg ? `${sandboxShotsAvg} items` : '—';
-
-      // Render filled bars
-      setTimeout(() => {
-        document.getElementById('fill-global-desc').style.width = `${globalDescScore}%`;
-        document.getElementById('fill-sandbox-desc').style.width = `${sandboxDescScore}%`;
-        document.getElementById('fill-global-shots').style.width = `${globalShotsScore}%`;
-        document.getElementById('fill-sandbox-shots').style.width = `${sandboxShotsScore}%`;
-      }, 100);
-
-      showToast(`✅ Live analysis complete for ${targetName}!`);
-    } else {
-      throw new Error("Game not found on Steam");
-    }
-  } catch(e) {
-    console.warn('Live fetch failed', e);
-    showToast('⚠ Could not fetch that game from Steam. No scores to show.');
-    return;
-  }
-
-  const cards = document.querySelectorAll('.metric-card');
-  const keys = Object.keys(scores);
-  keys.forEach((k, i) => {
-    const card = cards[i];
-    if (!card) return;
-    const s = scores[k];
-    card.querySelector('.metric-label').textContent = s.label;
-    card.querySelector('.metric-score').textContent = s.score + '%';
-    card.querySelector('.metric-score').className = `metric-score ${s.grade}`;
-  });
-
-  renderAuditRecommendations(scores);
-  updateVisibility();
-}
-
-function resetAudit() {
-  document.querySelectorAll('.metric-card .metric-score').forEach(el => {
-    el.textContent = '—';
-    el.className = 'metric-score neutral';
-  });
-  ['desc', 'shots'].forEach(k => ['global', 'sandbox'].forEach(s => {
-    document.getElementById(`${s}-${k}`).textContent = '—';
-    document.getElementById(`fill-${s}-${k}`).style.width = '0%';
-  }));
-  renderAuditRecommendations(null);
-  updateVisibility();
-}
-
-function renderAuditRecommendations(scores) {
-  const panel = document.getElementById('audit-details-panel');
-  const container = document.getElementById('audit-recommendations-list');
-  
-  if (!scores) {
-    panel.style.display = 'none';
-    return;
-  }
-  
-  panel.style.display = 'block';
-  const descRec = scores.desc.score >= 80 
-    ? {
-        title: "Description Length (Excellent)",
-        why: `Your description length meets or exceeds the target benchmarks. This provides sufficient room to detail narrative hooks and combat features.`,
-        dos: ["Utilize [h2] subheadings and bold text elements for easy scanning.", "Include animated gameplay GIFs to break up large paragraphs.", "Keep paragraphs strictly under 3 sentences."],
-        donts: ["Don't exceed 3000 total characters to avoid reader cognitive fatigue.", "Don't write a wall of text without formatting."]
-      }
-    : {
-        title: "Description Length (Under-optimized)",
-        why: `Your store description is too short compared to successful competitors. Visual shoppers might not understand the gameplay loop depth.`,
-        dos: ["Build a structural blueprint: Narrative Hook, Gameplay Depth, and Feature bullets.", "Explain the core gameplay loop and progression tree.", "Add a detailed story or lore hook."],
-        donts: ["Don't copy-paste single paragraph summaries.", "Don't write solely about story; players care about mechanics."]
-      };
-      
-  const mediaRec = scores.shots.score >= 80 
-    ? {
-        title: "Screenshots & Media (Excellent)",
-        why: `Your screenshot and media count is strong. Shoppers can see diverse biomes and action.`,
-        dos: ["Ensure the first 4 screenshots show distinct gameplay and clean UI.", "Show combat or direct action in 80% of your screenshots."],
-        donts: ["Don't upload concept art or title cards.", "Don't use low-resolution debug images."]
-      }
-    : {
-        title: "Screenshots & Media (Under-optimized)",
-        why: `Your screenshot count is below benchmark. Visual buyers require a rich catalog of game highlights.`,
-        dos: ["Upload at least 8 to 12 HD screenshots showing distinct biomes and gameplay action.", "Incorporate at least one raw gameplay trailer (no titles, just play)."],
-        donts: ["Don't upload duplicate zones/biomes.", "Don't use raw editor screenshots with developer debug UI visible."]
-      };
-
-  const recs = [descRec, mediaRec];
-  
-  const html = recs.map(r => `
-    <div style="padding:1rem; background:var(--bg3); border-radius:8px; border-left:4px solid ${r.title.includes('Under-optimized') ? 'var(--danger)' : 'var(--primary)'}">
-      <h4 style="margin:0 0 0.3rem 0; font-size:0.85rem; color:var(--text)">${r.title}</h4>
-      <p style="font-size:0.75rem; color:var(--text-dim); margin-bottom:0.8rem;">${r.why}</p>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; font-size:0.7rem;">
-        <div>
-          <strong style="color:var(--success); display:block; margin-bottom:0.2rem;">✅ DOS</strong>
-          <ul style="margin:0; padding-left:1rem; color:var(--text-dim); list-style-type:square; line-height:1.3;">
-            ${r.dos.map(item => `<li>${item}</li>`).join('')}
-          </ul>
-        </div>
-        <div>
-          <strong style="color:var(--danger); display:block; margin-bottom:0.2rem;">❌ DONT'S</strong>
-          <ul style="margin:0; padding-left:1rem; color:var(--text-dim); list-style-type:square; line-height:1.3;">
-            ${r.donts.map(item => `<li>${item}</li>`).join('')}
-          </ul>
-        </div>
-      </div>
-    </div>
-  `).join('');
-  
-  container.innerHTML = html;
-}
-
-// ══════════════════════════════════════════════════════════════════════════════
-// VISIBILITY SCORE
-// ══════════════════════════════════════════════════════════════════════════════
-function updateVisibility() {
-  const scores = [];
-  const breakdown = document.getElementById('vis-breakdown');
-
-  if (capsuleScores) {
-    scores.push({ name: 'Capsule', score: capsuleScores.overall, icon: '🎨' });
-  }
-
-  const metricCards = document.querySelectorAll('.metric-card');
-  const fallbackIcons = ['📝', '📸'];
-  metricCards.forEach((card, i) => {
-    const labelEl = card.querySelector('.metric-label');
-    const scoreEl = card.querySelector('.metric-score');
-    if (labelEl && scoreEl) {
-      const val = parseInt(scoreEl.textContent);
-      if (!isNaN(val)) {
-        scores.push({ name: labelEl.textContent, score: val, icon: fallbackIcons[i] || '⚡' });
-      }
-    }
-  });
-
-  if (scores.length === 0) {
-    document.getElementById('vis-ring').style.strokeDashoffset = 2 * Math.PI * 90;
-    document.getElementById('vis-score').textContent = '—';
-    document.getElementById('vis-score').style.color = '';
-    breakdown.innerHTML = '';
-    return;
-  }
-
-  const composite = Math.round(scores.reduce((sum, s) => sum + s.score, 0) / scores.length);
-  const grade = composite >= 80 ? 'good' : composite >= 55 ? 'ok' : 'bad';
-
-  const ring = document.getElementById('vis-ring');
-  const circumference = 2 * Math.PI * 90;
-  ring.style.strokeDashoffset = circumference - (circumference * composite / 100);
-  ring.className = `vis-ring-fill ${grade}`;
-
-  document.getElementById('vis-score').textContent = composite + '%';
-  document.getElementById('vis-score').style.color =
-    composite >= 80 ? 'var(--success)' : composite >= 55 ? 'var(--accent)' : 'var(--danger)';
-
-  breakdown.innerHTML = scores.map(s => {
-    const c = s.score >= 80 ? 'var(--success)' : s.score >= 55 ? 'var(--accent)' : 'var(--danger)';
-    return `
-      <div class="vis-metric">
-        <div class="vis-metric-icon">${s.icon}</div>
-        <div class="vis-metric-info">
-          <div class="vis-metric-name">${s.name}</div>
-          <div class="vis-metric-score" style="color:${c}">${s.score}%</div>
-        </div>
-      </div>
-    `;
+  $('analytics-colors').innerHTML = (data.games || []).slice(0, 10).map(g => `
+    <div class="palette"><span>${esc(g.name)}</span><div>${!g.dominant_colors?.length ? '<span class="note">Image not available</span>' : g.dominant_colors.map(c => `<button class="swatch" style="background:${esc(c)}" data-hex="${esc(c)}" aria-label="Copy ${esc(c)}" title="${esc(c)}" onclick="copyHexValue(this.dataset.hex)"></button>`).join('')}</div></div>`).join('');
+  $('analytics-note').textContent = `Share of ${data.games?.length || 0} popular ${genreName(activeGenre)} games on Steam`;
+  $('analytics-tags').innerHTML = (data.top_tags || []).slice(0, 10).map(t => {
+    const pct = Number(t.percentage) || 0;
+    return `<div class="tag"><span>${esc(t.tag)}</span><div class="bar"><i style="width:${pct}%"></i></div><b>${pct}%</b></div>`;
   }).join('');
 }
 
-// ══════════════════════════════════════════════════════════════════════════════
-// TEMPLATE GENERATOR
-// ══════════════════════════════════════════════════════════════════════════════
-function generateDescriptionTemplate() {
-  const data = loadedGenreData[activeGenre];
-  if (!data?.blueprint?.length) {
-    showToast('⚠ No blueprint data available.');
-    return;
+// ── STORE AUDIT ──
+const RULE_WORDS = 300, RULE_SHOTS = 8; // rules of thumb, shown as such
+
+async function analyzePage() {
+  const text = $('steam-url').value.trim(), out = $('page-results'), btn = $('analyze-page-btn');
+  if (!text) { showToast('Enter a game name or Steam link'); return; }
+  if (text.includes('itch.io')) { showToast('itch.io pages are not supported yet'); return; }
+  auditScores = null;
+  out.innerHTML = '<p class="note">Reading the store page</p>';
+  btn.disabled = true;
+  try {
+    const page = await storePage(text);
+    const refs = sandboxGames.filter(g => g.appid !== page.appid);
+    const avg = key => refs.length ? Math.round(refs.reduce((s, g) => s + g[key], 0) / refs.length) : null;
+    const share = (n, target) => target ? Math.min(100, Math.round(n / target * 100)) : 100;
+    const part = (title, n, unit, rule, ref, low, fine) => {
+      const target = ref ?? rule, bar = (label, t, cls) => `<div>${label}: ${t} ${unit}<div class="bar ${cls}"><i style="width:${share(n, t)}%"></i></div></div>`;
+      return { score: share(n, target), html: `<div class="panel"><h2>${title}</h2><div class="figure">${n}<small>${unit}</small></div>
+        ${bar('Rule of thumb', rule, ref === null ? 'lead-bar' : '')}${ref === null ? '' : bar('Your reference games, average', ref, 'lead-bar')}
+        <p>${n < target * 0.8 ? low : fine}</p></div>` };
+    };
+    const desc = part('Long description', page.about_words, 'words', RULE_WORDS, avg('about_words'),
+      'Shorter than the comparison. Say what the player does minute to minute, then list the main features.',
+      'Long enough. Break it up with subheadings and gameplay GIFs so it can be skimmed.');
+    const shots = part('Screenshots', page.screenshots, 'images', RULE_SHOTS, avg('screenshots'),
+      'Fewer than the comparison. Add gameplay from different parts of the game, without debug overlays.',
+      'Enough images. Make the first four show different gameplay, since many visitors see only those.');
+    auditScores = [['Long description', desc.score], ['Screenshots', shots.score]];
+    out.innerHTML = `<h2 class="audited">${esc(page.name)}</h2><div class="audit">${desc.html}${shots.html}</div>
+      ${refs.length ? '' : '<p class="note" style="margin-top:16px">Add reference games on the overview to compare with games like yours.</p>'}`;
+  } catch (e) {
+    out.innerHTML = `<p class="note">${esc(e.message)}</p>`;
+  } finally {
+    btn.disabled = false;
+    updateVisibility();
   }
-  
-  let template = `[b]${data.genre_name} Description Blueprint[/b]\n\n`;
-  
-  data.blueprint.forEach(node => {
-    template += `[h2]${node.section}[/h2]\n`;
-    template += `[i]Target Length: ${node.avg_percent} of page[/i]\n`;
-    template += `<!-- ${node.description} -->\n`;
-    template += `[Write your content for ${node.section} here...]\n\n`;
-  });
-  
-  if (data.common_features && data.common_features.length) {
-    template += `[h2]Key Features[/h2]\n[list]\n`;
-    data.common_features.forEach(f => {
-      template += `[*] ${f}\n`;
-    });
-    template += `[/list]\n\n`;
-  }
-  
-  document.getElementById('template-textarea').value = template;
-  document.getElementById('template-modal').classList.add('show');
 }
 
-function copyTemplateToClipboard() {
-  const text = document.getElementById('template-textarea').value;
-  navigator.clipboard.writeText(text).then(() => {
-    showToast('📋 Template copied to clipboard!');
-    document.getElementById('template-modal').classList.remove('show');
-  });
+// ── READINESS SCORE ──
+function updateVisibility() {
+  const scores = [...(capsuleScores ? [['Capsule', capsuleScores.overall]] : []), ...(auditScores || [])];
+  const total = scores.length ? Math.round(scores.reduce((s, x) => s + x[1], 0) / scores.length) : 0;
+  $('vis-score').innerHTML = scores.length ? `${total}<small>of 100</small>` : 'No checks yet';
+  $('vis-bar').style.width = total + '%';
+  $('vis-breakdown').innerHTML = scores.map(([name, n]) => `<div class="row"><span>${name}</span><b class="${grade(n)}">${n}</b></div>`).join('')
+    || '<p class="note">Analyze a capsule or audit a store page to get a score</p>';
 }
 
-// ══════════════════════════════════════════════════════════════════════════════
-// LAUNCH CHECKLIST
-// ══════════════════════════════════════════════════════════════════════════════
+// ── LAUNCH CHECKLIST ──
 const CHECKLIST_DATA = [
-  {
-    group: '🎨 Steam Capsule Assets',
-    items: [
-      { id: 'cap_main', label: 'Main Capsule (616×353)', hint: 'Required' },
-      { id: 'cap_small', label: 'Small Capsule (231×87)', hint: 'Required' },
-      { id: 'cap_header', label: 'Header Capsule (460×215)', hint: 'Required' },
-      { id: 'cap_hero', label: 'Library Hero (3840×1240)', hint: 'Recommended' },
-      { id: 'cap_logo', label: 'Library Logo (1280×720)', hint: 'Recommended' }
-    ]
-  },
-  {
-    group: '📝 Store Page Content',
-    items: [
-      { id: 'page_short', label: 'Short Description (< 300 chars)', hint: 'Required' },
-      { id: 'page_long', label: 'Long Description (with formatting)', hint: 'Required' },
-      { id: 'page_screenshots', label: 'Screenshots (5-10 recommended)', hint: 'Min 5' },
-      { id: 'page_tags', label: 'Tags Configured (15-20)', hint: 'Required' },
-      { id: 'page_system_req', label: 'System Requirements', hint: 'Required' }
-    ]
-  },
-  {
-    group: '🚀 Launch Preparation',
-    items: [
-      { id: 'launch_demo', label: 'Demo Build Available', hint: 'Recommended' },
-      { id: 'launch_social', label: 'Social Media Accounts Active', hint: 'Recommended' },
-      { id: 'launch_community', label: 'Community Hub Enabled', hint: 'Required' },
-      { id: 'launch_localization', label: 'Localization (at least EN)', hint: 'Required' }
-    ]
-  }
+  { group: 'Store images', items: [
+    ['cap_header', 'Header capsule', '920 × 430'], ['cap_small', 'Small capsule', '462 × 174'], ['cap_main', 'Main capsule', '1232 × 706'],
+    ['cap_vertical', 'Vertical capsule', '748 × 896'], ['cap_library', 'Library capsule', '600 × 900'], ['cap_hero', 'Library hero', '3840 × 1240, no text'], ['cap_logo', 'Library logo', '1280 × 720']] },
+  { group: 'Store page', items: [
+    ['page_short', 'Short description', 'Up to 300 characters'], ['page_long', 'Long description', 'With subheadings'], ['page_screenshots', 'Screenshots', 'At least 5, 1920 × 1080 or larger'],
+    ['page_tags', 'Tags', 'Up to 20'], ['page_system_req', 'System requirements', '']] },
+  { group: 'Before launch', items: [
+    ['launch_demo', 'Demo build', 'Optional'], ['launch_social', 'Social accounts', 'Optional'], ['launch_community', 'Community hub', ''], ['launch_localization', 'Languages', 'English at least']] },
 ];
 
-function loadChecklistState() {
-  try {
-    const saved = localStorage.getItem('playbuild-checklist');
-    if (saved) checklistState = JSON.parse(saved);
-  } catch(e) {}
-  renderChecklist();
+function toggleCheckItem(id, on) {
+  checklistState[id] = on;
+  try { localStorage.setItem('playbuild-checklist', JSON.stringify(checklistState)); } catch (e) { /* private window: ticks last until it closes */ }
+  countChecklist();
 }
 
-function saveChecklistState() {
-  localStorage.setItem('playbuild-checklist', JSON.stringify(checklistState));
-}
-
-function toggleCheckItem(id) {
-  checklistState[id] = !checklistState[id];
-  saveChecklistState();
-  renderChecklist();
+function countChecklist() {
+  const done = items => items.filter(([id]) => checklistState[id]).length;
+  const all = CHECKLIST_DATA.flatMap(g => g.items);
+  $('check-total').textContent = `${done(all)} of ${all.length} done`;
+  CHECKLIST_DATA.forEach((g, i) => { $('check-count-' + i).textContent = `${done(g.items)} of ${g.items.length}`; });
 }
 
 function renderChecklist() {
-  const wrap = document.getElementById('checklist-wrap');
-  const totalItems = CHECKLIST_DATA.reduce((sum, g) => sum + g.items.length, 0);
-  const checkedItems = Object.values(checklistState).filter(Boolean).length;
-  const overallPct = totalItems > 0 ? Math.round((checkedItems / totalItems) * 100) : 0;
-
-  wrap.innerHTML = `
-    <div style="text-align:center;padding:1rem 0 0.5rem">
-      <div style="font-size:0.75rem;color:var(--text-dim);margin-bottom:0.4rem">OVERALL READINESS</div>
-      <div style="font-size:2.5rem;font-weight:800;color:${overallPct>=80?'var(--success)':overallPct>=50?'var(--accent)':'var(--text-dim)'}">${overallPct}%</div>
-      <div style="font-size:0.75rem;color:var(--text-dim)">${checkedItems} of ${totalItems} items complete</div>
-    </div>
-    ${CHECKLIST_DATA.map(group => {
-      const groupChecked = group.items.filter(item => checklistState[item.id]).length;
-      const groupPct = Math.round((groupChecked / group.items.length) * 100);
-      return `
-        <div class="checklist-group">
-          <div class="checklist-group-header">
-            <div class="checklist-group-title">${group.group}</div>
-            <div class="checklist-group-progress">${groupChecked}/${group.items.length}</div>
-          </div>
-          <div class="checklist-progress-bar">
-            <div class="checklist-progress-fill" style="width:${groupPct}%"></div>
-          </div>
-          <div class="checklist-items">
-            ${group.items.map(item => {
-              const checked = checklistState[item.id] ? 'checked' : '';
-              return `
-                <div class="checklist-item ${checked}" onclick="toggleCheckItem('${item.id}')">
-                  <div class="check-box">${checklistState[item.id] ? '✓' : ''}</div>
-                  <span class="check-label">${item.label}</span>
-                  <span class="check-hint">${item.hint}</span>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }).join('')}
-  `;
+  try { checklistState = JSON.parse(localStorage.getItem('playbuild-checklist')) || {}; } catch (e) { checklistState = {}; }
+  $('checklist-wrap').innerHTML = CHECKLIST_DATA.map((g, i) => `
+    <div><h2>${g.group}<span id="check-count-${i}"></span></h2>${g.items.map(([id, label, hint]) => `
+      <label><input type="checkbox" ${checklistState[id] ? 'checked' : ''} onchange="toggleCheckItem('${id}', this.checked)"/><span>${label}</span>${hint ? `<small>${hint}</small>` : ''}</label>`).join('')}</div>`).join('');
+  countChecklist();
 }
 
-// ══════════════════════════════════════════════════════════════════════════════
-// DESCRIPTION EDITOR & GENERATOR
-// ══════════════════════════════════════════════════════════════════════════════
+// ── DESCRIPTION EDITOR ──
 let currentEditorPlatform = 'steam';
 
 function setPlatform(platform) {
   currentEditorPlatform = platform;
-  document.getElementById('platform-steam').classList.toggle('active', platform === 'steam');
-  document.getElementById('platform-itch').classList.toggle('active', platform === 'itch');
-  showToast(`🎯 Target platform changed to ${platform === 'steam' ? 'Steam' : 'Itch.io'}`);
+  $('platform-steam').classList.toggle('active', platform === 'steam');
+  $('platform-itch').classList.toggle('active', platform === 'itch');
+  if (!$('editor-results-wrap').hidden) generateStorePage();
 }
 
 function switchEditorTab(tab) {
-  document.querySelectorAll('.editor-tab-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.textContent.toLowerCase().includes(tab));
-  });
-  document.querySelectorAll('.editor-tab-content').forEach(content => {
-    content.classList.toggle('active', content.id === `editor-tab-${tab}`);
-  });
+  document.querySelectorAll('[data-pane]').forEach(b => b.classList.toggle('active', b.dataset.pane === tab));
+  $('editor-tab-preview').hidden = tab !== 'preview';
+  $('editor-tab-code').hidden = tab !== 'code';
 }
 
 function generateStorePage() {
-  const rawDraft = document.getElementById('editor-raw-draft').value.trim();
-  const genre = document.getElementById('editor-genre').value;
-  const tone = document.getElementById('editor-tone').value;
-  const tags = document.getElementById('editor-tags').value.trim();
-  
-  if (!rawDraft) {
-    showToast('⚠ Please type or paste your raw description draft first');
-    return;
-  }
-
-  document.getElementById('editor-placeholder').style.display = 'none';
-  document.getElementById('editor-results-wrap').style.display = 'flex';
-  buildOptimizedCopy(rawDraft, genre, tone, tags);
+  const draft = $('editor-raw-draft').value.trim();
+  if (!draft) { showToast('Write a few notes about your game first'); return; }
+  $('editor-placeholder').hidden = true;
+  $('editor-results-wrap').hidden = false;
+  buildDraft(draft, $('editor-genre').value, $('editor-tone').value, $('editor-tags').value.trim());
 }
 
-function buildOptimizedCopy(draft, genre, tone, customTags) {
-  // Simple smart draft parser: extract interesting looking words/short sentences
-  const sentences = draft.split(/[.!?]+/).map(s => s.trim()).filter(s => s.length > 5);
-  const coreHookSentence = sentences[0] || "[FILL IN: one sentence that hooks the player]";
-  
-  const featureNames = customTags ? customTags.split(',').map(t => t.trim()).filter(Boolean) : [];
-  if (!featureNames.length) featureNames.push('[FILL IN: feature 1]', '[FILL IN: feature 2]', '[FILL IN: feature 3]');
-  const featureText = '[FILL IN: how your game delivers this]';
+function buildDraft(draft, genre, tone, customTags) {
+  const sentences = (draft.match(/[^.!?]+[.!?]*/g) || []).map(s => s.trim()).filter(s => s.length > 5);
+  const hook = sentences[0] || '[FILL IN: one sentence on what the player does]';
+  const more = sentences.slice(1, 4).join(' ');
+  const features = customTags.split(',').map(t => t.trim()).filter(Boolean);
+  if (!features.length) features.push('[FILL IN: feature 1]', '[FILL IN: feature 2]', '[FILL IN: feature 3]');
+  const how = '[FILL IN: how it works in your game]';
 
-  // Tone settings modifier
-  const toneIntro = {
-    dark: "Plunge into a cold, uncompromising world where danger waits behind every shadow.",
-    cinematic: "Experience a grand, cinematic journey filled with epic moments and heart-stopping setpieces.",
-    cozy: "Relax, take a deep breath, and lose yourself in a cozy, charming world built for comfort.",
-    action: "Get ready for high-octane thrills, explosive combat, and adrenaline-fueled speed.",
-    humorous: "Welcome to a delightfully wacky, chaotic comedy of errors where anything goes!",
-    tactical: "Engage your mind in a highly strategic, deep tactical experience where every detail matters."
-  };
-  const introHook = toneIntro[tone] || toneIntro.cinematic;
+  // Stock phrases read the same on every page, so the tone picks a question to answer instead
+  const mood = {
+    dark: 'what the player is afraid of, and what happens if they fail',
+    cinematic: 'the one scene players will remember',
+    cozy: 'what a calm evening with the game looks like',
+    action: 'what a good ten seconds of play feels like',
+    humorous: 'the silliest thing that can happen, told straight',
+    tactical: 'a hard choice the player has to make',
+  }[tone];
+  const intro = `[FILL IN: ${mood}]`;
+  const short = `${hook} [FILL IN: what sets it apart from other ${genreName(genre).replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase())} games]`.slice(0, 300);
+  const reqs = ['OS', 'Processor', 'Memory', 'Graphics', 'Storage'].map(l => `${l}: [FILL IN]`);
 
-  // Format short hook description (< 300 chars)
-  const shortHook = `${introHook} ${coreHookSentence.substring(0, 140)}${coreHookSentence.length > 140 ? '...' : ''}`.substring(0, 290);
-
-  const reqRows = ['OS', 'Processor', 'Memory', 'Graphics', 'Storage'].map(label => `${label}: [FILL IN]`);
-
-  // 1. STEAM FORMAT (BBCode)
-  const steamBBAbout = `[h2]About This Game[/h2]\n${introHook}\n\n${coreHookSentence}. ${sentences.slice(1, 3).join('. ') + (sentences.length > 1 ? '.' : '')}\n\n[h2]Key Features[/h2]\n[list]\n${featureNames.map(f => `[*] [b]${f}[/b] - ${featureText}`).join('\n')}\n[/list]`;
-
-  const steamBBMinReq = reqRows.join('\n');
-  const steamBBRecReq = reqRows.join('\n');
-
-  const steamFullBB = `${shortHook}\n\n=========================================\n\n${steamBBAbout}\n\n=========================================\n\n[b]MINIMUM REQUIREMENTS:[/b]\n${steamBBMinReq}\n\n[b]RECOMMENDED REQUIREMENTS:[/b]\n${steamBBRecReq}`;
-
-  // 2. ITCH FORMAT (HTML)
-  const itchHTMLAbout = `<h2>About the Game</h2>\n<p><strong>${introHook}</strong></p>\n<p>${esc(coreHookSentence)}. ${esc(sentences.slice(1, 3).join('. ')) + (sentences.length > 1 ? '.' : '')}</p>\n<h2>Key Features</h2>\n<ul>\n${featureNames.map(f => `<li><strong>${esc(f)}</strong> - ${featureText}</li>`).join('\n')}\n</ul>`;
-  
-  const itchHTMLMinReq = reqRows.join('<br>');
-  const itchHTMLRecReq = reqRows.join('<br>');
-
-  const itchFullHTML = `Tagline: ${shortHook}\n\n=========================================\n\n${itchHTMLAbout}\n\n=========================================\n\n<strong>MINIMUM REQUIREMENTS:</strong><br>${itchHTMLMinReq}\n\n<strong>RECOMMENDED REQUIREMENTS:</strong><br>${itchHTMLRecReq}`;
-
-  // Bind values based on selected platform
+  let about, code;
   if (currentEditorPlatform === 'steam') {
-    // Renders Preview using HTML equivalent tags
-    document.getElementById('prev-short-desc').textContent = shortHook;
-    document.getElementById('prev-long-desc').innerHTML = esc(steamBBAbout)
-      .replace(/\[h2\]/g, '<h2>').replace(/\[\/h2\]/g, '</h2>')
-      .replace(/\[b\]/g, '<strong>').replace(/\[\/b\]/g, '</strong>')
-      .replace(/\[i\]/g, '<em>').replace(/\[\/i\]/g, '</em>')
-      .replace(/\[list\]/g, '<ul>').replace(/\[\/list\]/g, '</ul>')
-      .replace(/\[\*\]/g, '<li>').replace(/\n/g, '<br>');
-    
-    document.getElementById('prev-sys-min').innerHTML = steamBBMinReq.replace(/\n/g, '<br>');
-    document.getElementById('prev-sys-rec').innerHTML = steamBBRecReq.replace(/\n/g, '<br>');
-    
-    document.getElementById('editor-code-output').value = steamFullBB;
+    const bb = `${intro}\n\n${hook} ${more}\n\n[h2]Key features[/h2]\n[list]\n${features.map(f => `[*] [b]${f}[/b]: ${how}`).join('\n')}\n[/list]`;
+    about = esc(bb).replace(/\[(\/?)h2\]\n?/g, '<$1h2>').replace(/\[(\/?)b\]/g, '<$1strong>')
+      .replace(/\[(\/?)list\]\n?/g, '<$1ul>').replace(/\[\*\] (.*)\n?/g, '<li>$1</li>').replace(/\n/g, '<br>');
+    code = `SHORT DESCRIPTION\n${short}\n\nABOUT THIS GAME\n${bb}\n\nMINIMUM\n${reqs.join('\n')}\n\nRECOMMENDED\n${reqs.join('\n')}`;
   } else {
-    // Itch HTML
-    document.getElementById('prev-short-desc').textContent = shortHook;
-    document.getElementById('prev-long-desc').innerHTML = itchHTMLAbout;
-    document.getElementById('prev-sys-min').innerHTML = itchHTMLMinReq;
-    document.getElementById('prev-sys-rec').innerHTML = itchHTMLRecReq;
-    
-    document.getElementById('editor-code-output').value = itchFullHTML;
+    about = `<p>${esc(intro)}</p>\n<p>${esc(hook)} ${esc(more)}</p>\n<h2>Key features</h2>\n<ul>\n${features.map(f => `<li><strong>${esc(f)}</strong>: ${how}</li>`).join('\n')}\n</ul>`;
+    code = `<!-- Tagline: ${esc(short)} -->\n${about}\n<h2>System requirements</h2>\n<p><strong>Minimum</strong><br>${reqs.join('<br>')}</p>\n<p><strong>Recommended</strong><br>${reqs.join('<br>')}</p>`;
   }
+  $('prev-short-desc').textContent = short;
+  $('prev-long-desc').innerHTML = about;
+  $('prev-sys-min').innerHTML = $('prev-sys-rec').innerHTML = reqs.join('<br>');
+  $('editor-code-output').value = code;
 }
 
-function copyEditorCodeToClipboard() {
-  const text = document.getElementById('editor-code-output').value;
-  if (!text) return;
-  
-  navigator.clipboard.writeText(text).then(() => {
-    showToast('📋 Generated description copied to clipboard!');
-  }).catch(() => {
-    showToast('⚠ Failed to copy to clipboard.');
-  });
-}
+// ── START ──
+document.querySelectorAll('[data-genres]').forEach(s => {
+  s.innerHTML = GENRES.map(g => `<option value="${g}">${genreName(g)}</option>`).join('');
+  if (s.id !== 'editor-genre') s.addEventListener('change', () => syncGenreSelection(s.value));
+});
+initAutocomplete('sandbox-input', 'sandbox-ac-dropdown');
+initAutocomplete('steam-url', 'steam-ac-dropdown');
+renderCapsule();
+renderChecklist();
+syncGenreSelection(activeGenre);

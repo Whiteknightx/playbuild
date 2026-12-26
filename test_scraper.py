@@ -30,6 +30,13 @@ class SavedPages(unittest.TestCase):
 
 
 class NoData(unittest.TestCase):
+    def test_header_comes_from_the_page_and_missing_image_has_no_colors(self):
+        page = mock.MagicMock(status_code=200, text='<img class="game_header_image_full" src="https://x.test/ab12/header.jpg">')
+        with mock.patch.object(p.requests, "get", return_value=page):
+            self.assertEqual(p.scrape_game_details(1)["capsule_url"], "https://x.test/ab12/header.jpg")
+        with mock.patch.object(p.requests, "get", side_effect=OSError):
+            self.assertEqual(p.get_dominant_colors("https://x.test/header.jpg"), [])
+
     def test_empty_scrape_fails_and_writes_nothing(self):
         with tempfile.TemporaryDirectory() as tmp:
             old = os.getcwd()

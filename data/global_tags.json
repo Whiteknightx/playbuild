@@ -1,50 +1,46 @@
 [
   {
     "tag": "Action",
-    "count": 120
-  },
-  {
-    "tag": "Multiplayer",
-    "count": 109
+    "count": 127
   },
   {
     "tag": "Singleplayer",
-    "count": 106
+    "count": 107
+  },
+  {
+    "tag": "Multiplayer",
+    "count": 105
   },
   {
     "tag": "Adventure",
-    "count": 89
-  },
-  {
-    "tag": "Co-op",
-    "count": 79
+    "count": 90
   },
   {
     "tag": "RPG",
-    "count": 75
+    "count": 73
+  },
+  {
+    "tag": "Co-op",
+    "count": 72
   },
   {
     "tag": "Open World",
-    "count": 75
-  },
-  {
-    "tag": "First-Person",
-    "count": 70
+    "count": 72
   },
   {
     "tag": "Atmospheric",
-    "count": 64
+    "count": 70
   },
   {
     "tag": "Story Rich",
+    "count": 63
+  },
+  {
+    "tag": "First-Person",
     "count": 61
   },
   {
-    "tag": "Online Co-Op",
-    "count": 60
-  },
-  {
-    "tag": "Character Customization",
+    "tag": "3D",
     "count": 58
   },
   {
@@ -56,143 +52,151 @@
     "count": 56
   },
   {
-    "tag": "3D",
-    "count": 56
-  },
-  {
-    "tag": "Exploration",
-    "count": 56
-  },
-  {
-    "tag": "PvP",
-    "count": 51
-  },
-  {
-    "tag": "Horror",
-    "count": 48
-  },
-  {
     "tag": "Third Person",
-    "count": 48
+    "count": 56
+  },
+  {
+    "tag": "Online Co-Op",
+    "count": 53
   },
   {
     "tag": "Strategy",
-    "count": 47
+    "count": 52
   },
   {
-    "tag": "FPS",
-    "count": 45
+    "tag": "Exploration",
+    "count": 51
+  },
+  {
+    "tag": "Character Customization",
+    "count": 50
   },
   {
     "tag": "Realistic",
+    "count": 48
+  },
+  {
+    "tag": "PvP",
+    "count": 48
+  },
+  {
+    "tag": "Horror",
     "count": 45
   },
   {
-    "tag": "Sandbox",
-    "count": 44
+    "tag": "Combat",
+    "count": 41
   },
   {
-    "tag": "Fantasy",
+    "tag": "Sandbox",
     "count": 40
   },
   {
-    "tag": "Combat",
+    "tag": "Action-Adventure",
     "count": 39
   },
   {
-    "tag": "Action RPG",
-    "count": 36
+    "tag": "FPS",
+    "count": 38
   },
   {
-    "tag": "Crafting",
-    "count": 36
+    "tag": "Fantasy",
+    "count": 38
   },
   {
-    "tag": "Sci-fi",
-    "count": 36
+    "tag": "Violent",
+    "count": 37
   },
   {
     "tag": "Survival",
-    "count": 36
+    "count": 37
+  },
+  {
+    "tag": "Indie",
+    "count": 35
+  },
+  {
+    "tag": "Tactical",
+    "count": 34
+  },
+  {
+    "tag": "Action RPG",
+    "count": 34
+  },
+  {
+    "tag": "Sci-fi",
+    "count": 34
+  },
+  {
+    "tag": "Third-Person Shooter",
+    "count": 33
   },
   {
     "tag": "Gore",
     "count": 33
   },
   {
-    "tag": "Violent",
-    "count": 33
-  },
-  {
-    "tag": "Indie",
+    "tag": "PvE",
     "count": 33
   },
   {
     "tag": "Early Access",
-    "count": 31
+    "count": 32
   },
   {
-    "tag": "PvE",
-    "count": 31
-  },
-  {
-    "tag": "Tactical",
-    "count": 29
-  },
-  {
-    "tag": "Action-Adventure",
-    "count": 28
+    "tag": "Crafting",
+    "count": 30
   },
   {
     "tag": "Sexual Content",
-    "count": 27
+    "count": 29
+  },
+  {
+    "tag": "Great Soundtrack",
+    "count": 29
   },
   {
     "tag": "Free to Play",
-    "count": 26
+    "count": 28
   },
   {
     "tag": "Puzzle",
+    "count": 27
+  },
+  {
+    "tag": "Team-Based",
+    "count": 25
+  },
+  {
+    "tag": "Dark Fantasy",
     "count": 25
   },
   {
     "tag": "Souls-like",
-    "count": 23
+    "count": 24
   },
   {
-    "tag": "Immersive Sim",
-    "count": 23
-  },
-  {
-    "tag": "Third-Person Shooter",
-    "count": 23
-  },
-  {
-    "tag": "Casual",
-    "count": 23
+    "tag": "Difficult",
+    "count": 24
   },
   {
     "tag": "Building",
     "count": 23
   },
   {
-    "tag": "Great Soundtrack",
+    "tag": "Dark",
     "count": 22
   },
   {
-    "tag": "Dark Fantasy",
+    "tag": "War",
+    "count": 22
+  },
+  {
+    "tag": "Immersive Sim",
     "count": 21
   },
   {
-    "tag": "Team-Based",
-    "count": 21
-  },
-  {
-    "tag": "Base Building",
-    "count": 21
-  },
-  {
-    "tag": "Dark",
+    "tag": "Cinematic",
     "count": 20
   },
   {
@@ -200,119 +204,119 @@
     "count": 20
   },
   {
-    "tag": "War",
+    "tag": "Casual",
     "count": 20
-  },
-  {
-    "tag": "Artificial Intelligence",
-    "count": 20
-  },
-  {
-    "tag": "Nudity",
-    "count": 19
-  },
-  {
-    "tag": "Choices Matter",
-    "count": 19
-  },
-  {
-    "tag": "LGBTQ+",
-    "count": 18
-  },
-  {
-    "tag": "Cinematic",
-    "count": 18
-  },
-  {
-    "tag": "Massively Multiplayer",
-    "count": 18
-  },
-  {
-    "tag": "Military",
-    "count": 17
   },
   {
     "tag": "Survival Horror",
-    "count": 17
-  },
-  {
-    "tag": "Controller",
-    "count": 17
+    "count": 19
   },
   {
     "tag": "Competitive",
+    "count": 19
+  },
+  {
+    "tag": "Artificial Intelligence",
+    "count": 19
+  },
+  {
+    "tag": "Military",
+    "count": 18
+  },
+  {
+    "tag": "Stealth",
+    "count": 18
+  },
+  {
+    "tag": "Nudity",
+    "count": 18
+  },
+  {
+    "tag": "Base Building",
+    "count": 18
+  },
+  {
+    "tag": "Post-apocalyptic",
     "count": 17
   },
   {
-    "tag": "Relaxing",
-    "count": 17
+    "tag": "LGBTQ+",
+    "count": 16
   },
   {
-    "tag": "Zombies",
+    "tag": "Choices Matter",
+    "count": 16
+  },
+  {
+    "tag": "Turn-Based Combat",
     "count": 16
   },
   {
     "tag": "Funny",
-    "count": 16
-  },
-  {
-    "tag": "Difficult",
-    "count": 16
-  },
-  {
-    "tag": "Post-apocalyptic",
-    "count": 16
-  },
-  {
-    "tag": "VR",
     "count": 15
   },
   {
-    "tag": "Family Friendly",
+    "tag": "Replay Value",
     "count": 15
   },
   {
-    "tag": "Loot",
+    "tag": "Zombies",
     "count": 14
   },
   {
-    "tag": "Stealth",
+    "tag": "Female Protagonist",
     "count": 14
   },
   {
     "tag": "Hack and Slash",
+    "count": 14
+  },
+  {
+    "tag": "2D",
+    "count": 14
+  },
+  {
+    "tag": "Massively Multiplayer",
+    "count": 14
+  },
+  {
+    "tag": "Relaxing",
+    "count": 14
+  },
+  {
+    "tag": "VR",
     "count": 13
   },
   {
-    "tag": "Replay Value",
+    "tag": "Controller",
     "count": 13
   },
   {
-    "tag": "Turn-Based Combat",
+    "tag": "Family Friendly",
     "count": 13
   },
   {
-    "tag": "MMORPG",
-    "count": 12
+    "tag": "Management",
+    "count": 13
   },
   {
     "tag": "Co-op Campaign",
     "count": 12
   },
   {
-    "tag": "Cute",
+    "tag": "Comedy",
     "count": 12
   },
   {
-    "tag": "Medieval",
+    "tag": "eSports",
     "count": 12
   },
   {
-    "tag": "Magic",
+    "tag": "RTS",
     "count": 12
   },
   {
-    "tag": "Management",
+    "tag": "Historical",
     "count": 12
   },
   {
@@ -320,35 +324,31 @@
     "count": 11
   },
   {
-    "tag": "Physics",
-    "count": 11
-  },
-  {
-    "tag": "Comedy",
-    "count": 11
-  },
-  {
-    "tag": "Female Protagonist",
-    "count": 11
-  },
-  {
     "tag": "Multiple Endings",
     "count": 11
   },
   {
-    "tag": "Local Co-Op",
+    "tag": "Cute",
     "count": 11
   },
   {
-    "tag": "Space",
+    "tag": "Mystery",
     "count": 11
   },
   {
-    "tag": "Driving",
+    "tag": "Moddable",
     "count": 11
   },
   {
-    "tag": "Hero Shooter",
+    "tag": "Lore-Rich",
+    "count": 11
+  },
+  {
+    "tag": "Colorful",
+    "count": 11
+  },
+  {
+    "tag": "Anime",
     "count": 10
   },
   {
@@ -356,23 +356,15 @@
     "count": 10
   },
   {
-    "tag": "Modern",
+    "tag": "Resource Management",
     "count": 10
   },
   {
-    "tag": "2D",
+    "tag": "Automobile Sim",
     "count": 10
   },
   {
-    "tag": "Futuristic",
-    "count": 10
-  },
-  {
-    "tag": "RTS",
-    "count": 10
-  },
-  {
-    "tag": "Sports",
+    "tag": "Driving",
     "count": 10
   },
   {
@@ -380,11 +372,15 @@
     "count": 9
   },
   {
-    "tag": "Lore-Rich",
+    "tag": "Modern",
     "count": 9
   },
   {
-    "tag": "Crime",
+    "tag": "Physics",
+    "count": 9
+  },
+  {
+    "tag": "MMORPG",
     "count": 9
   },
   {
@@ -392,11 +388,15 @@
     "count": 9
   },
   {
-    "tag": "Mystery",
+    "tag": "Space",
     "count": 9
   },
   {
-    "tag": "Looter Shooter",
+    "tag": "Medieval",
+    "count": 9
+  },
+  {
+    "tag": "Strategy RPG",
     "count": 9
   }
 ]

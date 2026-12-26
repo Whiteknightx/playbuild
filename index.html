@@ -3,583 +3,266 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>PLAYBUILD — Steam Developer Toolkit</title>
-<meta name="description" content="PlayBuild is the toolkit every indie developer opens before pressing Publish on Steam. Analyze capsules, audit Steam pages, simulate shelf visibility, and track launch readiness."/>
-<meta name="keywords" content="steam capsule analyzer, indie game tools, steam page analyzer, game marketing, steam visibility, indie developer, playbuild, playindex"/>
-<meta property="og:title" content="PlayBuild — Steam Developer Toolkit"/>
-<meta property="og:description" content="Analyze your capsule. Audit your Steam page. Simulate shelf visibility. Launch better."/>
+<title>PlayBuild: check your Steam page before launch</title>
+<meta name="description" content="Check your Steam capsule, see it on a shelf of real games, draft your description and track what is left before launch."/>
+<meta property="og:title" content="PlayBuild: check your Steam page before launch"/>
+<meta property="og:description" content="Check your capsule, see it among real games, and track what is left before launch."/>
 <meta property="og:type" content="website"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-
-<!-- ═══════════ BOOT SCREEN ═══════════ -->
-<div id="boot">
-  <div class="boot-logo">PLAYBUILD</div>
-  <div class="boot-sub" style="animation-delay:0.3s">STEAM DEVELOPER TOOLKIT</div>
-  <div class="boot-bar-wrap"><div class="boot-bar"></div></div>
-  <div class="boot-status" style="animation-delay:0.8s">LOADING ANALYSIS ENGINE...</div>
-  <div class="boot-status" style="animation-delay:1.5s">CONNECTING TO STEAM STORE...</div>
-  <div class="boot-status" style="animation-delay:2.0s;color:var(--success)">✓ SYSTEMS ONLINE</div>
-</div>
-
-<!-- ═══════════ APP ═══════════ -->
 <div id="app">
-
-  <!-- HEADER -->
-  <header class="header">
-    <a class="header-logo" onclick="switchTab('dashboard')">
-      PLAYBUILD
-      <span class="header-logo-sub">Developer Toolkit</span>
-    </a>
-
-    <nav class="header-nav" id="nav">
-      <button class="nav-tab active" data-tab="dashboard">Dashboard</button>
-      <button class="nav-tab" data-tab="capsule">Capsule Analyzer</button>
-      <button class="nav-tab" data-tab="shelf">Shelf Simulator</button>
-      <button class="nav-tab" data-tab="page-analyzer">Store Auditors</button>
-      <button class="nav-tab" data-tab="editor">Description Editor</button>
-      <button class="nav-tab" data-tab="research">Research & Blueprints</button>
-      <button class="nav-tab" data-tab="analytics">Analytics & Trends</button>
-      <button class="nav-tab" data-tab="visibility">Visibility Score</button>
-      <button class="nav-tab" data-tab="checklist">Launch Checklist</button>
+  <aside class="side">
+    <button class="logo" data-go="dashboard">PlayBuild</button>
+    <nav id="nav" aria-label="Tools">
+      <button class="nav-tab active" data-tab="dashboard">Overview</button>
+      <button class="nav-tab" data-tab="capsule">Capsule analyzer</button>
+      <button class="nav-tab" data-tab="shelf">Shelf simulator</button>
+      <button class="nav-tab" data-tab="page-analyzer">Store audit</button>
+      <button class="nav-tab" data-tab="editor">Description editor</button>
+      <button class="nav-tab" data-tab="research">Description blueprint</button>
+      <button class="nav-tab" data-tab="analytics">Colors and tags</button>
+      <button class="nav-tab" data-tab="visibility">Readiness score</button>
+      <button class="nav-tab" data-tab="checklist">Launch checklist</button>
     </nav>
+    <a class="side-link" href="https://whiteknightx.github.io/playindex-dashboard/">PlayIndex, new demos</a>
+  </aside>
 
-    <div class="header-right">
-      <a class="crosslink-btn" href="https://whiteknightx.github.io/playindex-dashboard/" target="_blank" rel="noopener">
-        🎮 <span class="crosslink-text">PlayIndex</span>
-      </a>
-    </div>
-  </header>
-
-  <!-- ═══════════ DASHBOARD HOME ═══════════ -->
-  <div class="section active" id="sec-dashboard">
+  <main>
+  <!-- OVERVIEW -->
+  <section class="section active" id="sec-dashboard">
     <div class="hero">
-      <div class="hero-badge">🚀 Now in Beta</div>
-      <h1>Analyze. Optimize.<br/><span class="gradient">Launch Better.</span></h1>
-      <p class="hero-desc">
-        The toolkit every indie developer opens before pressing Publish on Steam.
-        Analyze your capsule, audit your store page, and track launch readiness — all in one place.
-      </p>
-      <div class="hero-actions">
-        <button class="btn btn-primary" onclick="switchTab('capsule')">🔬 Analyze Capsule</button>
-        <button class="btn btn-ghost" onclick="switchTab('page-analyzer')">🌐 Store Auditors</button>
-      </div>
-    </div>
-
-    <!-- REFERENCE SANDBOX SETUP -->
-    <div class="panel" style="max-width:800px; margin: 0 auto 3rem auto; padding: 2rem; position: relative; z-index: 20;">
-      <div class="panel-title"><span class="dot purple"></span> STEP 1: DEFINE YOUR REFERENCE SANDBOX</div>
-      <p style="font-size:0.9rem; color:var(--text-dim); margin-bottom:1.5rem;">
-        Before auditing your game, select your genre and add competitor/reference games. This establishes a custom baseline (average description length, screenshot count and capsule colors) for direct comparison.
-      </p>
-      
-      <div class="sandbox-controls" style="display:flex; flex-direction:column; gap:1.2rem;">
-        <div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
-          <div style="display:flex; flex-direction:column; gap:0.4rem; min-width:180px;">
-            <label style="font-size:0.75rem; font-weight:700; color:var(--text-dim);">GENRE CLASS</label>
-            <select class="shelf-select" id="sandbox-genre" onchange="syncGenreSelection(this.value)" style="width:100%;">
-              <option value="horror">Horror</option>
-              <option value="action">Action</option>
-              <option value="rpg">RPG</option>
-              <option value="strategy">Strategy</option>
-              <option value="puzzle">Puzzle</option>
-              <option value="simulation">Simulation</option>
-              <option value="adventure">Adventure</option>
-            </select>
-          </div>
-          
-          <div style="display:flex; flex-direction:column; gap:0.4rem; flex-grow:1; min-width:250px;">
-            <label style="font-size:0.75rem; font-weight:700; color:var(--text-dim);">ADD REFERENCE GAME (NAME OR STEAM URL)</label>
-            <div style="display:flex; gap:0.5rem; width:100%; flex-wrap:nowrap;">
-              <select class="shelf-select" id="search-source" style="padding:0.7rem; min-width:120px; width:auto; margin:0; flex-shrink:0;">
-                <option value="all">🌐 Combined</option>
-                <option value="steam">🎮 Steam</option>
-                <option value="itch">🍃 Itch.io</option>
-              </select>
-              <div class="autocomplete-wrapper" style="flex-grow:1;">
-                <input type="text" class="url-input" id="sandbox-input" placeholder="e.g. Hades, Dead Cells, or Steam URL" style="margin:0; width:100%;" autocomplete="off" />
-                <div class="autocomplete-dropdown" id="sandbox-ac-dropdown"></div>
-              </div>
-              <button class="btn btn-primary" onclick="addReferenceGame()" style="white-space:nowrap; flex-shrink:0;">➕ Add</button>
-            </div>
-          </div>
-        </div>
-
-        <div id="sandbox-list-panel" style="display:none; border-top:1px solid var(--border); padding-top:1rem;">
-          <label style="font-size:0.75rem; font-weight:700; color:var(--text-dim); display:block; margin-bottom:0.8rem;">ACTIVE REFERENCE SANDBOX (COMPETING AGAINST)</label>
-          <div class="competitor-list" id="sandbox-games-list" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:1rem;">
-            <!-- Reference items added dynamically -->
-          </div>
+      <div>
+        <h1>See your Steam page the way players will</h1>
+        <p class="lead">Check your capsule, place it on a shelf of real games, and see what is left before launch.</p>
+        <div class="actions">
+          <button class="btn main" data-go="capsule">Check a capsule</button>
+          <button class="btn" data-go="page-analyzer">Audit a store page</button>
         </div>
       </div>
+      <div class="shelf hero-shelf" id="hero-shelf"></div>
     </div>
 
-    <div class="features-grid">
-      <div class="feature-card" onclick="switchTab('capsule')">
-        <div class="feature-icon purple">🎨</div>
-        <h3>Capsule Analyzer</h3>
-        <p>Upload your Steam capsule art and receive a browser-based estimate of logo readability, composition, genre clarity, and shelf visibility.</p>
-        <span class="feature-tag ready">Ready</span>
+    <div class="panel">
+      <h2>Your reference games</h2>
+      <p class="note">Pick your genre and add games like yours. The store audit compares your page with them.</p>
+      <div class="controls">
+        <label class="field-label">Genre<select class="field" id="sandbox-genre" data-genres></select></label>
+        <label class="field-label grow" for="sandbox-input">Add a game
+          <span class="ac-wrap"><input type="text" class="field" id="sandbox-input" placeholder="Name or Steam link" autocomplete="off" data-lookup/><span class="ac" id="sandbox-ac-dropdown"></span></span>
+        </label>
+        <button class="btn main" id="sandbox-add" onclick="addReferenceGame()" data-lookup>Add</button>
       </div>
-
-      <div class="feature-card" onclick="switchTab('shelf')">
-        <div class="feature-icon amber">🏪</div>
-        <h3>Shelf Simulator</h3>
-        <p>See your capsule next to real Steam games. Does it stand out on the shelf? Test it before publishing.</p>
-        <span class="feature-tag ready">Ready</span>
-      </div>
-
-      <div class="feature-card" onclick="switchTab('page-analyzer')">
-        <div class="feature-icon green">🌐</div>
-        <h3>Store Auditors</h3>
-        <p>Paste your Steam URL and receive an audit of your description length and screenshot count.</p>
-        <span class="feature-tag ready">Ready</span>
-      </div>
-
-      <div class="feature-card" onclick="switchTab('research')">
-        <div class="feature-icon purple">🧬</div>
-        <h3>Research & Blueprints</h3>
-        <p>Research your genre, analyze competitors, and see a suggested structure for your Steam description page.</p>
-        <span class="feature-tag ready">Ready</span>
-      </div>
-
-      <div class="feature-card" onclick="switchTab('analytics')">
-        <div class="feature-icon cyan">📊</div>
-        <h3>Analytics & Trends</h3>
-        <p>Discover dominant colors of successful capsules and tag trends for competitive Steam genres.</p>
-        <span class="feature-tag ready">Ready</span>
-      </div>
-
-      <div class="feature-card" onclick="switchTab('visibility')">
-        <div class="feature-icon cyan">📊</div>
-        <h3>Visibility Score</h3>
-        <p>A single composite score combining every analysis into one dashboard. See exactly where you need to improve.</p>
-        <span class="feature-tag ready">Ready</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══════════ CAPSULE ANALYZER ═══════════ -->
-  <div class="section" id="sec-capsule">
-    <div class="section-hero">
-      <h2>🎨 Capsule Analyzer</h2>
-      <p>Upload your Steam capsule (460×215 or similar) for a rough estimate from colour and contrast checks run in your browser.</p>
+      <p class="note lookup-off" hidden></p>
+      <div class="refs" id="sandbox-games-list"></div>
     </div>
 
-    <div class="analyzer-layout">
-      <div class="panel" style="animation-delay:0.05s">
-        <div class="panel-title"><span class="dot purple"></span> CAPSULE UPLOAD</div>
-        <div class="upload-zone" id="capsule-upload">
-          <div class="upload-icon">🖼️</div>
-          <div class="upload-text">Drag & drop your capsule here</div>
-          <div class="upload-hint">or click to browse • PNG, JPG, WebP • max 5MB</div>
+    <div class="tools">
+      <button class="tool" data-go="capsule"><span>Capsule analyzer</span><small>Checks contrast, balance and shape of your capsule art in the browser</small></button>
+      <button class="tool" data-go="shelf"><span>Shelf simulator</span><small>Puts your capsule among real Steam games in your genre</small></button>
+      <button class="tool" data-go="page-analyzer"><span>Store audit</span><small>Compares your description length and screenshot count with your reference games</small></button>
+      <button class="tool" data-go="editor"><span>Description editor</span><small>Turns your notes into a Steam or itch.io page draft with gaps to fill in</small></button>
+      <button class="tool" data-go="research"><span>Description blueprint</span><small>Suggests a section order for your description, by genre</small></button>
+      <button class="tool" data-go="analytics"><span>Colors and tags</span><small>Shows the main colors and most common tags among games in your genre</small></button>
+      <button class="tool" data-go="visibility"><span>Readiness score</span><small>Averages every check you have run here</small></button>
+      <button class="tool" data-go="checklist"><span>Launch checklist</span><small>Tracks the images, text and settings Steam asks for</small></button>
+    </div>
+  </section>
+
+  <!-- CAPSULE -->
+  <section class="section" id="sec-capsule">
+    <div class="section-head">
+      <h1>Capsule analyzer</h1>
+      <p>Rough checks of light, contrast and shape. The image stays in your browser.</p>
+    </div>
+    <div class="split">
+      <div class="panel">
+        <h2>Your capsule</h2>
+        <label class="drop crop" id="capsule-upload">
           <input type="file" id="capsule-file" accept="image/png,image/jpeg,image/webp"/>
-        </div>
-        <div class="upload-actions" id="capsule-actions" style="display:none">
-          <button class="btn btn-primary btn-sm" onclick="analyzeCapsule()">🔬 Analyze</button>
-          <button class="btn btn-ghost btn-sm" onclick="clearCapsule()">✕ Clear</button>
-        </div>
-      </div>
-
-      <div class="panel" style="animation-delay:0.1s">
-        <div class="panel-title"><span class="dot amber"></span> ANALYSIS RESULTS</div>
-        <div id="capsule-results">
-          <div class="empty-state">
-            <div class="empty-icon">📊</div>
-            <p>Upload a capsule image to see<br/>your analysis results here</p>
-          </div>
+          <span id="capsule-preview"></span>
+        </label>
+        <div class="actions" id="capsule-actions" hidden>
+          <button class="btn main" onclick="analyzeCapsule()">Analyze</button>
+          <button class="btn" onclick="clearCapsule()">Clear</button>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- ═══════════ SHELF SIMULATOR ═══════════ -->
-  <div class="section" id="sec-shelf">
-    <div class="section-hero">
-      <h2>🏪 Shelf Simulator</h2>
-      <p>See how your capsule performs alongside real Steam games. Upload your capsule above, then simulate different shelf contexts.</p>
-    </div>
-
-    <div class="shelf-controls">
-      <label>Genre Context:</label>
-      <select class="shelf-select" id="shelf-genre" onchange="syncGenreSelection(this.value)">
-        <option value="horror">Horror</option>
-        <option value="action">Action</option>
-        <option value="rpg">RPG</option>
-        <option value="strategy">Strategy</option>
-        <option value="puzzle">Puzzle</option>
-        <option value="simulation">Simulation</option>
-        <option value="adventure">Adventure</option>
-      </select>
-      <button class="btn btn-ghost btn-sm" onclick="shuffleShelf()">🔀 Shuffle</button>
-      <button class="btn btn-ghost btn-sm" onclick="randomizePosition()">📍 Randomize Position</button>
-    </div>
-
-    <div class="shelf-grid" id="shelf-grid"></div>
-  </div>
-
-  <!-- ═══════════ STORE AUDITORS ═══════════ -->
-  <div class="section" id="sec-page-analyzer">
-    <div class="section-hero">
-      <h2>🌐 Store Auditors</h2>
-      <p>Paste your Steam store page URL or game name to receive a health report. Itch.io auditing is not available yet.</p>
-    </div>
-
-    <div class="page-analyzer-input">
-      <select class="shelf-select" id="auditor-search-source" style="padding:0.7rem; min-width:120px; width:auto; margin:0; flex-shrink:0;">
-        <option value="steam">🎮 Steam</option>
-      </select>
-      <div class="autocomplete-wrapper" style="flex-grow:1;">
-        <input type="text" class="url-input" id="steam-url" placeholder="Steam URL or Game Name..." autocomplete="off" />
-        <div class="autocomplete-dropdown" id="steam-ac-dropdown"></div>
-      </div>
-      <button class="btn btn-primary" id="analyze-page-btn" onclick="analyzePage()" style="white-space:nowrap; flex-shrink:0;">🔍 Analyze</button>
-    </div>
-
-    <div id="page-results">
-      <div class="metrics-grid" style="grid-template-columns:repeat(auto-fit, minmax(280px, 1fr))">
-        
-        <div class="metric-card" style="display:flex; flex-direction:column; gap:0.4rem;">
-          <div class="metric-label" style="font-size:0.85rem">Description Length</div>
-          <div style="display:flex; justify-content:space-between; align-items:baseline; margin:0.2rem 0;">
-            <div class="metric-score neutral" id="score-desc">—</div>
-            <div style="font-size:0.7rem; color:var(--text-dim);">Guide: <span id="global-desc">—</span> | Sandbox: <span id="sandbox-desc">—</span></div>
-          </div>
-          <div style="font-size:0.6rem; color:var(--text-dim); margin-bottom:0.1rem;">RULE OF THUMB</div>
-          <div class="metric-bar"><div class="metric-bar-fill global-fill" id="fill-global-desc" style="width:0%"></div></div>
-          <div style="font-size:0.6rem; color:var(--accent); margin:0.3rem 0 0.1rem 0;">SANDBOX BENCHMARK</div>
-          <div class="metric-bar" style="border-color:var(--accent-muted)"><div class="metric-bar-fill sandbox-fill" id="fill-sandbox-desc" style="width:0%; background:var(--accent)"></div></div>
-        </div>
-
-        <div class="metric-card" style="display:flex; flex-direction:column; gap:0.4rem;">
-          <div class="metric-label" style="font-size:0.85rem">Screenshots & Media</div>
-          <div style="display:flex; justify-content:space-between; align-items:baseline; margin:0.2rem 0;">
-            <div class="metric-score neutral" id="score-shots">—</div>
-            <div style="font-size:0.7rem; color:var(--text-dim);">Guide: <span id="global-shots">—</span> | Sandbox: <span id="sandbox-shots">—</span></div>
-          </div>
-          <div style="font-size:0.6rem; color:var(--text-dim); margin-bottom:0.1rem;">RULE OF THUMB</div>
-          <div class="metric-bar"><div class="metric-bar-fill global-fill" id="fill-global-shots" style="width:0%"></div></div>
-          <div style="font-size:0.6rem; color:var(--accent); margin:0.3rem 0 0.1rem 0;">SANDBOX BENCHMARK</div>
-          <div class="metric-bar" style="border-color:var(--accent-muted)"><div class="metric-bar-fill sandbox-fill" id="fill-sandbox-shots" style="width:0%; background:var(--accent)"></div></div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- AUDIT DETAILS & RECOMMENDATIONS -->
-    <div class="panel" id="audit-details-panel" style="display:none; margin-top: 1.5rem;">
-      <div class="panel-title"><span class="dot purple"></span> AUDIT RECOMMENDATIONS & BREAKDOWN</div>
-      <div style="display:flex; flex-direction:column; gap:1.2rem;" id="audit-recommendations-list">
-        <!-- Recommendations will load dynamically -->
-      </div>
-    </div>
-
-  </div>
-
-  <!-- ═══════════ RESEARCH & BLUEPRINTS ═══════════ -->
-  <div class="section" id="sec-research">
-    <div class="section-hero">
-      <h2>🧬 Research & Market Blueprints</h2>
-      <p>A suggested description structure for your genre. This is general guidance, not measured from other pages.</p>
-    </div>
-
-    <div class="shelf-controls" style="padding-bottom: 0.5rem;">
-      <label>Select Target Genre:</label>
-      <select class="shelf-select" id="research-genre" onchange="syncGenreSelection(this.value)">
-        <option value="horror">Horror</option>
-        <option value="action">Action</option>
-        <option value="rpg">RPG</option>
-        <option value="strategy">Strategy</option>
-        <option value="puzzle">Puzzle</option>
-        <option value="simulation">Simulation</option>
-        <option value="adventure">Adventure</option>
-      </select>
-    </div>
-
-    <div class="research-layout">
-      <!-- Left: Blueprint flow -->
       <div class="panel">
-        <div class="panel-title"><span class="dot purple"></span> IDEAL DESCRIPTION BLUEPRINT</div>
-        <div class="blueprint-flow" id="blueprint-flow"></div>
-        <div style="margin-top: 1rem;">
-          <button class="btn btn-primary btn-sm" onclick="generateDescriptionTemplate()">📝 Generate Copyable Template</button>
-        </div>
-        <div class="panel-title" style="margin-top: 1.8rem;"><span class="dot green"></span> RECOMMENDED KEY PHRASES</div>
-        <div class="keyword-chips" id="blueprint-keywords"></div>
+        <h2>Results</h2>
+        <div id="capsule-results"></div>
       </div>
+    </div>
+  </section>
 
-      <!-- Right: Competitors -->
+  <!-- SHELF -->
+  <section class="section" id="sec-shelf">
+    <div class="section-head">
+      <h1>Shelf simulator</h1>
+      <p>Your capsule among real Steam games. Add it in the capsule analyzer first.</p>
+    </div>
+    <div class="controls">
+      <label class="field-label">Genre<select class="field" id="shelf-genre" data-genres></select></label>
+      <button class="btn" onclick="shuffleShelf()">Shuffle games</button>
+      <button class="btn" onclick="randomizePosition()">Move my capsule</button>
+    </div>
+    <div class="shelf" id="shelf-grid"></div>
+  </section>
+
+  <!-- STORE AUDIT -->
+  <section class="section" id="sec-page-analyzer">
+    <div class="section-head">
+      <h1>Store audit</h1>
+      <p>Compare a Steam page with your reference games. itch.io pages are not supported yet.</p>
+    </div>
+    <div class="controls">
+      <label class="field-label grow" for="steam-url">Game
+        <span class="ac-wrap"><input type="text" class="field" id="steam-url" placeholder="Name or Steam link" autocomplete="off" data-lookup/><span class="ac" id="steam-ac-dropdown"></span></span>
+      </label>
+      <button class="btn main" id="analyze-page-btn" onclick="analyzePage()" data-lookup>Audit</button>
+    </div>
+    <p class="note lookup-off" hidden></p>
+    <div id="page-results"></div>
+  </section>
+
+  <!-- BLUEPRINT -->
+  <section class="section" id="sec-research">
+    <div class="section-head">
+      <h1>Description blueprint</h1>
+      <p>A suggested order for your description. This is general guidance, not measured from other pages.</p>
+    </div>
+    <div class="controls"><label class="field-label">Genre<select class="field" id="research-genre" data-genres></select></label></div>
+    <div class="split">
       <div class="panel">
-        <div class="panel-title"><span class="dot amber"></span> TOP COMPETITORS IN CLUSTER</div>
-        <div class="competitor-list" id="blueprint-competitors"></div>
-        <div class="panel-title" style="margin-top: 1.8rem;"><span class="dot green"></span> PRIMARY GENRE MECHANICS</div>
-        <div class="keyword-chips" id="blueprint-features"></div>
+        <h2>Section order</h2>
+        <ol class="flow" id="blueprint-flow"></ol>
+        <div class="actions"><button class="btn main" onclick="generateDescriptionTemplate()">Make a template</button></div>
+        <h2>Phrases to consider</h2>
+        <div class="chips" id="blueprint-keywords"></div>
       </div>
-    </div>
-  </div>
-
-  <!-- ═══════════ ANALYTICS & TRENDS ═══════════ -->
-  <div class="section" id="sec-analytics">
-    <div class="section-hero">
-      <h2>📊 Analytics & Market Trends</h2>
-      <p>Investigate capsule design color hex percentages and tag distribution ratios across competitor groups.</p>
-    </div>
-
-    <div class="shelf-controls" style="padding-bottom: 0.5rem;">
-      <label>Genre Segment:</label>
-      <select class="shelf-select" id="analytics-genre" onchange="syncGenreSelection(this.value)">
-        <option value="horror">Horror</option>
-        <option value="action">Action</option>
-        <option value="rpg">RPG</option>
-        <option value="strategy">Strategy</option>
-        <option value="puzzle">Puzzle</option>
-        <option value="simulation">Simulation</option>
-        <option value="adventure">Adventure</option>
-      </select>
-    </div>
-
-    <div class="analytics-layout">
-      <!-- Left: Dominant Colors -->
       <div class="panel">
-        <div class="panel-title"><span class="dot purple"></span> CAPSULE COLOR TREND PALETTES</div>
-        <div class="color-palette-list" id="analytics-colors"></div>
+        <h2>Games in this genre</h2>
+        <div class="games" id="blueprint-competitors"></div>
+        <h2>Common mechanics</h2>
+        <div class="chips" id="blueprint-features"></div>
       </div>
+    </div>
+  </section>
 
-      <!-- Right: Tag competition -->
+  <!-- COLORS AND TAGS -->
+  <section class="section" id="sec-analytics">
+    <div class="section-head">
+      <h1>Colors and tags</h1>
+      <p>What capsules in this genre look like, and which tags they share.</p>
+    </div>
+    <div class="controls"><label class="field-label">Genre<select class="field" id="analytics-genre" data-genres></select></label></div>
+    <div class="split">
       <div class="panel">
-        <div class="panel-title"><span class="dot amber"></span> TAG DISTRIBUTION AND POPULARITY</div>
-        <div class="tags-analytics-list" id="analytics-tags"></div>
+        <h2>Main capsule colors</h2>
+        <p class="note">Pick a color to copy its code</p>
+        <div class="palettes" id="analytics-colors"></div>
+      </div>
+      <div class="panel">
+        <h2>Most common tags</h2>
+        <p class="note" id="analytics-note"></p>
+        <div class="tags" id="analytics-tags"></div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- ═══════════ VISIBILITY SCORE ═══════════ -->
-  <div class="section" id="sec-visibility">
-    <div class="section-hero">
-      <h2>📊 Visibility Score</h2>
-      <p>Your composite readiness score combining every analysis into a single actionable dashboard.</p>
+  <!-- READINESS -->
+  <section class="section" id="sec-visibility">
+    <div class="section-head">
+      <h1>Readiness score</h1>
+      <p>The average of the checks you have run here. It does not predict how visible Steam will make your game.</p>
     </div>
-
-    <div class="visibility-hero">
-      <div class="vis-ring-wrap">
-        <svg viewBox="0 0 200 200">
-          <circle class="vis-ring-bg" cx="100" cy="100" r="90"/>
-          <circle class="vis-ring-fill" id="vis-ring" cx="100" cy="100" r="90"/>
-        </svg>
-        <div class="vis-score-center">
-          <div class="vis-score-num" id="vis-score">—</div>
-          <div class="vis-score-label">VISIBILITY</div>
-        </div>
-      </div>
+    <div class="panel narrow">
+      <div class="figure" id="vis-score"></div>
+      <div class="bar"><i id="vis-bar"></i></div>
+      <div class="rows" id="vis-breakdown"></div>
     </div>
+  </section>
 
-    <div class="vis-breakdown" id="vis-breakdown">
-      <div class="vis-metric">
-        <div class="vis-metric-icon">🎨</div>
-        <div class="vis-metric-info">
-          <div class="vis-metric-name">Capsule</div>
-          <div class="vis-metric-score" style="color:var(--text-dim)">—</div>
-        </div>
-      </div>
-      <div class="vis-metric">
-        <div class="vis-metric-icon">📝</div>
-        <div class="vis-metric-info">
-          <div class="vis-metric-name">Description</div>
-          <div class="vis-metric-score" style="color:var(--text-dim)">—</div>
-        </div>
-      </div>
-      <div class="vis-metric">
-        <div class="vis-metric-icon">📸</div>
-        <div class="vis-metric-info">
-          <div class="vis-metric-name">Screenshots</div>
-          <div class="vis-metric-score" style="color:var(--text-dim)">—</div>
-        </div>
-      </div>
+  <!-- CHECKLIST -->
+  <section class="section" id="sec-checklist">
+    <div class="section-head">
+      <h1>Launch checklist</h1>
+      <p>Saved in this browser. Image sizes are from the Steamworks documentation, read on 25 Dec 2026.</p>
     </div>
-  </div>
+    <p class="check-total" id="check-total" role="status"></p>
+    <div class="checks" id="checklist-wrap"></div>
+  </section>
 
-  <!-- ═══════════ LAUNCH CHECKLIST ═══════════ -->
-  <div class="section" id="sec-checklist">
-    <div class="section-hero">
-      <h2>✅ Launch Readiness Checklist</h2>
-      <p>Track every required asset and milestone before publishing your game on Steam. Click items to mark them complete.</p>
+  <!-- EDITOR -->
+  <section class="section" id="sec-editor">
+    <div class="section-head">
+      <h1>Description editor</h1>
+      <p>Turns your notes into a page draft. Fill in every [FILL IN] with facts about your game.</p>
     </div>
-
-    <div class="checklist-wrap" id="checklist-wrap"></div>
-  </div>
-
-  <!-- ═══════════ DESCRIPTION EDITOR ═══════════ -->
-  <div class="section" id="sec-editor">
-    <div class="section-hero">
-      <h2>✍️ Description Editor & Generator</h2>
-      <p>Convert your raw game description and tags into a store page draft for Steam or Itch.io. Fill in every [FILL IN] with facts about your game.</p>
-    </div>
-
-    <div class="editor-layout">
-      <!-- Left Config Panel -->
-      <div class="panel" style="animation-delay:0.05s; display:flex; flex-direction:column; gap:1.2rem;">
-        <div class="panel-title"><span class="dot purple"></span> GENERATOR SETTINGS</div>
-        
-        <div class="setting-group">
-          <label class="setting-label">Target Platform</label>
-          <div class="platform-toggle">
-            <button class="toggle-btn active" id="platform-steam" onclick="setPlatform('steam')">🎮 Steam (BBCode)</button>
-            <button class="toggle-btn" id="platform-itch" onclick="setPlatform('itch')">🍃 Itch.io (HTML)</button>
+    <div class="split">
+      <div class="panel form">
+        <h2>Your game</h2>
+        <div>
+          <span class="field-label" id="platform-label">Store</span>
+          <div class="toggle" role="group" aria-labelledby="platform-label">
+            <button class="active" id="platform-steam" onclick="setPlatform('steam')">Steam, BBCode</button>
+            <button id="platform-itch" onclick="setPlatform('itch')">itch.io, HTML</button>
           </div>
         </div>
-
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
-          <div class="setting-group">
-            <label class="setting-label">Main Genre</label>
-            <select class="shelf-select" id="editor-genre" style="width:100%;">
-              <option value="horror">Horror</option>
-              <option value="action">Action</option>
-              <option value="rpg">RPG</option>
-              <option value="strategy">Strategy</option>
-              <option value="puzzle">Puzzle</option>
-              <option value="simulation">Simulation</option>
-              <option value="adventure">Adventure</option>
-            </select>
-          </div>
-          <div class="setting-group">
-            <label class="setting-label">Tone & Emotion</label>
-            <select class="shelf-select" id="editor-tone" style="width:100%;">
-              <option value="dark">Dark / Grim</option>
-              <option value="cinematic">Cinematic / Epic</option>
-              <option value="cozy">Cozy / Wholesome</option>
-              <option value="action">Action-packed</option>
-              <option value="humorous">Humorous / Wacky</option>
-              <option value="tactical">Tactical / Deep</option>
-            </select>
-          </div>
+        <div class="pair">
+          <label class="field-label">Genre<select class="field" id="editor-genre" data-genres></select></label>
+          <label class="field-label">Tone<select class="field" id="editor-tone">
+            <option value="dark">Dark</option>
+            <option value="cinematic">Cinematic</option>
+            <option value="cozy">Cozy</option>
+            <option value="action">Action</option>
+            <option value="humorous">Funny</option>
+            <option value="tactical">Tactical</option>
+          </select></label>
         </div>
-
-        <div class="setting-group">
-          <label class="setting-label">Sub-genres & Custom Tags (comma separated)</label>
-          <input type="text" class="url-input" id="editor-tags" placeholder="e.g. Rogue-like, Deckbuilder, Retro, Pixel Art" style="width:100%; margin:0;" />
-        </div>
-
-        <div class="setting-group">
-          <label class="setting-label">Reference Games for Benchmark</label>
-          <div style="font-size:0.75rem; color:var(--text-dim); margin-bottom:0.5rem;" id="editor-sandbox-hint">
-            Uses your active Sandbox games. (Currently <span id="editor-sandbox-count">0</span> games added)
-          </div>
-        </div>
-
-        <div class="setting-group">
-          <label class="setting-label">Raw Game Concept & Draft Details</label>
-          <p style="font-size:0.7rem; color:var(--text-dim); margin-top:-0.4rem; margin-bottom:0.4rem;">
-            Describe the core gameplay, story, features, and what makes your game unique in your own words.
-          </p>
-          <textarea class="raw-draft-input" id="editor-raw-draft" placeholder="Type or paste your raw description draft here... e.g. 'A deckbuilding rogue-like where you control a space train. You collect cargo cards and build defense turrets on train tracks to survive waves of alien beetles...'"></textarea>
-        </div>
-
-        <button class="btn btn-primary" onclick="generateStorePage()" style="width:100%; justify-content:center; padding:0.9rem;">
-          ⚙️ Generate Description Draft
-        </button>
+        <label class="field-label">Features, separated by commas<input type="text" class="field" id="editor-tags" placeholder="Deckbuilding, train defense, pixel art"/></label>
+        <label class="field-label">Notes about your game<textarea class="field" id="editor-raw-draft" rows="8" placeholder="You command a space train. Collect cargo cards and build turrets on the wagons to survive waves of beetles."></textarea></label>
+        <button class="btn main" onclick="generateStorePage()">Make a draft</button>
       </div>
-
-      <!-- Right Output Panel -->
-      <div class="panel" style="animation-delay:0.1s; position:relative; min-height:400px; display:flex; flex-direction:column;">
-        <div class="panel-title" style="margin-bottom:0.5rem;"><span class="dot green"></span> STORE PAGE BLUEPRINT</div>
-
-
-        <!-- Initial Placeholder State -->
-        <div id="editor-placeholder" class="empty-state" style="margin:auto 0;">
-          <div class="empty-icon">✍️</div>
-          <p>Configure settings and write your game concept draft,<br/>then click Generate to create your optimized store page blueprint.</p>
-        </div>
-
-        <!-- Real Generated Result Screen -->
-        <div id="editor-results-wrap" style="display:none; flex-grow:1; flex-direction:column; gap:1rem;">
-          <!-- Tabs selector (Preview vs Code) -->
-          <div class="editor-tabs">
-            <button class="editor-tab-btn active" onclick="switchEditorTab('preview')">👁️ Rich Preview</button>
-            <button class="editor-tab-btn" onclick="switchEditorTab('code')">💻 Code Output</button>
+      <div class="panel">
+        <h2>Draft</h2>
+        <p class="note" id="editor-placeholder">Your draft appears here</p>
+        <div id="editor-results-wrap" hidden>
+          <div class="toggle">
+            <button class="active" data-pane="preview" onclick="switchEditorTab('preview')">Preview</button>
+            <button data-pane="code" onclick="switchEditorTab('code')">Code</button>
           </div>
-
-          <!-- Preview Pane -->
-          <div id="editor-tab-preview" class="editor-tab-content active">
-            <div class="preview-section">
-              <div class="preview-section-title">SHORT DESCRIPTION / HOOK</div>
-              <div class="preview-box font-desc" id="prev-short-desc"></div>
-            </div>
-
-            <div class="preview-section">
-              <div class="preview-section-title">ABOUT THIS GAME</div>
-              <div class="preview-box font-desc" id="prev-long-desc" style="line-height:1.6;"></div>
-            </div>
-
-            <div class="preview-section">
-              <div class="preview-section-title">SYSTEM REQUIREMENTS</div>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
-                <div class="preview-box font-desc" style="font-size:0.75rem;">
-                  <strong style="color:var(--accent); display:block; margin-bottom:0.4rem;">MINIMUM:</strong>
-                  <div id="prev-sys-min"></div>
-                </div>
-                <div class="preview-box font-desc" style="font-size:0.75rem;">
-                  <strong style="color:var(--success); display:block; margin-bottom:0.4rem;">RECOMMENDED:</strong>
-                  <div id="prev-sys-rec"></div>
-                </div>
-              </div>
+          <div id="editor-tab-preview">
+            <h3>Short description</h3>
+            <div class="box" id="prev-short-desc"></div>
+            <h3>About this game</h3>
+            <div class="box" id="prev-long-desc"></div>
+            <h3>System requirements</h3>
+            <div class="pair">
+              <div class="box"><strong>Minimum</strong><div id="prev-sys-min"></div></div>
+              <div class="box"><strong>Recommended</strong><div id="prev-sys-rec"></div></div>
             </div>
           </div>
-
-          <!-- Code Pane -->
-          <div id="editor-tab-code" class="editor-tab-content">
-            <div style="display:flex; flex-direction:column; gap:0.5rem; height:100%; flex-grow:1;">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span class="preview-section-title" style="margin:0;">READY TO COPY MARKUP</span>
-                <button class="btn btn-primary btn-sm" onclick="copyEditorCodeToClipboard()">📋 Copy Code</button>
-              </div>
-              <textarea class="code-textarea" id="editor-code-output" readonly></textarea>
-            </div>
+          <div id="editor-tab-code" hidden>
+            <textarea class="field code" id="editor-code-output" rows="20" aria-label="Page code" readonly></textarea>
+            <div class="actions"><button class="btn main" onclick="copyText('editor-code-output')">Copy code</button></div>
           </div>
         </div>
-
       </div>
     </div>
-  </div>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <span>PLAYBUILD v1.2 — Steam Developer Toolkit</span>
-    <span>Part of the <a href="https://whiteknightx.github.io/playindex-dashboard/" target="_blank" rel="noopener">PlayIndex</a> Ecosystem</span>
-  </footer>
-
+  </section>
+  </main>
 </div>
 
-<!-- MOBILE NAV -->
-<div class="mobile-nav" id="mobile-nav">
-  <button class="mobile-nav-btn active" data-tab="dashboard"><span class="mn-icon">🏠</span>Home</button>
-  <button class="mobile-nav-btn" data-tab="capsule"><span class="mn-icon">🎨</span>Capsule</button>
-  <button class="mobile-nav-btn" data-tab="shelf"><span class="mn-icon">🏪</span>Shelf</button>
-  <button class="mobile-nav-btn" data-tab="research"><span class="mn-icon">🧬</span>Research</button>
-  <button class="mobile-nav-btn" data-tab="analytics"><span class="mn-icon">📊</span>Analytics</button>
-  <button class="mobile-nav-btn" data-tab="checklist"><span class="mn-icon">✅</span>Launch</button>
-</div>
+<div class="toast" id="toast" role="status"></div>
 
-<div class="toast" id="toast"></div>
-
-<!-- TEMPLATE MODAL -->
-<div class="modal" id="template-modal">
-  <div class="modal-content">
-    <div class="modal-header">
-      <h3 style="margin:0;font-size:1rem;color:var(--text)">📝 Generated Description Template</h3>
-      <button class="btn-ghost" style="padding:0.2rem 0.5rem;border:none;cursor:pointer;color:var(--text-dim);" onclick="document.getElementById('template-modal').classList.remove('show')">✕</button>
-    </div>
-    <div class="modal-body">
-      <textarea id="template-textarea" readonly style="width:100%;height:300px;background:var(--bg);color:var(--text);border:1px solid var(--border);padding:1rem;font-family:var(--font-mono);font-size:0.8rem;border-radius:var(--radius-sm);outline:none;resize:vertical;"></textarea>
-    </div>
-    <div class="modal-footer" style="display:flex;justify-content:flex-end;margin-top:1rem;">
-      <button class="btn btn-primary" onclick="copyTemplateToClipboard()">📋 Copy to Clipboard</button>
-    </div>
-  </div>
-</div>
+<dialog id="template-modal" aria-labelledby="template-title">
+  <h2 id="template-title">Description template</h2>
+  <textarea class="field code" id="template-textarea" rows="16" aria-label="Template" readonly></textarea>
+  <form method="dialog" class="actions"><button class="btn">Close</button><button class="btn main" type="button" onclick="copyText('template-textarea')">Copy template</button></form>
+</dialog>
 
 <script src="app.js" defer></script>
 </body>

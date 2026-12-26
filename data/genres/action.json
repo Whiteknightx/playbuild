@@ -1,48 +1,16 @@
 {
   "genre_id": "action",
-  "generated_at": "2026-12-24T02:21:50.400584+00:00",
+  "generated_at": "2026-12-25T04:33:49.594195+00:00",
   "genre_name": "Action",
   "games": [
     {
-      "app_id": 230410,
-      "name": "Warframe",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/230410/header.jpg",
-      "dominant_colors": [
-        "#2c362c",
-        "#475644",
-        "#6f8b75"
-      ],
-      "tags": [
-        "Free to Play",
-        "Looter Shooter",
-        "Action RPG",
-        "Third-Person Shooter",
-        "Action",
-        "RPG",
-        "Third Person",
-        "Massively Multiplayer",
-        "Online Co-Op",
-        "Character Customization",
-        "Co-op",
-        "PvE",
-        "Sci-fi",
-        "Singleplayer",
-        "Space",
-        "Lore-Rich",
-        "Shooter",
-        "Hack and Slash",
-        "Parkour",
-        "Ninja"
-      ]
-    },
-    {
       "app_id": 2767030,
       "name": "Marvel Rivals",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2767030/header.jpg",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2767030/f106388f368f46b5c6d70831968a5d7e79665efb/header_alt_assets_11.jpg?t=1796983207",
       "dominant_colors": [
-        "#48161a",
-        "#743a3a",
-        "#b79282"
+        "#603230",
+        "#917567",
+        "#d9ce79"
       ],
       "tags": [
         "Free to Play",
@@ -68,13 +36,45 @@
       ]
     },
     {
+      "app_id": 570,
+      "name": "Dota 2",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg?t=1796860592",
+      "dominant_colors": [
+        "#281610",
+        "#4e2e21",
+        "#9b754e"
+      ],
+      "tags": [
+        "Free to Play",
+        "MOBA",
+        "Multiplayer",
+        "Strategy",
+        "eSports",
+        "Team-Based",
+        "Competitive",
+        "Action",
+        "Online Co-Op",
+        "PvP",
+        "Difficult",
+        "Co-op",
+        "RTS",
+        "RPG",
+        "Tower Defense",
+        "Fantasy",
+        "Character Customization",
+        "Replay Value",
+        "Action RPG",
+        "Simulation"
+      ]
+    },
+    {
       "app_id": 2694490,
       "name": "Path of Exile 2",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2694490/header.jpg",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/4de5b38ea6defe96eb537cc99c001075aefd94a3/header.jpg?t=1797984923",
       "dominant_colors": [
-        "#160403",
-        "#0d0202",
-        "#36211d"
+        "#141214",
+        "#383a40",
+        "#848f9c"
       ],
       "tags": [
         "Action RPG",
@@ -85,9 +85,9 @@
         "MMORPG",
         "Souls-like",
         "Dark Fantasy",
+        "Multiplayer",
         "Action",
         "Dungeon Crawler",
-        "Multiplayer",
         "Adventure",
         "Online Co-Op",
         "Character Customization",
@@ -102,11 +102,11 @@
     {
       "app_id": 730,
       "name": "Counter-Strike 2",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/162664aa5da85f418105350c5d67ca565f6c3713/header.jpg?t=1793054556",
       "dominant_colors": [
-        "#40260e",
-        "#e48a1d",
-        "#d8cfc4"
+        "#3d240e",
+        "#e4891c",
+        "#d9cec2"
       ],
       "tags": [
         "FPS",
@@ -132,45 +132,13 @@
       ]
     },
     {
-      "app_id": 236390,
-      "name": "War Thunder",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/236390/header.jpg",
-      "dominant_colors": [
-        "#554b5c",
-        "#8290a1",
-        "#c2cad0"
-      ],
-      "tags": [
-        "Free to Play",
-        "Vehicular Combat",
-        "Simulation",
-        "Action",
-        "Combat",
-        "Flight",
-        "VR",
-        "World War II",
-        "War",
-        "Military",
-        "Tanks",
-        "Multiplayer",
-        "Naval Combat",
-        "Massively Multiplayer",
-        "Modern",
-        "Cold War",
-        "Shooter",
-        "Realistic",
-        "Third Person",
-        "Third-Person Shooter"
-      ]
-    },
-    {
       "app_id": 1172470,
       "name": "Apex Legends\u2122",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1172470/header.jpg",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172470/4219c147f1e094297c726d537518babba7f3ae2d/header.jpg?t=1794958367",
       "dominant_colors": [
-        "#c8d8c3",
-        "#76776a",
-        "#e3f6ac"
+        "#6dbda1",
+        "#647e6c",
+        "#bad2c6"
       ],
       "tags": [
         "Free to Play",
@@ -192,17 +160,17 @@
         "Funny",
         "Cyberpunk",
         "Lore-Rich",
-        "Horror"
+        "Cinematic"
       ]
     },
     {
       "app_id": 4435490,
       "name": "Call of Duty\u00ae: Modern Warfare\u00ae 4",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4435490/header.jpg",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/0c492be3204835d71e8b454b6eb1817f8ff68c0d/header.jpg?t=1797360964",
       "dominant_colors": [
-        "#0c0c1d",
-        "#8b5cf6",
-        "#f59e0b"
+        "#040402",
+        "#171510",
+        "#5c5b54"
       ],
       "tags": [
         "Shooter",
@@ -228,41 +196,41 @@
       ]
     },
     {
-      "app_id": 359550,
-      "name": "Tom Clancy's Rainbow Six Siege",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/359550/header.jpg",
+      "app_id": 1091500,
+      "name": "Cyberpunk 2077",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
       "dominant_colors": [
-        "#323235",
-        "#e4ded7",
-        "#94908d"
+        "#62582a",
+        "#faf504",
+        "#f3ed04"
       ],
       "tags": [
+        "Cyberpunk",
+        "Open World",
+        "Nudity",
+        "Singleplayer",
+        "RPG",
+        "Story Rich",
         "FPS",
-        "PvP",
-        "Multiplayer",
-        "Shooter",
-        "Tactical",
-        "eSports",
-        "Competitive",
-        "Online Co-Op",
-        "Action",
-        "Hero Shooter",
-        "Team-Based",
-        "Military",
-        "Strategy",
+        "Sci-fi",
+        "Futuristic",
         "First-Person",
-        "Co-op",
-        "Realistic",
-        "Destruction",
-        "War",
-        "Difficult",
-        "3D"
+        "Atmospheric",
+        "Exploration",
+        "Action",
+        "Violent",
+        "Great Soundtrack",
+        "Action RPG",
+        "Character Customization",
+        "Adventure",
+        "Immersive Sim",
+        "LGBTQ+"
       ]
     },
     {
       "app_id": 1245620,
       "name": "ELDEN RING",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg?t=1790290043",
       "dominant_colors": [
         "#0b1f1c",
         "#223d38",
@@ -292,13 +260,77 @@
       ]
     },
     {
+      "app_id": 230410,
+      "name": "Warframe",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/230410/5d14c0d5b8f09af3b7ee5f84aea51c1e0a357076/header.jpg?t=1796961151",
+      "dominant_colors": [
+        "#1d161b",
+        "#38363f",
+        "#788e97"
+      ],
+      "tags": [
+        "Free to Play",
+        "Looter Shooter",
+        "Action RPG",
+        "Third-Person Shooter",
+        "Action",
+        "RPG",
+        "Third Person",
+        "Massively Multiplayer",
+        "Online Co-Op",
+        "Character Customization",
+        "Co-op",
+        "PvE",
+        "Sci-fi",
+        "Singleplayer",
+        "Space",
+        "Lore-Rich",
+        "Shooter",
+        "Hack and Slash",
+        "Parkour",
+        "Ninja"
+      ]
+    },
+    {
+      "app_id": 236390,
+      "name": "War Thunder",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236390/92ca5ee1aeb1752e3efbf0e88db6c4c6aa02bcae/header.jpg?t=1798023459",
+      "dominant_colors": [
+        "#523143",
+        "#9e6567",
+        "#db9d7f"
+      ],
+      "tags": [
+        "Free to Play",
+        "Vehicular Combat",
+        "Simulation",
+        "Action",
+        "Combat",
+        "Flight",
+        "VR",
+        "World War II",
+        "War",
+        "Military",
+        "Tanks",
+        "Multiplayer",
+        "Naval Combat",
+        "Massively Multiplayer",
+        "Modern",
+        "Cold War",
+        "Shooter",
+        "Realistic",
+        "Third Person",
+        "Third-Person Shooter"
+      ]
+    },
+    {
       "app_id": 3393110,
       "name": "AION 2",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3393110/header.jpg",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3393110/cad086f42fce376b052365dded7db230c5defab2/header.jpg?t=1797805377",
       "dominant_colors": [
-        "#0c0c1d",
-        "#8b5cf6",
-        "#f59e0b"
+        "#213950",
+        "#d4f1f3",
+        "#6aa5b7"
       ],
       "tags": [
         "Free to Play",
@@ -324,201 +356,9 @@
       ]
     },
     {
-      "app_id": 1091500,
-      "name": "Cyberpunk 2077",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg",
-      "dominant_colors": [
-        "#645a22",
-        "#ede603",
-        "#fdf701"
-      ],
-      "tags": [
-        "Cyberpunk",
-        "Open World",
-        "Nudity",
-        "Singleplayer",
-        "RPG",
-        "Story Rich",
-        "FPS",
-        "Sci-fi",
-        "Futuristic",
-        "First-Person",
-        "Atmospheric",
-        "Exploration",
-        "Action",
-        "Violent",
-        "Great Soundtrack",
-        "Action RPG",
-        "Character Customization",
-        "Adventure",
-        "Immersive Sim",
-        "LGBTQ+"
-      ]
-    },
-    {
-      "app_id": 2406770,
-      "name": "Bodycam",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2406770/header.jpg",
-      "dominant_colors": [
-        "#4a1f1f",
-        "#61694b",
-        "#a2ae88"
-      ],
-      "tags": [
-        "Early Access",
-        "FPS",
-        "Realistic",
-        "Tactical",
-        "Multiplayer",
-        "Shooter",
-        "Horror",
-        "Military",
-        "First-Person",
-        "Co-op",
-        "Simulation",
-        "VR",
-        "PvP",
-        "Zombies",
-        "Action",
-        "Immersive Sim",
-        "Team-Based",
-        "Combat",
-        "Wargame",
-        "Physics"
-      ]
-    },
-    {
-      "app_id": 2272360,
-      "name": "Warhammer 40,000: Dawn of War IV",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2272360/header.jpg",
-      "dominant_colors": [
-        "#0c0c1d",
-        "#8b5cf6",
-        "#f59e0b"
-      ],
-      "tags": [
-        "Strategy",
-        "RTS",
-        "Co-op",
-        "Action RTS",
-        "Real Time Tactics",
-        "3D",
-        "Cinematic",
-        "Action",
-        "Aliens",
-        "Realistic",
-        "Dark",
-        "Demons",
-        "Destruction",
-        "Fantasy",
-        "Futuristic",
-        "Sci-fi",
-        "Tactical",
-        "War",
-        "Character Customization",
-        "Combat"
-      ]
-    },
-    {
-      "app_id": 4262460,
-      "name": "ROB RUN",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4262460/header.jpg",
-      "dominant_colors": [
-        "#0c0c1d",
-        "#8b5cf6",
-        "#f59e0b"
-      ],
-      "tags": [
-        "Early Access",
-        "Multiplayer",
-        "Extraction Shooter",
-        "Crime",
-        "Sandbox",
-        "Survival",
-        "Open World",
-        "Looter Shooter",
-        "Heist",
-        "PvP",
-        "Online Co-Op",
-        "Shooter",
-        "Base Building",
-        "Action",
-        "Third-Person Shooter",
-        "Crafting",
-        "RPG",
-        "Building",
-        "Tactical",
-        "Automobile Sim"
-      ]
-    },
-    {
-      "app_id": 553850,
-      "name": "HELLDIVERS\u2122 2",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/553850/header.jpg",
-      "dominant_colors": [
-        "#313958",
-        "#626493",
-        "#ac9ec0"
-      ],
-      "tags": [
-        "Online Co-Op",
-        "PvE",
-        "Third-Person Shooter",
-        "Multiplayer",
-        "Shooter",
-        "Action",
-        "Co-op",
-        "Sci-fi",
-        "Extraction Shooter",
-        "Capitalism",
-        "Space",
-        "Third Person",
-        "Comedy",
-        "Gore",
-        "Great Soundtrack",
-        "Violent",
-        "Difficult",
-        "Psychological Horror",
-        "Singleplayer",
-        "Open World"
-      ]
-    },
-    {
-      "app_id": 3764200,
-      "name": "Resident Evil Requiem",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3764200/header.jpg",
-      "dominant_colors": [
-        "#0c0c1d",
-        "#8b5cf6",
-        "#f59e0b"
-      ],
-      "tags": [
-        "Survival Horror",
-        "Horror",
-        "Zombies",
-        "Third-Person Shooter",
-        "Action",
-        "FPS",
-        "First-Person",
-        "Singleplayer",
-        "Action-Adventure",
-        "Cinematic",
-        "Story Rich",
-        "Realistic",
-        "Dark",
-        "3D",
-        "Female Protagonist",
-        "Post-apocalyptic",
-        "Violent",
-        "Inventory Management",
-        "Modern",
-        "Gore"
-      ]
-    },
-    {
       "app_id": 1174180,
       "name": "Red Dead Redemption 2",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
       "dominant_colors": [
         "#ad0a10",
         "#700208",
@@ -548,105 +388,201 @@
       ]
     },
     {
-      "app_id": 3321460,
-      "name": "Crimson Desert Enhanced",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3321460/header.jpg",
+      "app_id": 2406770,
+      "name": "Bodycam",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/36264077393918f3945447eed3d6374cdf21e69a/header.jpg?t=1797531809",
       "dominant_colors": [
-        "#000000",
-        "#010001",
-        "#191917"
+        "#421718",
+        "#523e40",
+        "#b5aeae"
       ],
       "tags": [
-        "Open World",
-        "Singleplayer",
-        "Action",
-        "Exploration",
-        "Adventure",
-        "Fantasy",
-        "Combat",
-        "RPG",
-        "Medieval",
-        "Action-Adventure",
-        "Third Person",
-        "Dragons",
-        "Choose Your Own Adventure",
-        "Story Rich",
-        "Artificial Intelligence",
-        "Horses",
-        "PvE",
-        "3D",
-        "Gore",
-        "Souls-like"
-      ]
-    },
-    {
-      "app_id": 381210,
-      "name": "Dead by Daylight",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/381210/header.jpg",
-      "dominant_colors": [
-        "#1d2328",
-        "#3f4e5d",
-        "#708ba1"
-      ],
-      "tags": [
-        "Horror",
-        "Multiplayer",
-        "Survival Horror",
-        "Gore",
-        "Online Co-Op",
-        "Co-op",
-        "Survival",
-        "Team-Based",
-        "Violent",
-        "Third Person",
-        "Stealth",
-        "First-Person",
-        "Psychological Horror",
-        "Action",
-        "Atmospheric",
-        "Strategy",
-        "Comedy",
-        "Difficult",
-        "Sexual Content",
-        "LGBTQ+"
-      ]
-    },
-    {
-      "app_id": 2288340,
-      "name": "ACE COMBAT 8: WINGS OF THEVE",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2288340/header.jpg",
-      "dominant_colors": [
-        "#0c0c1d",
-        "#8b5cf6",
-        "#f59e0b"
-      ],
-      "tags": [
-        "Flight",
-        "Action",
-        "Military",
-        "Shooter",
-        "Great Soundtrack",
-        "Vehicular Combat",
-        "Story Rich",
-        "Cinematic",
-        "War",
-        "Wargame",
-        "Singleplayer",
-        "Multiplayer",
-        "Arcade",
-        "Online Co-Op",
+        "Early Access",
+        "FPS",
         "Realistic",
+        "Tactical",
+        "Multiplayer",
+        "Shooter",
+        "Horror",
+        "Military",
+        "First-Person",
         "Co-op",
+        "Simulation",
+        "VR",
         "PvP",
-        "Casual",
-        "3D Platformer",
-        "VR"
+        "Zombies",
+        "Action",
+        "Immersive Sim",
+        "Team-Based",
+        "Combat",
+        "Wargame",
+        "Physics"
+      ]
+    },
+    {
+      "app_id": 3764200,
+      "name": "Resident Evil Requiem",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1798076642",
+      "dominant_colors": [
+        "#5f5657",
+        "#f8f8f8",
+        "#c6c2c3"
+      ],
+      "tags": [
+        "Survival Horror",
+        "Horror",
+        "Zombies",
+        "Third-Person Shooter",
+        "Action",
+        "FPS",
+        "First-Person",
+        "Singleplayer",
+        "Action-Adventure",
+        "Cinematic",
+        "Story Rich",
+        "Realistic",
+        "Dark",
+        "3D",
+        "Female Protagonist",
+        "Post-apocalyptic",
+        "Violent",
+        "Inventory Management",
+        "Modern",
+        "Gore"
+      ]
+    },
+    {
+      "app_id": 2272360,
+      "name": "Warhammer 40,000: Dawn of War IV",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/f50a309da98ef75cbdae400a7d492e36314ce415/header.jpg?t=1797861289",
+      "dominant_colors": [
+        "#743831",
+        "#c0b8b1",
+        "#f2f4ee"
+      ],
+      "tags": [
+        "Strategy",
+        "RTS",
+        "Co-op",
+        "Action RTS",
+        "Real Time Tactics",
+        "3D",
+        "Cinematic",
+        "Action",
+        "Aliens",
+        "Realistic",
+        "Dark",
+        "Demons",
+        "Destruction",
+        "Fantasy",
+        "Futuristic",
+        "Sci-fi",
+        "Tactical",
+        "War",
+        "Character Customization",
+        "Combat"
+      ]
+    },
+    {
+      "app_id": 4262460,
+      "name": "ROB RUN",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg?t=1795595062",
+      "dominant_colors": [
+        "#394f61",
+        "#a18f76",
+        "#e3ded6"
+      ],
+      "tags": [
+        "Early Access",
+        "Multiplayer",
+        "Extraction Shooter",
+        "Crime",
+        "Sandbox",
+        "Survival",
+        "Open World",
+        "Looter Shooter",
+        "Heist",
+        "PvP",
+        "Online Co-Op",
+        "Shooter",
+        "Base Building",
+        "Action",
+        "Third-Person Shooter",
+        "Crafting",
+        "RPG",
+        "Tactical",
+        "Building",
+        "Automobile Sim"
+      ]
+    },
+    {
+      "app_id": 359550,
+      "name": "Tom Clancy's Rainbow Six Siege",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/f9fa77ab29e5e5b1f034ef5ab74858cdfba05e00/header_alt_assets_30.jpg?t=1797341176",
+      "dominant_colors": [
+        "#152431",
+        "#4e6169",
+        "#b6c0c6"
+      ],
+      "tags": [
+        "FPS",
+        "PvP",
+        "Multiplayer",
+        "Shooter",
+        "Tactical",
+        "eSports",
+        "Competitive",
+        "Online Co-Op",
+        "Action",
+        "Hero Shooter",
+        "Team-Based",
+        "Military",
+        "Strategy",
+        "First-Person",
+        "Co-op",
+        "Realistic",
+        "Destruction",
+        "War",
+        "Difficult",
+        "3D"
+      ]
+    },
+    {
+      "app_id": 4115450,
+      "name": "Phantom Blade Zero",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115450/7f882f889630270d3d3fb93825ac6f55b55e7a6c/header.jpg?t=1793261976",
+      "dominant_colors": [
+        "#121311",
+        "#272823",
+        "#494437"
+      ],
+      "tags": [
+        "Action RPG",
+        "Wuxia",
+        "Martial Arts",
+        "Action",
+        "Hack and Slash",
+        "Singleplayer",
+        "Souls-like",
+        "Combat",
+        "Dark Fantasy",
+        "Third Person",
+        "Cinematic",
+        "RPG",
+        "Fast-Paced",
+        "Story Rich",
+        "Violent",
+        "Multiple Endings",
+        "3D",
+        "Lore-Rich",
+        "Atmospheric",
+        "Sexual Content"
       ]
     },
     {
       "app_id": 252490,
       "name": "Rust",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/252490/header.jpg",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/header.jpg?t=1781536981",
       "dominant_colors": [
         "#25201e",
         "#654e49",
@@ -676,131 +612,195 @@
       ]
     },
     {
-      "app_id": 4115450,
-      "name": "Phantom Blade Zero",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4115450/header.jpg",
+      "app_id": 578080,
+      "name": "PUBG: BATTLEGROUNDS",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/841ea38bc58cabb70aef65365cf50bc2d79329d9/header.jpg?t=1796284799",
       "dominant_colors": [
-        "#0c0c1d",
-        "#8b5cf6",
-        "#f59e0b"
+        "#2c2520",
+        "#544b43",
+        "#b1adaa"
       ],
       "tags": [
-        "Action RPG",
-        "Wuxia",
-        "Martial Arts",
-        "Action",
-        "Hack and Slash",
-        "Singleplayer",
-        "Souls-like",
-        "Combat",
-        "Dark Fantasy",
-        "Third Person",
-        "Cinematic",
-        "RPG",
-        "Fast-Paced",
-        "Story Rich",
-        "Violent",
-        "Multiple Endings",
-        "3D",
-        "Lore-Rich",
-        "Atmospheric",
-        "Sexual Content"
-      ]
-    },
-    {
-      "app_id": 1144200,
-      "name": "Ready or Not",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1144200/header.jpg",
-      "dominant_colors": [
-        "#510507",
-        "#5e1e1d",
-        "#97726c"
-      ],
-      "tags": [
-        "Tactical",
-        "Realistic",
-        "FPS",
+        "Survival",
         "Shooter",
+        "Battle Royale",
         "Multiplayer",
-        "Singleplayer",
-        "Horror",
+        "FPS",
+        "PvP",
+        "Third-Person Shooter",
+        "Action",
+        "Online Co-Op",
+        "Tactical",
         "Co-op",
         "First-Person",
-        "Psychological Horror",
-        "Action",
-        "Violent",
-        "Gun Customization",
-        "Combat",
-        "Crime",
-        "Gore",
-        "Modern",
-        "Atmospheric",
-        "Co-op Campaign",
-        "VR"
+        "Strategy",
+        "Early Access",
+        "Competitive",
+        "Third Person",
+        "Team-Based",
+        "Difficult",
+        "Simulation",
+        "Stealth"
       ]
     },
     {
-      "app_id": 3513350,
-      "name": "Wuthering Waves",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3513350/header.jpg",
+      "app_id": 3321460,
+      "name": "Crimson Desert Enhanced",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3321460/236f3814be7a97d86831800691b6096d449222a8/header.jpg?t=1798107232",
       "dominant_colors": [
-        "#0c0c1d",
-        "#8b5cf6",
-        "#f59e0b"
+        "#d5d3d3",
+        "#705953",
+        "#cfcbc6"
       ],
       "tags": [
         "Open World",
-        "Anime",
-        "Free to Play",
-        "Action",
-        "Story Rich",
-        "RPG",
-        "Adventure",
-        "Combat",
-        "Exploration",
-        "3D",
         "Singleplayer",
+        "Action",
+        "Exploration",
+        "Adventure",
+        "Fantasy",
+        "Combat",
+        "RPG",
+        "Medieval",
+        "Action-Adventure",
         "Third Person",
-        "Souls-like",
-        "Post-apocalyptic",
-        "Co-op",
-        "Multiplayer",
-        "Great Soundtrack",
-        "Hack and Slash",
-        "Sexual Content",
-        "Hentai"
+        "Dragons",
+        "Choose Your Own Adventure",
+        "Story Rich",
+        "Artificial Intelligence",
+        "Horses",
+        "PvE",
+        "3D",
+        "Gore",
+        "Souls-like"
       ]
     },
     {
-      "app_id": 4078430,
-      "name": "STAR WARS: Galactic Racer\u2122",
-      "capsule_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4078430/header.jpg",
+      "app_id": 3240220,
+      "name": "Grand Theft Auto V Enhanced",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg?t=1781187782",
       "dominant_colors": [
-        "#0c0c1d",
-        "#8b5cf6",
-        "#f59e0b"
+        "#261a15",
+        "#8c786a",
+        "#c7cbbc"
       ],
       "tags": [
-        "Racing",
-        "Multiplayer",
-        "Roguelike",
-        "Singleplayer",
-        "Adventure",
-        "Cinematic",
-        "Competitive",
+        "Open World",
+        "Sexual Content",
         "Action",
-        "PvP",
-        "Driving",
-        "Choices Matter",
-        "Sci-fi",
+        "Multiplayer",
+        "Crime",
+        "Shooter",
+        "Third Person",
+        "Adventure",
+        "First-Person",
+        "Racing",
+        "Automobile Sim",
+        "Sandbox",
+        "Nudity",
+        "Third-Person Shooter",
+        "Funny",
+        "Moddable",
+        "Co-op",
         "Atmospheric",
-        "Replay Value",
-        "Controller",
-        "Combat Racing",
-        "Asynchronous Multiplayer",
-        "Sports",
-        "Vehicular Combat",
-        "Destruction"
+        "Comedy",
+        "PvP"
+      ]
+    },
+    {
+      "app_id": 553850,
+      "name": "HELLDIVERS\u2122 2",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/99c6a0ff44e7460b1c501ea6feefc34129c91a44/header.jpg?t=1796723888",
+      "dominant_colors": [
+        "#3f252f",
+        "#74363f",
+        "#a06f6f"
+      ],
+      "tags": [
+        "Online Co-Op",
+        "PvE",
+        "Third-Person Shooter",
+        "Multiplayer",
+        "Shooter",
+        "Action",
+        "Co-op",
+        "Sci-fi",
+        "Extraction Shooter",
+        "Capitalism",
+        "Space",
+        "Third Person",
+        "Comedy",
+        "Gore",
+        "Great Soundtrack",
+        "Violent",
+        "Difficult",
+        "Psychological Horror",
+        "Singleplayer",
+        "Open World"
+      ]
+    },
+    {
+      "app_id": 381210,
+      "name": "Dead by Daylight",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/header.jpg?t=1797955144",
+      "dominant_colors": [
+        "#1d2328",
+        "#3f4e5d",
+        "#708ba1"
+      ],
+      "tags": [
+        "Horror",
+        "Multiplayer",
+        "Survival Horror",
+        "Gore",
+        "Online Co-Op",
+        "Co-op",
+        "Survival",
+        "Team-Based",
+        "Violent",
+        "Third Person",
+        "Stealth",
+        "First-Person",
+        "Psychological Horror",
+        "Action",
+        "Atmospheric",
+        "Strategy",
+        "Comedy",
+        "Difficult",
+        "Sexual Content",
+        "LGBTQ+"
+      ]
+    },
+    {
+      "app_id": 1973530,
+      "name": "Limbus Company",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1973530/header.jpg?t=1797596506",
+      "dominant_colors": [
+        "#010000",
+        "#ae8706",
+        "#1b0802"
+      ],
+      "tags": [
+        "Story Rich",
+        "Lore-Rich",
+        "Free to Play",
+        "Turn-Based Combat",
+        "Visual Novel",
+        "Great Soundtrack",
+        "Turn-Based Tactics",
+        "Singleplayer",
+        "Strategy",
+        "RPG",
+        "Turn-Based Strategy",
+        "Strategy RPG",
+        "Anime",
+        "Dark Fantasy",
+        "2D",
+        "PvE",
+        "Action",
+        "Sci-fi",
+        "Roguelite",
+        "Colorful"
       ]
     }
   ],
@@ -848,8 +848,8 @@
     },
     {
       "tag": "Multiplayer",
-      "count": 18,
-      "percentage": 72
+      "count": 17,
+      "percentage": 68
     },
     {
       "tag": "Co-op",
@@ -862,24 +862,24 @@
       "percentage": 56
     },
     {
-      "tag": "Singleplayer",
+      "tag": "PvP",
       "count": 13,
       "percentage": 52
     },
     {
       "tag": "Online Co-Op",
-      "count": 12,
-      "percentage": 48
-    },
-    {
-      "tag": "PvP",
-      "count": 12,
-      "percentage": 48
+      "count": 13,
+      "percentage": 52
     },
     {
       "tag": "Third Person",
-      "count": 11,
-      "percentage": 44
+      "count": 12,
+      "percentage": 48
+    },
+    {
+      "tag": "First-Person",
+      "count": 12,
+      "percentage": 48
     },
     {
       "tag": "FPS",
@@ -887,34 +887,34 @@
       "percentage": 44
     },
     {
-      "tag": "First-Person",
-      "count": 11,
-      "percentage": 44
-    },
-    {
       "tag": "RPG",
+      "count": 10,
+      "percentage": 40
+    },
+    {
+      "tag": "Singleplayer",
+      "count": 10,
+      "percentage": 40
+    },
+    {
+      "tag": "Third-Person Shooter",
       "count": 9,
       "percentage": 36
     },
     {
-      "tag": "3D",
+      "tag": "Open World",
       "count": 9,
       "percentage": 36
     },
     {
-      "tag": "Adventure",
-      "count": 9,
-      "percentage": 36
+      "tag": "Free to Play",
+      "count": 8,
+      "percentage": 32
     },
     {
-      "tag": "Realistic",
-      "count": 9,
-      "percentage": 36
-    },
-    {
-      "tag": "Combat",
-      "count": 9,
-      "percentage": 36
+      "tag": "Team-Based",
+      "count": 8,
+      "percentage": 32
     }
   ]
 }

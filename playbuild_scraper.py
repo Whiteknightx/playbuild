@@ -118,8 +118,7 @@ def extract_app_id(logo_url):
         pass
     return None
 
-def get_dominant_colors(app_id, num_colors=3):
-    url = f"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/{app_id}/header.jpg"
+def get_dominant_colors(url, num_colors=3):
     try:
         r = requests.get(url, headers=HEADERS, timeout=10)
         r.raise_for_status()
@@ -142,8 +141,7 @@ def get_dominant_colors(app_id, num_colors=3):
             hex_colors.append(f"#{r:02x}{g:02x}{b:02x}")
         return hex_colors
     except Exception:
-        # Return fallback palette based on genre if it fails
-        return ["#0c0c1d", "#8b5cf6", "#f59e0b"]
+        return []  # never a stand-in palette: it would be shown as the game's own colors
 
 def get_games_for_tag(tag_id, count=25):
     url = "https://store.steampowered.com/search/results/"
@@ -199,7 +197,11 @@ def scrape_game_details(app_id):
             # Collapse double lines
             long_desc = re.sub(r'\n+', '\n', long_desc)
 
+        # Newer games keep their header under a hashed path, so read it from the page
+        header = soup.find('img', class_='game_header_image_full')
+
         return {
+            "capsule_url": header.get("src", "") if header else "",
             "tags": tags,
             "short_description": short_desc,
             "long_description": long_desc
@@ -230,16 +232,16 @@ def main():
                 
             print(f"[{idx+1}/{len(items)}] Processing {name} (AppID: {app_id})...")
             
-            colors = get_dominant_colors(app_id)
             details = scrape_game_details(app_id)
             if not details:
                 return None
+            capsule = details["capsule_url"] or f"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/{app_id}/header.jpg"
                 
             return {
                 "app_id": app_id,
                 "name": name,
-                "capsule_url": f"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/{app_id}/header.jpg",
-                "dominant_colors": colors,
+                "capsule_url": capsule,
+                "dominant_colors": get_dominant_colors(capsule),
                 "tags": details["tags"]
             }
 
