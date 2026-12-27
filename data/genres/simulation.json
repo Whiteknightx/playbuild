@@ -1,8 +1,72 @@
 {
   "genre_id": "simulation",
-  "generated_at": "2026-12-25T04:34:11.153840+00:00",
+  "generated_at": "2026-12-27T04:54:45.760521+00:00",
   "genre_name": "Simulation",
   "games": [
+    {
+      "app_id": 5275590,
+      "name": "Dirt Town",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5275590/d94a07a1f6798bd0dfda188926617b9156889f25/header.jpg?t=1797984112",
+      "dominant_colors": [
+        "#9a9643",
+        "#815d39",
+        "#b0bb75"
+      ],
+      "tags": [
+        "Simulation",
+        "Multiplayer",
+        "Sandbox",
+        "Physics",
+        "Driving",
+        "Building",
+        "Automobile Sim",
+        "3D",
+        "Colorful",
+        "Stylized",
+        "Offroad",
+        "Co-op",
+        "Early Access",
+        "Relaxing",
+        "Destruction",
+        "Third Person",
+        "Nature",
+        "Indie",
+        "Snow",
+        "Online Co-Op"
+      ]
+    },
+    {
+      "app_id": 3932890,
+      "name": "Escape from Tarkov",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3932890/388b9e19a2d0f6acda6a5c7b5b417682fab1abdf/header.jpg?t=1798297250",
+      "dominant_colors": [
+        "#12171b",
+        "#2f383c",
+        "#90948e"
+      ],
+      "tags": [
+        "Psychological Horror",
+        "Extraction Shooter",
+        "Gun Customization",
+        "FPS",
+        "Looter Shooter",
+        "Survival Horror",
+        "Tactical",
+        "Shooter",
+        "Realistic",
+        "Military",
+        "Multiplayer",
+        "PvE",
+        "First-Person",
+        "PvP",
+        "Survival",
+        "Online Co-Op",
+        "Action",
+        "War",
+        "Simulation",
+        "Massively Multiplayer"
+      ]
+    },
     {
       "app_id": 2406770,
       "name": "Bodycam",
@@ -36,104 +100,9 @@
       ]
     },
     {
-      "app_id": 4262460,
-      "name": "ROB RUN",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg?t=1795595062",
-      "dominant_colors": [
-        "#394f61",
-        "#a18f76",
-        "#e3ded6"
-      ],
-      "tags": [
-        "Early Access",
-        "Multiplayer",
-        "Extraction Shooter",
-        "Crime",
-        "Sandbox",
-        "Survival",
-        "Open World",
-        "Looter Shooter",
-        "Heist",
-        "PvP",
-        "Online Co-Op",
-        "Shooter",
-        "Base Building",
-        "Action",
-        "Third-Person Shooter",
-        "Crafting",
-        "RPG",
-        "Tactical",
-        "Building",
-        "Automobile Sim"
-      ]
-    },
-    {
-      "app_id": 570,
-      "name": "Dota 2",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg?t=1796860592",
-      "dominant_colors": [
-        "#281610",
-        "#4e2e21",
-        "#9b754e"
-      ],
-      "tags": [
-        "Free to Play",
-        "MOBA",
-        "Multiplayer",
-        "Strategy",
-        "eSports",
-        "Team-Based",
-        "Competitive",
-        "Action",
-        "Online Co-Op",
-        "PvP",
-        "Difficult",
-        "Co-op",
-        "RTS",
-        "RPG",
-        "Tower Defense",
-        "Fantasy",
-        "Character Customization",
-        "Replay Value",
-        "Action RPG",
-        "Simulation"
-      ]
-    },
-    {
-      "app_id": 4080220,
-      "name": "EA SPORTS FC\u2122 27",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/ff6a3779f1ca83aae8ad3878454f6c11008ea24d/header.jpg?t=1797596813",
-      "dominant_colors": [
-        "#4f504b",
-        "#878b8a",
-        "#bbbebf"
-      ],
-      "tags": [
-        "Sports",
-        "Football (Soccer)",
-        "Multiplayer",
-        "Singleplayer",
-        "Open World",
-        "Local Co-Op",
-        "Online Co-Op",
-        "Artificial Intelligence",
-        "Simulation",
-        "Local Multiplayer",
-        "Realistic",
-        "Family Friendly",
-        "PvP",
-        "4 Player Local",
-        "LGBTQ+",
-        "Controller",
-        "Co-op",
-        "Free to Play",
-        "Female Protagonist"
-      ]
-    },
-    {
       "app_id": 236390,
       "name": "War Thunder",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236390/92ca5ee1aeb1752e3efbf0e88db6c4c6aa02bcae/header.jpg?t=1798023459",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236390/92ca5ee1aeb1752e3efbf0e88db6c4c6aa02bcae/header.jpg?t=1798181521",
       "dominant_colors": [
         "#523143",
         "#9e6567",
@@ -160,38 +129,6 @@
         "Realistic",
         "Third Person",
         "Third-Person Shooter"
-      ]
-    },
-    {
-      "app_id": 2483190,
-      "name": "Forza Horizon 6",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/27abb1584a118d50d0e3950fd48d557c51981db7/header.jpg?t=1797379308",
-      "dominant_colors": [
-        "#79676a",
-        "#fbfbfb",
-        "#e2e8eb"
-      ],
-      "tags": [
-        "Racing",
-        "Open World",
-        "Driving",
-        "Multiplayer",
-        "Automobile Sim",
-        "Simulation",
-        "Exploration",
-        "Realistic",
-        "Arcade",
-        "Sports",
-        "Atmospheric",
-        "Singleplayer",
-        "VR",
-        "Online Co-Op",
-        "First-Person",
-        "Co-op",
-        "PvP",
-        "Sandbox",
-        "Funny",
-        "LGBTQ+"
       ]
     },
     {
@@ -227,225 +164,35 @@
       ]
     },
     {
-      "app_id": 4356430,
-      "name": "NBA 2K27",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4356430/9152438fde7de9f4c20b4fd9072ba69f844dacab/header.jpg?t=1796237638",
+      "app_id": 2483190,
+      "name": "Forza Horizon 6",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/27abb1584a118d50d0e3950fd48d557c51981db7/header.jpg?t=1797379308",
       "dominant_colors": [
-        "#3c294e",
-        "#506ca7",
-        "#82c8e6"
+        "#79676a",
+        "#fbfbfb",
+        "#e2e8eb"
       ],
       "tags": [
-        "Sports",
-        "Simulation",
-        "Basketball",
-        "3D",
-        "PvP",
-        "Character Customization",
-        "Co-op",
-        "Multiplayer",
-        "Singleplayer",
-        "Local Co-Op",
-        "Local Multiplayer",
-        "Online Co-Op",
-        "Controller",
-        "eSports",
-        "Management",
-        "Artificial Intelligence",
-        "Team-Based",
-        "Immersive Sim"
-      ]
-    },
-    {
-      "app_id": 5275590,
-      "name": "Dirt Town",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5275590/d94a07a1f6798bd0dfda188926617b9156889f25/header.jpg?t=1797984112",
-      "dominant_colors": [
-        "#9a9643",
-        "#815d39",
-        "#b0bb75"
-      ],
-      "tags": [
-        "Simulation",
-        "Multiplayer",
-        "Sandbox",
-        "Physics",
-        "Driving",
-        "Building",
-        "Automobile Sim",
-        "3D",
-        "Colorful",
-        "Stylized",
-        "Offroad",
-        "Early Access",
-        "Co-op",
-        "Relaxing",
-        "Destruction",
-        "Third Person",
-        "Nature",
-        "Indie",
-        "Snow",
-        "Online Co-Op"
-      ]
-    },
-    {
-      "app_id": 578080,
-      "name": "PUBG: BATTLEGROUNDS",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/841ea38bc58cabb70aef65365cf50bc2d79329d9/header.jpg?t=1796284799",
-      "dominant_colors": [
-        "#2c2520",
-        "#544b43",
-        "#b1adaa"
-      ],
-      "tags": [
-        "Survival",
-        "Shooter",
-        "Battle Royale",
-        "Multiplayer",
-        "FPS",
-        "PvP",
-        "Third-Person Shooter",
-        "Action",
-        "Online Co-Op",
-        "Tactical",
-        "Co-op",
-        "First-Person",
-        "Strategy",
-        "Early Access",
-        "Competitive",
-        "Third Person",
-        "Team-Based",
-        "Difficult",
-        "Simulation",
-        "Stealth"
-      ]
-    },
-    {
-      "app_id": 227300,
-      "name": "Euro Truck Simulator 2",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/9a81dc3126c56637297b654f9dcac057cfd79b77/header.jpg?t=1797325380",
-      "dominant_colors": [
-        "#040202",
-        "#383331",
-        "#a59372"
-      ],
-      "tags": [
-        "Driving",
-        "Transportation",
-        "Simulation",
+        "Racing",
         "Open World",
+        "Driving",
+        "Multiplayer",
         "Automobile Sim",
-        "Realistic",
-        "Moddable",
-        "Relaxing",
+        "Simulation",
         "Exploration",
-        "Economy",
-        "Management",
-        "Immersive Sim",
-        "Atmospheric",
-        "Multiplayer",
-        "Controller",
-        "Family Friendly",
-        "Third Person",
-        "Adventure",
-        "Casual",
-        "Indie"
-      ]
-    },
-    {
-      "app_id": 3932890,
-      "name": "Escape from Tarkov",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3932890/4e3ee96a0776b20386d03290a7ad524d34d32d0e/header.jpg?t=1797599382",
-      "dominant_colors": [
-        "#212734",
-        "#c7d0d2",
-        "#5d6772"
-      ],
-      "tags": [
-        "Psychological Horror",
-        "Extraction Shooter",
-        "Gun Customization",
-        "Looter Shooter",
-        "FPS",
-        "Survival Horror",
-        "Tactical",
-        "Shooter",
         "Realistic",
-        "Military",
-        "Multiplayer",
-        "PvE",
-        "First-Person",
-        "PvP",
-        "Survival",
-        "Online Co-Op",
-        "Action",
-        "War",
-        "Simulation",
-        "Massively Multiplayer"
-      ]
-    },
-    {
-      "app_id": 4530370,
-      "name": "Football Manager 27",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4530370/32b41d18ffaac3d2e1dc1a9c3915538db0ba3fca/header.jpg?t=1796173149",
-      "dominant_colors": [
-        "#75895b",
-        "#3d3e41",
-        "#9aab85"
-      ],
-      "tags": [
-        "Management",
-        "Football (Soccer)",
-        "Simulation",
+        "Arcade",
         "Sports",
-        "eSports",
-        "Strategy",
-        "Tactical",
-        "Realistic",
-        "Resource Management",
-        "Economy",
-        "Sandbox",
-        "Replay Value",
+        "Atmospheric",
         "Singleplayer",
-        "Multiplayer",
-        "Character Customization",
-        "Immersive Sim",
-        "PvE",
-        "3D",
-        "Text-Based",
-        "Strategy RPG"
-      ]
-    },
-    {
-      "app_id": 552990,
-      "name": "World of Warships",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552990/ff9ff26d35b84845cf97e2d1a8b6d3f7353811e0/header.jpg?t=1796842849",
-      "dominant_colors": [
-        "#483827",
-        "#755e40",
-        "#c3b397"
-      ],
-      "tags": [
-        "Naval Combat",
-        "Naval",
-        "World War II",
-        "Massively Multiplayer",
-        "Turn-Based Combat",
-        "Historical",
-        "Realistic",
-        "Military",
-        "War",
-        "Strategy",
-        "Third-Person Shooter",
-        "Simulation",
-        "Tactical",
-        "PvE",
+        "VR",
+        "Online Co-Op",
+        "First-Person",
+        "Co-op",
         "PvP",
-        "Shooter",
-        "Grand Strategy",
-        "Action-Adventure",
-        "RPG",
-        "3D"
+        "Sandbox",
+        "Funny",
+        "LGBTQ+"
       ]
     },
     {
@@ -480,131 +227,34 @@
       ]
     },
     {
-      "app_id": 4019220,
-      "name": "Dressmaker",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4019220/f1cd08127872e60e4c47a4bc3e40d682d94741bf/header.jpg?t=1797584132",
+      "app_id": 4356430,
+      "name": "NBA 2K27",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4356430/9152438fde7de9f4c20b4fd9072ba69f844dacab/header.jpg?t=1796237638",
       "dominant_colors": [
-        "#bc7a9d",
-        "#7f3d55",
-        "#caa8be"
+        "#3c294e",
+        "#506ca7",
+        "#82c8e6"
       ],
       "tags": [
-        "Crafting",
-        "Design & Illustration",
-        "Cozy",
-        "Job Simulator",
+        "Sports",
         "Simulation",
-        "Relaxing",
-        "Singleplayer",
-        "Casual",
-        "Cute",
-        "Life Sim",
-        "Management",
-        "Colorful",
-        "Stylized",
-        "Shop Keeper",
-        "LGBTQ+",
-        "Resource Management",
-        "Family Friendly",
-        "Indie",
-        "Immersive Sim",
-        "Historical"
-      ]
-    },
-    {
-      "app_id": 413150,
-      "name": "Stardew Valley",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
-      "dominant_colors": [
-        "#305f4c",
-        "#38a7d2",
-        "#b9ceb5"
-      ],
-      "tags": [
-        "Farming Sim",
-        "Pixel Graphics",
-        "Multiplayer",
-        "Life Sim",
-        "Relaxing",
-        "RPG",
-        "Simulation",
-        "Agriculture",
-        "Sandbox",
-        "Crafting",
-        "Indie",
-        "Building",
-        "Open World",
-        "Casual",
-        "Singleplayer",
-        "Dating Sim",
-        "2D",
-        "Cute",
-        "Great Soundtrack",
-        "Fishing"
-      ]
-    },
-    {
-      "app_id": 4348910,
-      "name": "Probably Stolen - Cyberpunk Shopkeeper Sim",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4348910/8e4007011f88fe325fc27b05f676420682c8c6fd/header_alt_assets_3.jpg?t=1798042675",
-      "dominant_colors": [
-        "#4b3338",
-        "#7e6458",
-        "#b1916e"
-      ],
-      "tags": [
-        "Shop Keeper",
-        "Simulation",
-        "Trading",
-        "Cyberpunk",
-        "Management",
-        "Inventory Management",
-        "Crafting",
-        "Economy",
-        "Job Simulator",
-        "Choices Matter",
-        "Resource Management",
-        "Story Rich",
-        "Sci-fi",
-        "RPG",
-        "Pixel Graphics",
-        "Singleplayer",
-        "Dystopian",
-        "Capitalism",
-        "Crime",
-        "Multiple Endings"
-      ]
-    },
-    {
-      "app_id": 5335510,
-      "name": "Moon Sweepers",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335510/92148a3acf42721ec2e3fc3791b958d60f8686b9/header_alt_assets_0.jpg?t=1797545746",
-      "dominant_colors": [
-        "#9c99a3",
-        "#4d4144",
-        "#cec9c8"
-      ],
-      "tags": [
-        "Automation",
-        "Artificial Intelligence",
-        "Incremental",
-        "Co-op",
-        "Indie",
-        "Simulation",
-        "Job Simulator",
-        "Cleaning",
-        "Multiplayer",
-        "Relaxing",
-        "Base Building",
-        "Space",
-        "Open World",
-        "Exploration",
-        "Physics",
-        "Driving",
+        "Basketball",
         "3D",
-        "First-Person",
-        "Space Sim",
-        "Strategy"
+        "PvP",
+        "Character Customization",
+        "Co-op",
+        "Multiplayer",
+        "Singleplayer",
+        "Local Co-Op",
+        "Local Multiplayer",
+        "Online Co-Op",
+        "Controller",
+        "eSports",
+        "Management",
+        "Artificial Intelligence",
+        "Team-Based",
+        "Immersive Sim",
+        "Hentai"
       ]
     },
     {
@@ -640,35 +290,66 @@
       ]
     },
     {
-      "app_id": 108600,
-      "name": "Project Zomboid",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/header.jpg?t=1794338497",
+      "app_id": 4080220,
+      "name": "EA SPORTS FC\u2122 27",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/ff6a3779f1ca83aae8ad3878454f6c11008ea24d/header.jpg?t=1797596813",
       "dominant_colors": [
-        "#11141d",
-        "#a3c8d8",
-        "#4b596a"
+        "#4f504b",
+        "#878b8a",
+        "#bbbebf"
       ],
       "tags": [
-        "Survival",
-        "Zombies",
-        "Open World",
+        "Sports",
+        "Football (Soccer)",
         "Multiplayer",
-        "Open World Survival Craft",
-        "Sandbox",
-        "Post-apocalyptic",
-        "Co-op",
-        "Crafting",
-        "Building",
-        "Indie",
-        "Simulation",
-        "RPG",
-        "Survival Horror",
-        "Realistic",
-        "Isometric",
         "Singleplayer",
-        "2D",
-        "Adventure",
-        "Early Access"
+        "Open World",
+        "Local Co-Op",
+        "Online Co-Op",
+        "Artificial Intelligence",
+        "Simulation",
+        "Local Multiplayer",
+        "Realistic",
+        "Family Friendly",
+        "PvP",
+        "4 Player Local",
+        "LGBTQ+",
+        "Controller",
+        "Co-op",
+        "Free to Play",
+        "Female Protagonist"
+      ]
+    },
+    {
+      "app_id": 4019220,
+      "name": "Dressmaker",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4019220/f1cd08127872e60e4c47a4bc3e40d682d94741bf/header.jpg?t=1797584132",
+      "dominant_colors": [
+        "#bc7a9d",
+        "#7f3d55",
+        "#caa8be"
+      ],
+      "tags": [
+        "Crafting",
+        "Design & Illustration",
+        "Cozy",
+        "Job Simulator",
+        "Relaxing",
+        "Simulation",
+        "Singleplayer",
+        "Casual",
+        "Cute",
+        "Life Sim",
+        "Management",
+        "Colorful",
+        "Stylized",
+        "Shop Keeper",
+        "LGBTQ+",
+        "Resource Management",
+        "Family Friendly",
+        "Indie",
+        "Immersive Sim",
+        "Historical"
       ]
     },
     {
@@ -697,74 +378,133 @@
         "2D",
         "Procedural Generation",
         "City Builder",
-        "Building",
         "Indie",
+        "Building",
         "Tactical RPG",
         "Atmospheric"
       ]
     },
     {
-      "app_id": 394360,
-      "name": "Hearts of Iron IV",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394360/67bbd0057627fc2244793bcdd09260c2539499cf/header.jpg?t=1797594898",
+      "app_id": 5335510,
+      "name": "Moon Sweepers",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335510/92148a3acf42721ec2e3fc3791b958d60f8686b9/header_alt_assets_0.jpg?t=1797545746",
       "dominant_colors": [
-        "#79604b",
-        "#4b2c23",
-        "#ad9a87"
+        "#9c99a3",
+        "#4d4144",
+        "#cec9c8"
       ],
       "tags": [
-        "Strategy",
-        "World War II",
-        "Grand Strategy",
-        "War",
-        "Historical",
-        "Military",
-        "Alternate History",
-        "Multiplayer",
-        "Simulation",
-        "Tactical",
-        "Singleplayer",
-        "RTS",
-        "Real-Time with Pause",
-        "Diplomacy",
-        "Sandbox",
+        "Incremental",
+        "Artificial Intelligence",
+        "Automation",
         "Co-op",
-        "Strategy RPG",
+        "Indie",
+        "Simulation",
+        "Job Simulator",
+        "Cleaning",
+        "Multiplayer",
+        "Relaxing",
+        "Base Building",
+        "Space",
         "Open World",
-        "Competitive",
-        "Action"
+        "Exploration",
+        "Physics",
+        "3D",
+        "Driving",
+        "First-Person",
+        "Space Sim",
+        "Strategy"
       ]
     },
     {
-      "app_id": 1326470,
-      "name": "Sons Of The Forest",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/header.jpg?t=1708624856",
+      "app_id": 4348910,
+      "name": "Probably Stolen - Cyberpunk Shopkeeper Sim",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4348910/837d8597c8e8f6c8f75c4b35fc435d780803a922/header.jpg?t=1798042675",
       "dominant_colors": [
-        "#160202",
-        "#2c0a0c",
-        "#293b48"
+        "#3e2c32",
+        "#7d5a50",
+        "#b9906b"
       ],
       "tags": [
-        "Survival",
-        "Open World",
-        "Multiplayer",
-        "Co-op",
-        "Survival Horror",
-        "Base Building",
-        "Horror",
-        "Crafting",
-        "Building",
-        "First-Person",
-        "Exploration",
-        "Adventure",
-        "Singleplayer",
-        "Atmospheric",
-        "Sandbox",
-        "Action-Adventure",
-        "Action",
+        "Shop Keeper",
         "Simulation",
-        "Immersive Sim",
-        "VR"
+        "Trading",
+        "Cyberpunk",
+        "Management",
+        "Inventory Management",
+        "Crafting",
+        "Economy",
+        "Job Simulator",
+        "Choices Matter",
+        "Resource Management",
+        "Story Rich",
+        "Sci-fi",
+        "RPG",
+        "Pixel Graphics",
+        "Singleplayer",
+        "Dystopian",
+        "Capitalism",
+        "Crime",
+        "Multiple Endings"
+      ]
+    },
+    {
+      "app_id": 3940610,
+      "name": "EA SPORTS\u2122 Madden NFL 27",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3940610/8933188ca9465728dad0828372d5126f459205c1/header_alt_assets_2.jpg?t=1796904874",
+      "dominant_colors": [
+        "#07121f",
+        "#14273b",
+        "#6f96af"
+      ],
+      "tags": [
+        "Simulation",
+        "Strategy",
+        "Sports",
+        "Football (American)",
+        "Competitive",
+        "PvP",
+        "Local Co-Op",
+        "Co-op",
+        "Online Co-Op",
+        "Multiplayer",
+        "Singleplayer",
+        "Local Multiplayer",
+        "Artificial Intelligence",
+        "Gambling",
+        "LGBTQ+"
+      ]
+    },
+    {
+      "app_id": 3164500,
+      "name": "Schedule I",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3164500/header.jpg?t=1798107365",
+      "dominant_colors": [
+        "#2e1726",
+        "#77454a",
+        "#a2996c"
+      ],
+      "tags": [
+        "Simulation",
+        "Crime",
+        "Co-op",
+        "Management",
+        "Multiplayer",
+        "Open World",
+        "First-Person",
+        "Crafting",
+        "Automation",
+        "Base Building",
+        "Action",
+        "Building",
+        "Stealth",
+        "Strategy",
+        "Character Customization",
+        "Driving",
+        "Shooter",
+        "Early Access",
+        "Indie",
+        "FPS"
       ]
     },
     {
@@ -797,6 +537,262 @@
         "Class-Based",
         "Open World",
         "Sniper"
+      ]
+    },
+    {
+      "app_id": 284160,
+      "name": "BeamNG.drive",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/284160/17f8af1312bc48e6cd90e5fb639d4981682af260/header.jpg?t=1797333371",
+      "dominant_colors": [
+        "#393432",
+        "#7d7366",
+        "#baaaa1"
+      ],
+      "tags": [
+        "Simulation",
+        "Driving",
+        "Physics",
+        "Realistic",
+        "Destruction",
+        "Automobile Sim",
+        "Sandbox",
+        "Open World",
+        "Multiplayer",
+        "Racing",
+        "Moddable",
+        "Singleplayer",
+        "Early Access",
+        "First-Person",
+        "VR",
+        "Third Person",
+        "Funny",
+        "Action",
+        "Adventure",
+        "Exploration"
+      ]
+    },
+    {
+      "app_id": 108600,
+      "name": "Project Zomboid",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/header.jpg?t=1794338497",
+      "dominant_colors": [
+        "#11141d",
+        "#a3c8d8",
+        "#4b596a"
+      ],
+      "tags": [
+        "Survival",
+        "Zombies",
+        "Open World",
+        "Multiplayer",
+        "Open World Survival Craft",
+        "Sandbox",
+        "Post-apocalyptic",
+        "Co-op",
+        "Crafting",
+        "Building",
+        "Indie",
+        "Simulation",
+        "RPG",
+        "Survival Horror",
+        "Realistic",
+        "Isometric",
+        "Singleplayer",
+        "2D",
+        "Adventure",
+        "Early Access"
+      ]
+    },
+    {
+      "app_id": 270880,
+      "name": "American Truck Simulator",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/270880/a80e5a18363259677ca96c2a39503ea595d2a45f/header.jpg?t=1797427581",
+      "dominant_colors": [
+        "#423b41",
+        "#7f7a68",
+        "#c0b98e"
+      ],
+      "tags": [
+        "Automobile Sim",
+        "Driving",
+        "Open World",
+        "Simulation",
+        "Transportation",
+        "Realistic",
+        "Moddable",
+        "Relaxing",
+        "Exploration",
+        "Economy",
+        "Management",
+        "Atmospheric",
+        "Immersive Sim",
+        "Multiplayer",
+        "Singleplayer",
+        "Adventure",
+        "Family Friendly",
+        "Casual",
+        "Level Editor",
+        "First-Person"
+      ]
+    },
+    {
+      "app_id": 438100,
+      "name": "VRChat",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/header.jpg?t=1796663735",
+      "dominant_colors": [
+        "#0e3068",
+        "#366192",
+        "#d3d8d9"
+      ],
+      "tags": [
+        "VR",
+        "Free to Play",
+        "Multiplayer",
+        "Anime",
+        "Memes",
+        "Funny",
+        "Massively Multiplayer",
+        "First-Person",
+        "Open World",
+        "Early Access",
+        "Simulation",
+        "Casual",
+        "Adventure",
+        "Sandbox",
+        "Comedy",
+        "MMORPG",
+        "Dating Sim",
+        "Survival Horror",
+        "Action",
+        "LGBTQ+"
+      ]
+    },
+    {
+      "app_id": 311210,
+      "name": "Call of Duty\u00ae: Black Ops III",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/311210/header.jpg?t=1780963650",
+      "dominant_colors": [
+        "#100b0a",
+        "#312620",
+        "#7b695c"
+      ],
+      "tags": [
+        "Multiplayer",
+        "Zombies",
+        "FPS",
+        "Shooter",
+        "Action",
+        "First-Person",
+        "Singleplayer",
+        "Co-op",
+        "Futuristic",
+        "Robots",
+        "Hero Shooter",
+        "Sci-fi",
+        "Gore",
+        "Great Soundtrack",
+        "Story Rich",
+        "Atmospheric",
+        "Parkour",
+        "Split Screen",
+        "Quick-Time Events",
+        "Simulation"
+      ]
+    },
+    {
+      "app_id": 1401590,
+      "name": "Disney Dreamlight Valley",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1401590/75d93354f2e88500f256a1cd75ef8c6d25591d14/header.jpg?t=1796825933",
+      "dominant_colors": [
+        "#a680d8",
+        "#875baa",
+        "#c3aed1"
+      ],
+      "tags": [
+        "Relaxing",
+        "Life Sim",
+        "Character Customization",
+        "Exploration",
+        "Adventure",
+        "Simulation",
+        "Sandbox",
+        "Fantasy",
+        "Casual",
+        "Singleplayer",
+        "Story Rich",
+        "Family Friendly",
+        "Farming Sim",
+        "Cooking",
+        "Crafting",
+        "Fishing",
+        "Magic",
+        "Immersive Sim",
+        "3D",
+        "Choose Your Own Adventure"
+      ]
+    },
+    {
+      "app_id": 413150,
+      "name": "Stardew Valley",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
+      "dominant_colors": [
+        "#305f4c",
+        "#38a7d2",
+        "#b9ceb5"
+      ],
+      "tags": [
+        "Farming Sim",
+        "Pixel Graphics",
+        "Multiplayer",
+        "Life Sim",
+        "Relaxing",
+        "RPG",
+        "Simulation",
+        "Agriculture",
+        "Crafting",
+        "Sandbox",
+        "Indie",
+        "Building",
+        "Open World",
+        "Casual",
+        "Singleplayer",
+        "Dating Sim",
+        "2D",
+        "Cute",
+        "Great Soundtrack",
+        "Fishing"
+      ]
+    },
+    {
+      "app_id": 518790,
+      "name": "theHunter: Call of the Wild\u2122",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/518790/2e88f554f349e6846f7c049926d273586a4a6851/header_alt_assets_13.jpg?t=1796731229",
+      "dominant_colors": [
+        "#7b634a",
+        "#442b1e",
+        "#a6a194"
+      ],
+      "tags": [
+        "Hunting",
+        "Open World",
+        "Multiplayer",
+        "Nature",
+        "Relaxing",
+        "FPS",
+        "Stealth",
+        "Simulation",
+        "Survival",
+        "Realistic",
+        "Sandbox",
+        "Co-op",
+        "Online Co-Op",
+        "First-Person",
+        "Walking Simulator",
+        "Immersive Sim",
+        "Shooter",
+        "Sports",
+        "Controller",
+        "Strategy"
       ]
     }
   ],
@@ -839,8 +835,8 @@
   "top_tags": [
     {
       "tag": "Simulation",
-      "count": 24,
-      "percentage": 96
+      "count": 25,
+      "percentage": 100
     },
     {
       "tag": "Multiplayer",
@@ -849,13 +845,13 @@
     },
     {
       "tag": "Singleplayer",
-      "count": 13,
-      "percentage": 52
+      "count": 15,
+      "percentage": 60
     },
     {
-      "tag": "Co-op",
-      "count": 12,
-      "percentage": 48
+      "tag": "Open World",
+      "count": 13,
+      "percentage": 52
     },
     {
       "tag": "Sandbox",
@@ -863,7 +859,7 @@
       "percentage": 48
     },
     {
-      "tag": "Open World",
+      "tag": "Co-op",
       "count": 12,
       "percentage": 48
     },
@@ -873,22 +869,12 @@
       "percentage": 44
     },
     {
-      "tag": "PvP",
+      "tag": "First-Person",
       "count": 11,
       "percentage": 44
     },
     {
-      "tag": "Action",
-      "count": 10,
-      "percentage": 40
-    },
-    {
-      "tag": "Tactical",
-      "count": 9,
-      "percentage": 36
-    },
-    {
-      "tag": "Online Co-Op",
+      "tag": "Early Access",
       "count": 9,
       "percentage": 36
     },
@@ -898,7 +884,17 @@
       "percentage": 36
     },
     {
-      "tag": "Early Access",
+      "tag": "Action",
+      "count": 9,
+      "percentage": 36
+    },
+    {
+      "tag": "Relaxing",
+      "count": 8,
+      "percentage": 32
+    },
+    {
+      "tag": "Online Co-Op",
       "count": 8,
       "percentage": 32
     },
@@ -908,7 +904,7 @@
       "percentage": 32
     },
     {
-      "tag": "Building",
+      "tag": "PvP",
       "count": 8,
       "percentage": 32
     }

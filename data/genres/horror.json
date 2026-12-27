@@ -1,70 +1,38 @@
 {
   "genre_id": "horror",
-  "generated_at": "2026-12-25T04:33:41.775938+00:00",
+  "generated_at": "2026-12-27T04:54:36.874674+00:00",
   "genre_name": "Horror",
   "games": [
     {
-      "app_id": 3764200,
-      "name": "Resident Evil Requiem",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1798076642",
+      "app_id": 2694490,
+      "name": "Path of Exile 2",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/4de5b38ea6defe96eb537cc99c001075aefd94a3/header.jpg?t=1797984923",
       "dominant_colors": [
-        "#5f5657",
-        "#f8f8f8",
-        "#c6c2c3"
+        "#141214",
+        "#383a40",
+        "#848f9c"
       ],
       "tags": [
-        "Survival Horror",
-        "Horror",
-        "Zombies",
-        "Third-Person Shooter",
-        "Action",
-        "FPS",
-        "First-Person",
-        "Singleplayer",
-        "Action-Adventure",
-        "Cinematic",
-        "Story Rich",
-        "Realistic",
-        "Dark",
-        "3D",
-        "Female Protagonist",
-        "Post-apocalyptic",
-        "Violent",
-        "Inventory Management",
-        "Modern",
-        "Gore"
-      ]
-    },
-    {
-      "app_id": 2406770,
-      "name": "Bodycam",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/36264077393918f3945447eed3d6374cdf21e69a/header.jpg?t=1797531809",
-      "dominant_colors": [
-        "#421718",
-        "#523e40",
-        "#b5aeae"
-      ],
-      "tags": [
-        "Early Access",
-        "FPS",
-        "Realistic",
-        "Tactical",
+        "Action RPG",
+        "Hack and Slash",
+        "RPG",
+        "Loot",
+        "Isometric",
+        "MMORPG",
+        "Souls-like",
+        "Dark Fantasy",
         "Multiplayer",
-        "Shooter",
-        "Horror",
-        "Military",
-        "First-Person",
-        "Co-op",
-        "Simulation",
-        "VR",
-        "PvP",
-        "Zombies",
+        "Dungeon Crawler",
         "Action",
-        "Immersive Sim",
-        "Team-Based",
-        "Combat",
-        "Wargame",
-        "Physics"
+        "Adventure",
+        "Online Co-Op",
+        "Character Customization",
+        "Inventory Management",
+        "Crafting",
+        "Dark",
+        "Free to Play",
+        "Early Access",
+        "Horror"
       ]
     },
     {
@@ -100,35 +68,67 @@
       ]
     },
     {
-      "app_id": 2694490,
-      "name": "Path of Exile 2",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/4de5b38ea6defe96eb537cc99c001075aefd94a3/header.jpg?t=1797984923",
+      "app_id": 2406770,
+      "name": "Bodycam",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/36264077393918f3945447eed3d6374cdf21e69a/header.jpg?t=1797531809",
       "dominant_colors": [
-        "#141214",
-        "#383a40",
-        "#848f9c"
+        "#421718",
+        "#523e40",
+        "#b5aeae"
       ],
       "tags": [
-        "Action RPG",
-        "Hack and Slash",
-        "RPG",
-        "Loot",
-        "Isometric",
-        "MMORPG",
-        "Souls-like",
-        "Dark Fantasy",
-        "Multiplayer",
-        "Action",
-        "Dungeon Crawler",
-        "Adventure",
-        "Online Co-Op",
-        "Character Customization",
-        "Inventory Management",
-        "Crafting",
-        "Dark",
         "Early Access",
-        "Free to Play",
-        "Horror"
+        "FPS",
+        "Realistic",
+        "Tactical",
+        "Multiplayer",
+        "Shooter",
+        "Horror",
+        "Military",
+        "First-Person",
+        "Co-op",
+        "Simulation",
+        "VR",
+        "PvP",
+        "Zombies",
+        "Action",
+        "Immersive Sim",
+        "Team-Based",
+        "Combat",
+        "Wargame",
+        "Physics"
+      ]
+    },
+    {
+      "app_id": 3764200,
+      "name": "Resident Evil Requiem",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1798076642",
+      "dominant_colors": [
+        "#5f5657",
+        "#f8f8f8",
+        "#c6c2c3"
+      ],
+      "tags": [
+        "Survival Horror",
+        "Horror",
+        "Zombies",
+        "Third-Person Shooter",
+        "Action",
+        "FPS",
+        "First-Person",
+        "Singleplayer",
+        "Action-Adventure",
+        "Cinematic",
+        "Story Rich",
+        "Realistic",
+        "Dark",
+        "3D",
+        "Female Protagonist",
+        "Post-apocalyptic",
+        "Violent",
+        "Inventory Management",
+        "Modern",
+        "Gore"
       ]
     },
     {
@@ -228,67 +228,35 @@
       ]
     },
     {
-      "app_id": 1326470,
-      "name": "Sons Of The Forest",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/header.jpg?t=1708624856",
+      "app_id": 3156770,
+      "name": "Witchfire",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3156770/3e222a764e93b6f5c10d114a8a82d71f221a7cd9/header.jpg?t=1796999425",
       "dominant_colors": [
-        "#160202",
-        "#2c0a0c",
-        "#293b48"
+        "#291009",
+        "#4d2411",
+        "#8f5f3e"
       ],
       "tags": [
-        "Survival",
-        "Open World",
-        "Multiplayer",
-        "Co-op",
-        "Survival Horror",
-        "Base Building",
-        "Horror",
-        "Crafting",
-        "Building",
-        "First-Person",
+        "FPS",
+        "Dark Fantasy",
+        "Roguelite",
+        "Shooter",
+        "RPG",
+        "Souls-like",
+        "Early Access",
+        "PvE",
         "Exploration",
-        "Adventure",
-        "Singleplayer",
-        "Atmospheric",
-        "Sandbox",
-        "Action-Adventure",
-        "Action",
-        "Simulation",
-        "Immersive Sim",
-        "VR"
-      ]
-    },
-    {
-      "app_id": 534380,
-      "name": "Dying Light 2 Stay Human: Reloaded Edition",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/534380/header.jpg?t=1797615303",
-      "dominant_colors": [
-        "#5f6d7a",
-        "#f2f2f2",
-        "#fafafa"
-      ],
-      "tags": [
-        "Open World",
-        "Co-op",
-        "Zombies",
-        "Parkour",
-        "Multiplayer",
-        "Horror",
-        "Gore",
-        "Post-apocalyptic",
-        "Survival",
         "First-Person",
-        "Combat",
-        "Exploration",
-        "Singleplayer",
         "Action RPG",
+        "Loot",
+        "Singleplayer",
+        "Horror",
+        "Character Customization",
+        "Extraction Shooter",
         "Action",
-        "Adventure",
-        "Action-Adventure",
-        "Violent",
-        "Choices Matter",
-        "Multiple Endings"
+        "Roguelike",
+        "Controller",
+        "Action Roguelike"
       ]
     },
     {
@@ -324,38 +292,6 @@
       ]
     },
     {
-      "app_id": 3156770,
-      "name": "Witchfire",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3156770/3e222a764e93b6f5c10d114a8a82d71f221a7cd9/header.jpg?t=1796999425",
-      "dominant_colors": [
-        "#291009",
-        "#4d2411",
-        "#8f5f3e"
-      ],
-      "tags": [
-        "FPS",
-        "Dark Fantasy",
-        "Roguelite",
-        "Shooter",
-        "RPG",
-        "Souls-like",
-        "Early Access",
-        "PvE",
-        "Exploration",
-        "First-Person",
-        "Action RPG",
-        "Loot",
-        "Singleplayer",
-        "Horror",
-        "Character Customization",
-        "Extraction Shooter",
-        "Action",
-        "Roguelike",
-        "Controller",
-        "Action Roguelike"
-      ]
-    },
-    {
       "app_id": 1962700,
       "name": "Subnautica 2",
       "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1962700/header.jpg?t=1797241299",
@@ -385,134 +321,6 @@
         "Action",
         "Base Building",
         "Casual"
-      ]
-    },
-    {
-      "app_id": 2050650,
-      "name": "Resident Evil 4",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg?t=1772502922",
-      "dominant_colors": [
-        "#080b0d",
-        "#242224",
-        "#72726e"
-      ],
-      "tags": [
-        "Horror",
-        "Action",
-        "Survival Horror",
-        "Third-Person Shooter",
-        "Singleplayer",
-        "Zombies",
-        "Story Rich",
-        "Survival",
-        "Remake",
-        "Dark",
-        "Cinematic",
-        "Gore",
-        "VR",
-        "Third Person",
-        "Realistic",
-        "Resource Management",
-        "Adventure",
-        "Action-Adventure",
-        "Violent",
-        "Psychological Horror"
-      ]
-    },
-    {
-      "app_id": 3008130,
-      "name": "Dying Light: The Beast",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3008130/474a86847984d68aa1485734e450c0a86ada03b3/header.jpg?t=1797517442",
-      "dominant_colors": [
-        "#12110b",
-        "#352c1f",
-        "#8d7f66"
-      ],
-      "tags": [
-        "Zombies",
-        "Open World",
-        "Multiplayer",
-        "First-Person",
-        "Parkour",
-        "Horror",
-        "Action",
-        "Co-op Campaign",
-        "Singleplayer",
-        "Gore",
-        "Post-apocalyptic",
-        "Exploration",
-        "Story Rich",
-        "Action-Adventure",
-        "Combat",
-        "RPG",
-        "Violent",
-        "Co-op",
-        "Realistic",
-        "Adventure"
-      ]
-    },
-    {
-      "app_id": 2947440,
-      "name": "SILENT HILL f",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2947440/7e5d923ac622bd1775ebc9b5d4b5b0a24bf5ed40/header.jpg?t=1770169624",
-      "dominant_colors": [
-        "#321012",
-        "#582426",
-        "#756a6a"
-      ],
-      "tags": [
-        "Psychological Horror",
-        "Horror",
-        "Female Protagonist",
-        "Survival Horror",
-        "Story Rich",
-        "Souls-like",
-        "Action",
-        "Psychological",
-        "Atmospheric",
-        "Adventure",
-        "Action-Adventure",
-        "Cinematic",
-        "Exploration",
-        "Multiple Endings",
-        "Gore",
-        "Third Person",
-        "Singleplayer",
-        "Violent",
-        "3D",
-        "Combat"
-      ]
-    },
-    {
-      "app_id": 1888930,
-      "name": "The Last of Us\u2122 Part I",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1888930/header.jpg?t=1750959031",
-      "dominant_colors": [
-        "#54392b",
-        "#a2704b",
-        "#e0b378"
-      ],
-      "tags": [
-        "Story Rich",
-        "Post-apocalyptic",
-        "Zombies",
-        "Horror",
-        "Action-Adventure",
-        "Singleplayer",
-        "Shooter",
-        "Third-Person Shooter",
-        "Survival",
-        "Third Person",
-        "Cinematic",
-        "Survival Horror",
-        "Emotional",
-        "Adventure",
-        "Action",
-        "Atmospheric",
-        "Thriller",
-        "Remake",
-        "Soundtrack",
-        "Violent"
       ]
     },
     {
@@ -548,99 +356,99 @@
       ]
     },
     {
-      "app_id": 2124490,
-      "name": "SILENT HILL 2",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124490/header.jpg?t=1744248682",
+      "app_id": 1326470,
+      "name": "Sons Of The Forest",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/header.jpg?t=1708624856",
       "dominant_colors": [
-        "#555451",
-        "#9a9893",
-        "#e7e4e1"
+        "#160202",
+        "#2c0a0c",
+        "#293b48"
       ],
       "tags": [
-        "Psychological Horror",
-        "Horror",
-        "Story Rich",
-        "Survival Horror",
-        "Atmospheric",
-        "Psychological",
-        "Remake",
-        "Great Soundtrack",
-        "Singleplayer",
-        "Third Person",
-        "Multiple Endings",
-        "Adventure",
-        "Exploration",
-        "Cinematic",
-        "Action",
-        "Sexual Content",
-        "Violent",
-        "Classic",
-        "3D",
-        "Action-Adventure"
-      ]
-    },
-    {
-      "app_id": 3241660,
-      "name": "R.E.P.O.",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/62177765c05399116f0453fe1177b00ceed698c4/header_alt_assets_3.jpg?t=1796910897",
-      "dominant_colors": [
-        "#27141a",
-        "#65402d",
-        "#bf996b"
-      ],
-      "tags": [
-        "Horror",
-        "Online Co-Op",
-        "Multiplayer",
-        "Comedy",
-        "Co-op",
-        "Physics",
-        "First-Person",
-        "3D",
-        "Stealth",
         "Survival",
-        "Funny",
-        "Robots",
-        "Exploration",
-        "Action",
-        "Procedural Generation",
-        "Action Roguelike",
-        "Post-apocalyptic",
-        "Sci-fi",
-        "Perma Death",
-        "Early Access"
-      ]
-    },
-    {
-      "app_id": 1151340,
-      "name": "Fallout 76",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1151340/3af8a3ccfb301d46baf5a3b6e0c59c4380bf55b9/header.jpg?t=1796144842",
-      "dominant_colors": [
-        "#364664",
-        "#262c3c",
-        "#777e7f"
-      ],
-      "tags": [
         "Open World",
         "Multiplayer",
-        "Post-apocalyptic",
-        "RPG",
-        "Dark Comedy",
-        "Capitalism",
-        "Survival",
-        "Base Building",
         "Co-op",
-        "Shooter",
-        "MMORPG",
+        "Survival Horror",
+        "Base Building",
         "Horror",
-        "Singleplayer",
+        "Crafting",
+        "Building",
+        "First-Person",
         "Exploration",
-        "FPS",
-        "Gore",
-        "Violent",
+        "Adventure",
+        "Singleplayer",
         "Atmospheric",
-        "Great Soundtrack",
-        "Character Customization"
+        "Sandbox",
+        "Action-Adventure",
+        "Action",
+        "Simulation",
+        "Immersive Sim",
+        "VR"
+      ]
+    },
+    {
+      "app_id": 2050650,
+      "name": "Resident Evil 4",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg?t=1772502922",
+      "dominant_colors": [
+        "#080b0d",
+        "#242224",
+        "#72726e"
+      ],
+      "tags": [
+        "Horror",
+        "Action",
+        "Survival Horror",
+        "Third-Person Shooter",
+        "Singleplayer",
+        "Zombies",
+        "Story Rich",
+        "Survival",
+        "Remake",
+        "Dark",
+        "Cinematic",
+        "Gore",
+        "VR",
+        "Third Person",
+        "Realistic",
+        "Resource Management",
+        "Adventure",
+        "Action-Adventure",
+        "Violent",
+        "Psychological Horror"
+      ]
+    },
+    {
+      "app_id": 376210,
+      "name": "The Isle",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/376210/f0957ab46a3bb112d2ad7a22bb9df134fa67f334/header.jpg?t=1797227959",
+      "dominant_colors": [
+        "#0a0806",
+        "#27271d",
+        "#656856"
+      ],
+      "tags": [
+        "Dinosaurs",
+        "Survival",
+        "Open World",
+        "Multiplayer",
+        "Simulation",
+        "Hunting",
+        "Realistic",
+        "Massively Multiplayer",
+        "Horror",
+        "Adventure",
+        "Early Access",
+        "Action",
+        "Third Person",
+        "Co-op",
+        "Sandbox",
+        "Walking Simulator",
+        "RPG",
+        "Strategy",
+        "Team-Based",
+        "Indie"
       ]
     },
     {
@@ -676,67 +484,99 @@
       ]
     },
     {
-      "app_id": 668580,
-      "name": "Atomic Heart",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/668580/header.jpg?t=1786632138",
+      "app_id": 1151340,
+      "name": "Fallout 76",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1151340/3af8a3ccfb301d46baf5a3b6e0c59c4380bf55b9/header.jpg?t=1796144842",
       "dominant_colors": [
-        "#3b3232",
-        "#e6e8e7",
-        "#cfcfcd"
+        "#364664",
+        "#262c3c",
+        "#777e7f"
       ],
       "tags": [
-        "Adventure",
-        "Sexual Content",
-        "FPS",
-        "Action",
         "Open World",
-        "Singleplayer",
-        "Action-Adventure",
-        "Horror",
-        "Shooter",
-        "Sci-fi",
-        "Puzzle",
-        "First-Person",
-        "Alternate History",
-        "Cyberpunk",
+        "Multiplayer",
+        "Post-apocalyptic",
         "RPG",
-        "Mystery",
-        "Robots",
-        "Atmospheric",
+        "Dark Comedy",
+        "Capitalism",
+        "Survival",
+        "Base Building",
+        "Co-op",
+        "Shooter",
+        "MMORPG",
+        "Horror",
+        "Singleplayer",
         "Exploration",
-        "Gore"
+        "FPS",
+        "Gore",
+        "Violent",
+        "Atmospheric",
+        "Great Soundtrack",
+        "Character Customization"
       ]
     },
     {
-      "app_id": 2531310,
-      "name": "The Last of Us\u2122 Part II Remastered",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2531310/header.jpg?t=1750959180",
+      "app_id": 739630,
+      "name": "Phasmophobia",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/739630/9f617245bf09c19f65607dcba43c7805f636c223/header_alt_assets_16.jpg?t=1797955639",
       "dominant_colors": [
-        "#16181b",
-        "#3b414c",
-        "#728192"
+        "#020209",
+        "#060c1b",
+        "#2a3542"
       ],
       "tags": [
-        "Story Rich",
-        "Post-apocalyptic",
-        "Third-Person Shooter",
-        "Action-Adventure",
-        "LGBTQ+",
         "Horror",
-        "Third Person",
-        "Action",
-        "Stealth",
-        "Emotional",
-        "Realistic",
-        "Singleplayer",
-        "Atmospheric",
-        "Survival",
-        "Adventure",
-        "Survival Horror",
-        "Thriller",
+        "Online Co-Op",
+        "Multiplayer",
+        "Psychological Horror",
+        "Co-op",
+        "VR",
+        "Supernatural",
+        "First-Person",
+        "Investigation",
         "Dark",
-        "Female Protagonist",
-        "Sequel"
+        "Detective",
+        "Demons",
+        "Mystery",
+        "Thriller",
+        "3D",
+        "Early Access",
+        "Indie",
+        "Action",
+        "Tactical",
+        "Singleplayer"
+      ]
+    },
+    {
+      "app_id": 3241660,
+      "name": "R.E.P.O.",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/62177765c05399116f0453fe1177b00ceed698c4/header_alt_assets_3.jpg?t=1796910897",
+      "dominant_colors": [
+        "#27141a",
+        "#65402d",
+        "#bf996b"
+      ],
+      "tags": [
+        "Horror",
+        "Online Co-Op",
+        "Multiplayer",
+        "Comedy",
+        "Co-op",
+        "Physics",
+        "First-Person",
+        "3D",
+        "Stealth",
+        "Survival",
+        "Funny",
+        "Robots",
+        "Exploration",
+        "Action",
+        "Procedural Generation",
+        "Action Roguelike",
+        "Post-apocalyptic",
+        "Sci-fi",
+        "Perma Death",
+        "Early Access"
       ]
     },
     {
@@ -772,35 +612,195 @@
       ]
     },
     {
-      "app_id": 1282100,
-      "name": "REMNANT II\u00ae",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1282100/header.jpg?t=1764659459",
+      "app_id": 534380,
+      "name": "Dying Light 2 Stay Human: Reloaded Edition",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/534380/header.jpg?t=1797615303",
       "dominant_colors": [
-        "#121013",
-        "#3c3934",
-        "#aca18c"
+        "#5f6d7a",
+        "#f2f2f2",
+        "#fafafa"
       ],
       "tags": [
-        "Souls-like",
+        "Open World",
         "Co-op",
+        "Zombies",
+        "Parkour",
+        "Multiplayer",
+        "Horror",
+        "Gore",
+        "Post-apocalyptic",
+        "Survival",
+        "First-Person",
+        "Combat",
+        "Exploration",
+        "Singleplayer",
+        "Action RPG",
         "Action",
-        "Third-Person Shooter",
         "Adventure",
+        "Action-Adventure",
+        "Violent",
+        "Choices Matter",
+        "Multiple Endings"
+      ]
+    },
+    {
+      "app_id": 3008130,
+      "name": "Dying Light: The Beast",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3008130/474a86847984d68aa1485734e450c0a86ada03b3/header.jpg?t=1797517442",
+      "dominant_colors": [
+        "#12110b",
+        "#352c1f",
+        "#8d7f66"
+      ],
+      "tags": [
+        "Zombies",
+        "Open World",
+        "Multiplayer",
+        "First-Person",
+        "Parkour",
+        "Horror",
+        "Action",
+        "Co-op Campaign",
+        "Singleplayer",
+        "Gore",
+        "Post-apocalyptic",
+        "Exploration",
+        "Story Rich",
+        "Action-Adventure",
+        "Combat",
         "RPG",
-        "Shooter",
+        "Violent",
+        "Realistic",
+        "Co-op",
+        "Adventure"
+      ]
+    },
+    {
+      "app_id": 3527290,
+      "name": "PEAK",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3527290/31bac6b2eccf09b368f5e95ce510bae2baf3cfcd/header.jpg?t=1797261619",
+      "dominant_colors": [
+        "#d39ac6",
+        "#8a4c8f",
+        "#f3dcdf"
+      ],
+      "tags": [
         "Multiplayer",
         "Online Co-Op",
-        "Dark",
-        "Action-Adventure",
-        "Post-apocalyptic",
-        "Third Person",
-        "Horror",
-        "Combat",
-        "PvE",
+        "Co-op",
+        "Adventure",
+        "Physics",
+        "Exploration",
+        "First-Person",
+        "Comedy",
+        "3D",
+        "Procedural Generation",
         "Atmospheric",
+        "Action Roguelike",
+        "Character Customization",
+        "Action",
+        "Time Management",
+        "Platformer",
+        "Horror",
+        "Mystery",
+        "Survival Horror",
+        "Investigation"
+      ]
+    },
+    {
+      "app_id": 1888930,
+      "name": "The Last of Us\u2122 Part I",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1888930/header.jpg?t=1750959031",
+      "dominant_colors": [
+        "#54392b",
+        "#a2704b",
+        "#e0b378"
+      ],
+      "tags": [
+        "Story Rich",
+        "Post-apocalyptic",
+        "Zombies",
+        "Horror",
+        "Action-Adventure",
         "Singleplayer",
-        "Controller",
-        "Looter Shooter"
+        "Shooter",
+        "Third-Person Shooter",
+        "Survival",
+        "Third Person",
+        "Cinematic",
+        "Survival Horror",
+        "Emotional",
+        "Adventure",
+        "Action",
+        "Atmospheric",
+        "Thriller",
+        "Remake",
+        "Soundtrack",
+        "Violent"
+      ]
+    },
+    {
+      "app_id": 2661300,
+      "name": "Grounded 2",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2661300/91c758b9591805d15b26d9fa185a8b9ebab0a334/header.jpg?t=1792539149",
+      "dominant_colors": [
+        "#3e210b",
+        "#705329",
+        "#b78b58"
+      ],
+      "tags": [
+        "Survival",
+        "Multiplayer",
+        "Base Building",
+        "Open World",
+        "Adventure",
+        "Co-op",
+        "Open World Survival Craft",
+        "Action",
+        "Exploration",
+        "Crafting",
+        "Early Access",
+        "Sandbox",
+        "Online Co-Op",
+        "First-Person",
+        "Third Person",
+        "RPG",
+        "Singleplayer",
+        "Horror",
+        "Local Co-Op",
+        "Souls-like"
+      ]
+    },
+    {
+      "app_id": 1752080,
+      "name": "HUNGER",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1752080/header.jpg?t=1796336786",
+      "dominant_colors": [
+        "#450606",
+        "#7c0a0a",
+        "#5f3e3a"
+      ],
+      "tags": [
+        "Early Access",
+        "Combat",
+        "PvP",
+        "FPS",
+        "Multiplayer",
+        "Looter Shooter",
+        "Zombies",
+        "Horror",
+        "Post-apocalyptic",
+        "Alternate History",
+        "Hero Shooter",
+        "Action",
+        "First-Person",
+        "3D",
+        "Loot",
+        "Atmospheric",
+        "Survival Horror",
+        "Tactical",
+        "Shooter",
+        "Dark"
       ]
     }
   ],
@@ -852,67 +852,67 @@
       "percentage": 88
     },
     {
-      "tag": "Singleplayer",
+      "tag": "First-Person",
       "count": 18,
       "percentage": 72
     },
     {
-      "tag": "Atmospheric",
+      "tag": "Multiplayer",
       "count": 16,
       "percentage": 64
     },
     {
-      "tag": "First-Person",
+      "tag": "Co-op",
+      "count": 16,
+      "percentage": 64
+    },
+    {
+      "tag": "Singleplayer",
       "count": 15,
       "percentage": 60
     },
     {
-      "tag": "Violent",
-      "count": 13,
-      "percentage": 52
-    },
-    {
-      "tag": "Gore",
-      "count": 13,
-      "percentage": 52
-    },
-    {
-      "tag": "Co-op",
+      "tag": "Atmospheric",
       "count": 13,
       "percentage": 52
     },
     {
       "tag": "Adventure",
-      "count": 13,
-      "percentage": 52
+      "count": 11,
+      "percentage": 44
     },
     {
-      "tag": "Action-Adventure",
-      "count": 12,
-      "percentage": 48
+      "tag": "Violent",
+      "count": 11,
+      "percentage": 44
     },
     {
-      "tag": "Multiplayer",
-      "count": 12,
-      "percentage": 48
-    },
-    {
-      "tag": "Survival Horror",
-      "count": 10,
-      "percentage": 40
+      "tag": "Gore",
+      "count": 11,
+      "percentage": 44
     },
     {
       "tag": "Survival",
-      "count": 10,
-      "percentage": 40
+      "count": 11,
+      "percentage": 44
     },
     {
-      "tag": "Exploration",
-      "count": 10,
-      "percentage": 40
+      "tag": "RPG",
+      "count": 9,
+      "percentage": 36
     },
     {
       "tag": "Dark",
+      "count": 9,
+      "percentage": 36
+    },
+    {
+      "tag": "Early Access",
+      "count": 9,
+      "percentage": 36
+    },
+    {
+      "tag": "Survival Horror",
       "count": 9,
       "percentage": 36
     }

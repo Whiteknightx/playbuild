@@ -1,6 +1,6 @@
 {
   "genre_id": "adventure",
-  "generated_at": "2026-12-25T04:34:24.787894+00:00",
+  "generated_at": "2026-12-27T04:54:50.020451+00:00",
   "genre_name": "Adventure",
   "games": [
     {
@@ -22,49 +22,81 @@
         "Souls-like",
         "Dark Fantasy",
         "Multiplayer",
-        "Action",
         "Dungeon Crawler",
+        "Action",
         "Adventure",
         "Online Co-Op",
         "Character Customization",
         "Inventory Management",
         "Crafting",
         "Dark",
-        "Early Access",
         "Free to Play",
+        "Early Access",
         "Horror"
       ]
     },
     {
-      "app_id": 3393110,
-      "name": "AION 2",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3393110/cad086f42fce376b052365dded7db230c5defab2/header.jpg?t=1797805377",
+      "app_id": 2767030,
+      "name": "Marvel Rivals",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2767030/f106388f368f46b5c6d70831968a5d7e79665efb/header_alt_assets_11.jpg?t=1798186226",
       "dominant_colors": [
-        "#213950",
-        "#d4f1f3",
-        "#6aa5b7"
+        "#603230",
+        "#917567",
+        "#d9ce79"
       ],
       "tags": [
         "Free to Play",
-        "Artificial Intelligence",
-        "MMORPG",
-        "Character Customization",
-        "Open World",
-        "Massively Multiplayer",
-        "Adventure",
-        "RPG",
+        "Multiplayer",
+        "Hero Shooter",
+        "Third-Person Shooter",
+        "Superhero",
+        "Sexual Content",
         "PvP",
-        "Fantasy",
         "Action",
-        "PvE",
-        "Third Person",
-        "Exploration",
-        "Crafting",
-        "Class-Based",
-        "Combat",
+        "Team-Based",
+        "Competitive",
+        "Shooter",
         "3D",
-        "Trading",
-        "Nudity"
+        "Online Co-Op",
+        "Third Person",
+        "Strategy",
+        "Co-op",
+        "Sci-fi",
+        "FPS",
+        "Casual",
+        "Adventure"
+      ]
+    },
+    {
+      "app_id": 1174180,
+      "name": "Red Dead Redemption 2",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
+      "dominant_colors": [
+        "#ad0a10",
+        "#700208",
+        "#bf905d"
+      ],
+      "tags": [
+        "Open World",
+        "Story Rich",
+        "Western",
+        "Multiplayer",
+        "Adventure",
+        "Action",
+        "Realistic",
+        "Singleplayer",
+        "Shooter",
+        "Horses",
+        "Beautiful",
+        "Atmospheric",
+        "Third-Person Shooter",
+        "Great Soundtrack",
+        "Third Person",
+        "Gore",
+        "Sandbox",
+        "First-Person",
+        "FPS",
+        "Sexual Content"
       ]
     },
     {
@@ -132,67 +164,35 @@
       ]
     },
     {
-      "app_id": 2767030,
-      "name": "Marvel Rivals",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2767030/f106388f368f46b5c6d70831968a5d7e79665efb/header_alt_assets_11.jpg?t=1796983207",
+      "app_id": 3393110,
+      "name": "AION 2",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3393110/cad086f42fce376b052365dded7db230c5defab2/header.jpg?t=1797805377",
       "dominant_colors": [
-        "#603230",
-        "#917567",
-        "#d9ce79"
+        "#213950",
+        "#d4f1f3",
+        "#6aa5b7"
       ],
       "tags": [
         "Free to Play",
-        "Multiplayer",
-        "Hero Shooter",
-        "Third-Person Shooter",
-        "Superhero",
-        "Sexual Content",
-        "PvP",
-        "Action",
-        "Team-Based",
-        "Competitive",
-        "Shooter",
-        "3D",
-        "Online Co-Op",
-        "Third Person",
-        "Strategy",
-        "Co-op",
-        "Sci-fi",
-        "FPS",
-        "Casual",
-        "Adventure"
-      ]
-    },
-    {
-      "app_id": 1174180,
-      "name": "Red Dead Redemption 2",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
-      "dominant_colors": [
-        "#ad0a10",
-        "#700208",
-        "#bf905d"
-      ],
-      "tags": [
+        "Artificial Intelligence",
+        "MMORPG",
+        "Character Customization",
         "Open World",
-        "Story Rich",
-        "Western",
-        "Multiplayer",
+        "Massively Multiplayer",
         "Adventure",
+        "RPG",
+        "PvP",
+        "Fantasy",
         "Action",
-        "Realistic",
-        "Singleplayer",
-        "Shooter",
-        "Horses",
-        "Beautiful",
-        "Atmospheric",
-        "Third-Person Shooter",
-        "Great Soundtrack",
+        "PvE",
         "Third Person",
-        "Gore",
-        "Sandbox",
-        "First-Person",
-        "FPS",
-        "Sexual Content"
+        "Exploration",
+        "Crafting",
+        "Class-Based",
+        "Combat",
+        "3D",
+        "Trading",
+        "Nudity"
       ]
     },
     {
@@ -228,163 +228,35 @@
       ]
     },
     {
-      "app_id": 252490,
-      "name": "Rust",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/header.jpg?t=1781536981",
+      "app_id": 4078430,
+      "name": "STAR WARS: Galactic Racer\u2122",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4078430/97215eb609882139ce6a28419116be23fcf5ac86/header.jpg?t=1797866947",
       "dominant_colors": [
-        "#25201e",
-        "#654e49",
-        "#686665"
+        "#e9e5e4",
+        "#a7a7a9",
+        "#ede9e7"
       ],
       "tags": [
-        "Survival",
-        "Crafting",
-        "Multiplayer",
-        "Open World",
-        "Open World Survival Craft",
-        "Building",
-        "PvP",
-        "Sandbox",
-        "Adventure",
-        "First-Person",
-        "Nudity",
-        "Action",
-        "FPS",
-        "Shooter",
-        "Co-op",
-        "Online Co-Op",
-        "Indie",
-        "Post-apocalyptic",
-        "Early Access",
-        "Simulation"
-      ]
-    },
-    {
-      "app_id": 1771300,
-      "name": "Kingdom Come: Deliverance II",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1771300/3b3bcdecd51d41df8efbddb97fa87034238ba99f/header.jpg?t=1797938913",
-      "dominant_colors": [
-        "#29211f",
-        "#353d3c",
-        "#5b6460"
-      ],
-      "tags": [
-        "RPG",
-        "Medieval",
-        "Open World",
-        "Singleplayer",
-        "Story Rich",
-        "First-Person",
-        "Realistic",
-        "Adventure",
-        "Action",
-        "Historical",
-        "Swordplay",
-        "Combat",
-        "Immersive",
-        "Choices Matter",
-        "Atmospheric",
-        "Alternate History",
-        "Action-Adventure",
-        "3D",
-        "LGBTQ+",
-        "Sexual Content"
-      ]
-    },
-    {
-      "app_id": 3240220,
-      "name": "Grand Theft Auto V Enhanced",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg?t=1781187782",
-      "dominant_colors": [
-        "#261a15",
-        "#8c786a",
-        "#c7cbbc"
-      ],
-      "tags": [
-        "Open World",
-        "Sexual Content",
-        "Action",
-        "Multiplayer",
-        "Crime",
-        "Shooter",
-        "Third Person",
-        "Adventure",
-        "First-Person",
         "Racing",
-        "Automobile Sim",
-        "Sandbox",
-        "Nudity",
-        "Third-Person Shooter",
-        "Funny",
-        "Moddable",
-        "Co-op",
-        "Atmospheric",
-        "Comedy",
-        "PvP"
-      ]
-    },
-    {
-      "app_id": 3768760,
-      "name": "007 First Light",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/dbe86ebd2edb4c77d113e9e2feefeb90189fabc9/header.jpg?t=1796919836",
-      "dominant_colors": [
-        "#20201b",
-        "#decea4",
-        "#95825d"
-      ],
-      "tags": [
-        "Action-Adventure",
-        "Espionage",
-        "Third-Person Shooter",
+        "Multiplayer",
+        "Roguelike",
         "Singleplayer",
-        "Stealth",
-        "Story Rich",
+        "Adventure",
         "Cinematic",
-        "Shooter",
-        "Combat",
-        "Exploration",
-        "Lore-Rich",
-        "Third Person",
-        "Atmospheric",
+        "Competitive",
         "Action",
-        "Adventure",
-        "Character Customization",
-        "Controller",
-        "Immersive Sim",
-        "3D",
-        "Driving"
-      ]
-    },
-    {
-      "app_id": 1799840,
-      "name": "Queen's Domain",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1799840/1a209734951f53b019ec9fa03f835def14f2a968/header.jpg?t=1797529311",
-      "dominant_colors": [
-        "#190d08",
-        "#484425",
-        "#79a06b"
-      ],
-      "tags": [
-        "First-Person",
-        "Exploration",
-        "Dungeon Crawler",
-        "Dark Fantasy",
-        "Action RPG",
-        "RPG",
-        "3D",
-        "Action-Adventure",
-        "Metroidvania",
-        "Fantasy",
-        "PvE",
-        "Swordplay",
-        "Souls-like",
-        "Hack and Slash",
+        "PvP",
+        "Driving",
+        "Choices Matter",
+        "Sci-fi",
         "Atmospheric",
-        "Underground",
-        "Adventure",
-        "Medieval",
-        "Magic",
-        "Loot"
+        "Replay Value",
+        "Controller",
+        "Combat Racing",
+        "Asynchronous Multiplayer",
+        "Sports",
+        "Vehicular Combat",
+        "Destruction"
       ]
     },
     {
@@ -420,67 +292,163 @@
       ]
     },
     {
-      "app_id": 227300,
-      "name": "Euro Truck Simulator 2",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/9a81dc3126c56637297b654f9dcac057cfd79b77/header.jpg?t=1797325380",
+      "app_id": 252490,
+      "name": "Rust",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/header.jpg?t=1781536981",
       "dominant_colors": [
-        "#040202",
-        "#383331",
-        "#a59372"
+        "#25201e",
+        "#654e49",
+        "#686665"
       ],
       "tags": [
-        "Driving",
-        "Transportation",
-        "Simulation",
-        "Open World",
-        "Automobile Sim",
-        "Realistic",
-        "Moddable",
-        "Relaxing",
-        "Exploration",
-        "Economy",
-        "Management",
-        "Immersive Sim",
-        "Atmospheric",
+        "Survival",
+        "Crafting",
         "Multiplayer",
-        "Controller",
-        "Family Friendly",
-        "Third Person",
+        "Open World",
+        "Open World Survival Craft",
+        "Building",
+        "PvP",
+        "Sandbox",
         "Adventure",
-        "Casual",
-        "Indie"
+        "First-Person",
+        "Nudity",
+        "Action",
+        "FPS",
+        "Shooter",
+        "Co-op",
+        "Online Co-Op",
+        "Indie",
+        "Post-apocalyptic",
+        "Early Access",
+        "Simulation"
       ]
     },
     {
-      "app_id": 4078430,
-      "name": "STAR WARS: Galactic Racer\u2122",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4078430/97215eb609882139ce6a28419116be23fcf5ac86/header.jpg?t=1797866947",
+      "app_id": 1799840,
+      "name": "Queen's Domain",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1799840/1a209734951f53b019ec9fa03f835def14f2a968/header.jpg?t=1797529311",
       "dominant_colors": [
-        "#e9e5e4",
-        "#a7a7a9",
-        "#ede9e7"
+        "#190d08",
+        "#484425",
+        "#79a06b"
       ],
       "tags": [
-        "Racing",
-        "Multiplayer",
-        "Roguelike",
-        "Singleplayer",
-        "Adventure",
-        "Cinematic",
-        "Competitive",
-        "Action",
-        "PvP",
-        "Driving",
-        "Choices Matter",
-        "Sci-fi",
+        "First-Person",
+        "Exploration",
+        "Dungeon Crawler",
+        "Dark Fantasy",
+        "Action RPG",
+        "RPG",
+        "3D",
+        "Metroidvania",
+        "Action-Adventure",
+        "Fantasy",
+        "PvE",
+        "Swordplay",
+        "Souls-like",
+        "Hack and Slash",
         "Atmospheric",
-        "Replay Value",
+        "Underground",
+        "Adventure",
+        "Medieval",
+        "Magic",
+        "Loot"
+      ]
+    },
+    {
+      "app_id": 3768760,
+      "name": "007 First Light",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/dbe86ebd2edb4c77d113e9e2feefeb90189fabc9/header.jpg?t=1796919836",
+      "dominant_colors": [
+        "#20201b",
+        "#decea4",
+        "#95825d"
+      ],
+      "tags": [
+        "Action-Adventure",
+        "Espionage",
+        "Third-Person Shooter",
+        "Singleplayer",
+        "Stealth",
+        "Story Rich",
+        "Cinematic",
+        "Shooter",
+        "Combat",
+        "Exploration",
+        "Lore-Rich",
+        "Third Person",
+        "Atmospheric",
+        "Action",
+        "Adventure",
+        "Character Customization",
         "Controller",
-        "Combat Racing",
-        "Asynchronous Multiplayer",
-        "Sports",
-        "Vehicular Combat",
-        "Destruction"
+        "Immersive Sim",
+        "3D",
+        "Driving"
+      ]
+    },
+    {
+      "app_id": 1222670,
+      "name": "The Sims\u2122 4",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1222670/header.jpg?t=1796320862",
+      "dominant_colors": [
+        "#85595b",
+        "#05acef",
+        "#abcbb7"
+      ],
+      "tags": [
+        "Life Sim",
+        "Free to Play",
+        "Character Customization",
+        "Building",
+        "Simulation",
+        "Romance",
+        "Singleplayer",
+        "Sandbox",
+        "Dating Sim",
+        "Relaxing",
+        "Casual",
+        "Realistic",
+        "Funny",
+        "Family Friendly",
+        "Cute",
+        "Fantasy",
+        "Immersive Sim",
+        "Adventure",
+        "Cartoony",
+        "Nudity"
+      ]
+    },
+    {
+      "app_id": 3564740,
+      "name": "Where Winds Meet",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3564740/8c2b5357b196ca9ed9674cbbcaf8129a1e0bba74/header_alt_assets_11.jpg?t=1798207842",
+      "dominant_colors": [
+        "#352f43",
+        "#6e6869",
+        "#afa5a4"
+      ],
+      "tags": [
+        "Open World",
+        "Free to Play",
+        "Multiplayer",
+        "Singleplayer",
+        "Action RPG",
+        "Souls-like",
+        "Character Customization",
+        "Action-Adventure",
+        "Adventure",
+        "Martial Arts",
+        "Fantasy",
+        "Story Rich",
+        "Atmospheric",
+        "MMORPG",
+        "Wuxia",
+        "Online Co-Op",
+        "Co-op",
+        "Action",
+        "Third Person",
+        "Artificial Intelligence"
       ]
     },
     {
@@ -516,6 +484,38 @@
       ]
     },
     {
+      "app_id": 3240220,
+      "name": "Grand Theft Auto V Enhanced",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg?t=1781187782",
+      "dominant_colors": [
+        "#261a15",
+        "#8c786a",
+        "#c7cbbc"
+      ],
+      "tags": [
+        "Open World",
+        "Sexual Content",
+        "Action",
+        "Multiplayer",
+        "Crime",
+        "Shooter",
+        "Third Person",
+        "Adventure",
+        "First-Person",
+        "Racing",
+        "Automobile Sim",
+        "Sandbox",
+        "Nudity",
+        "Third-Person Shooter",
+        "Funny",
+        "Moddable",
+        "Co-op",
+        "Atmospheric",
+        "Comedy",
+        "PvP"
+      ]
+    },
+    {
       "app_id": 1903340,
       "name": "Clair Obscur: Expedition 33",
       "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1903340/be3305b02d4db0dffa3458537118423bf2792d7e/header.jpg?t=1797521634",
@@ -545,6 +545,102 @@
         "Action",
         "Indie",
         "Artificial Intelligence"
+      ]
+    },
+    {
+      "app_id": 39210,
+      "name": "FINAL FANTASY XIV Online",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/39210/header.jpg?t=1797996632",
+      "dominant_colors": [
+        "#151614",
+        "#2c2c2a",
+        "#6e6b65"
+      ],
+      "tags": [
+        "MMORPG",
+        "RPG",
+        "Character Customization",
+        "Massively Multiplayer",
+        "Fantasy",
+        "JRPG",
+        "Story Rich",
+        "Open World",
+        "Multiplayer",
+        "Online Co-Op",
+        "Magic",
+        "Adventure",
+        "Co-op",
+        "Third Person",
+        "Crafting",
+        "Exploration",
+        "Action",
+        "Atmospheric",
+        "Action RPG",
+        "Female Protagonist"
+      ]
+    },
+    {
+      "app_id": 1172710,
+      "name": "Dune: Awakening",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172710/c74fb3793fe59a5f11f71aeb3776c20875c8f1a5/header.jpg?t=1797868535",
+      "dominant_colors": [
+        "#573423",
+        "#aa8169",
+        "#e9d3b7"
+      ],
+      "tags": [
+        "Open World Survival Craft",
+        "Survival",
+        "Exploration",
+        "Base Building",
+        "Story Rich",
+        "Adventure",
+        "PvE",
+        "Sandbox",
+        "Singleplayer",
+        "Multiplayer",
+        "Open World",
+        "Crafting",
+        "RPG",
+        "Sci-fi",
+        "Character Customization",
+        "Building",
+        "Online Co-Op",
+        "Action",
+        "Third Person",
+        "PvP"
+      ]
+    },
+    {
+      "app_id": 1771300,
+      "name": "Kingdom Come: Deliverance II",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1771300/3b3bcdecd51d41df8efbddb97fa87034238ba99f/header.jpg?t=1797938913",
+      "dominant_colors": [
+        "#29211f",
+        "#353d3c",
+        "#5b6460"
+      ],
+      "tags": [
+        "RPG",
+        "Medieval",
+        "Open World",
+        "Singleplayer",
+        "Story Rich",
+        "First-Person",
+        "Realistic",
+        "Adventure",
+        "Action",
+        "Historical",
+        "Swordplay",
+        "Combat",
+        "Immersive",
+        "Choices Matter",
+        "Atmospheric",
+        "Alternate History",
+        "Action-Adventure",
+        "3D",
+        "LGBTQ+",
+        "Sexual Content"
       ]
     },
     {
@@ -580,38 +676,6 @@
       ]
     },
     {
-      "app_id": 1426210,
-      "name": "It Takes Two",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/header.jpg?t=1796999535",
-      "dominant_colors": [
-        "#443130",
-        "#9d866f",
-        "#e8d2a0"
-      ],
-      "tags": [
-        "Co-op",
-        "Multiplayer",
-        "Split Screen",
-        "Local Co-Op",
-        "Online Co-Op",
-        "Puzzle",
-        "Adventure",
-        "Story Rich",
-        "Co-op Campaign",
-        "Local Multiplayer",
-        "Puzzle Platformer",
-        "Action-Adventure",
-        "3D Platformer",
-        "Emotional",
-        "Platformer",
-        "Action",
-        "Exploration",
-        "Atmospheric",
-        "Minigames",
-        "Female Protagonist"
-      ]
-    },
-    {
       "app_id": 2399830,
       "name": "ARK: Survival Ascended",
       "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2399830/d934813ca531af0fce69fe36bc972f1c90d1aa19/header.jpg?t=1797457053",
@@ -644,163 +708,99 @@
       ]
     },
     {
-      "app_id": 2358720,
-      "name": "Black Myth: Wukong",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg?t=1760601605",
+      "app_id": 2651280,
+      "name": "Marvel's Spider-Man 2",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/header.jpg?t=1763569811",
       "dominant_colors": [
-        "#24241e",
-        "#13130f",
-        "#423f38"
+        "#4e0302",
+        "#ac4849",
+        "#4e0101"
       ],
       "tags": [
-        "Mythology",
-        "Action RPG",
         "Action",
-        "Souls-like",
-        "RPG",
-        "Combat",
-        "Story Rich",
-        "Singleplayer",
-        "Action-Adventure",
-        "Dark Fantasy",
-        "Atmospheric",
-        "Adventure",
-        "3D",
-        "Fantasy",
-        "Hack and Slash",
-        "Difficult",
-        "Third Person",
-        "Music",
-        "Violent",
-        "Open World"
-      ]
-    },
-    {
-      "app_id": 2001120,
-      "name": "Split Fiction",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/header.jpg?t=1763484567",
-      "dominant_colors": [
-        "#4b4553",
-        "#8f8b85",
-        "#b9bfa2"
-      ],
-      "tags": [
-        "Co-op",
-        "Split Screen",
-        "Local Co-Op",
-        "Online Co-Op",
-        "Female Protagonist",
-        "Action-Adventure",
-        "3D Platformer",
-        "Fantasy",
-        "Sci-fi",
-        "Co-op Campaign",
-        "Story Rich",
-        "Multiplayer",
-        "Third Person",
-        "Adventure",
-        "Action",
-        "Local Multiplayer",
-        "Psychological Horror",
-        "Puzzle Platformer",
-        "Platformer",
-        "Funny"
-      ]
-    },
-    {
-      "app_id": 1030300,
-      "name": "Hollow Knight: Silksong",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/825cc71ed73a41c2c172be2ed8c4d970838a4720/header.jpg?t=1797001238",
-      "dominant_colors": [
-        "#2c2134",
-        "#214f62",
-        "#87adbb"
-      ],
-      "tags": [
-        "Metroidvania",
-        "Difficult",
-        "Indie",
-        "Great Soundtrack",
-        "Souls-like",
-        "2D",
-        "Singleplayer",
-        "Platformer",
-        "Exploration",
-        "Female Protagonist",
-        "Adventure",
-        "Beautiful",
-        "Atmospheric",
-        "Story Rich",
-        "Sequel",
-        "Hand-drawn",
-        "Action",
-        "Multiple Endings",
         "Open World",
-        "Cute"
-      ]
-    },
-    {
-      "app_id": 3513350,
-      "name": "Wuthering Waves",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3513350/0824607929996717a3e4a2506668567fbef60517/header.jpg?t=1797895525",
-      "dominant_colors": [
-        "#1d0b0c",
-        "#5a2e28",
-        "#a67864"
-      ],
-      "tags": [
-        "Open World",
-        "Anime",
-        "Free to Play",
-        "Action",
-        "Story Rich",
-        "RPG",
-        "Adventure",
-        "Combat",
-        "Exploration",
-        "3D",
         "Singleplayer",
+        "Superhero",
+        "Adventure",
+        "Action-Adventure",
+        "Story Rich",
         "Third Person",
-        "Souls-like",
-        "Post-apocalyptic",
-        "Co-op",
-        "Multiplayer",
+        "Comic Book",
+        "Stealth",
+        "Controller",
+        "LGBTQ+",
+        "Combat",
         "Great Soundtrack",
-        "Hack and Slash",
+        "Atmospheric",
+        "Exploration",
+        "Beat 'em up",
+        "Multiplayer",
         "Sexual Content",
-        "Hentai"
+        "Co-op"
       ]
     },
     {
-      "app_id": 2183900,
-      "name": "Warhammer 40,000: Space Marine 2",
-      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2183900/header.jpg?t=1796377677",
+      "app_id": 1285190,
+      "name": "Borderlands 4",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1285190/986a88d1b0e1420b00183def2a7034508353afa3/header.jpg?t=1795638417",
       "dominant_colors": [
-        "#453c41",
-        "#a6a7aa",
-        "#ced1d3"
+        "#c20612",
+        "#693938",
+        "#aea56b"
       ],
       "tags": [
-        "Co-op",
-        "Action",
-        "Third-Person Shooter",
-        "Multiplayer",
+        "FPS",
+        "Looter Shooter",
         "PvE",
-        "Adventure",
-        "Third Person",
+        "Open World",
+        "Loot",
+        "Co-op",
+        "Action RPG",
+        "First-Person",
         "Action-Adventure",
+        "RPG",
+        "Multiplayer",
+        "Action",
         "Sci-fi",
-        "Singleplayer",
-        "Wargame",
-        "War",
+        "Controller",
+        "Online Co-Op",
+        "Funny",
         "Space",
-        "3D",
-        "Fantasy",
         "Futuristic",
-        "Cinematic",
+        "Adventure",
+        "LGBTQ+"
+      ]
+    },
+    {
+      "app_id": 1149460,
+      "name": "ICARUS",
+      "capsule_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1149460/a488275e9860a6170c82ed9b1eca77fb766eb789/header.jpg?t=1796853765",
+      "dominant_colors": [
+        "#1f2627",
+        "#6e6c67",
+        "#e6e4e1"
+      ],
+      "tags": [
+        "Survival",
+        "Open World Survival Craft",
+        "Multiplayer",
+        "Base Building",
+        "Online Co-Op",
+        "Crafting",
+        "Open World",
+        "Exploration",
+        "Co-op",
+        "Building",
+        "PvE",
+        "First-Person",
+        "Space",
+        "Sandbox",
         "Realistic",
-        "Gore",
-        "PvP"
+        "Third Person",
+        "Mining",
+        "Adventure",
+        "Nature",
+        "Science"
       ]
     }
   ],
@@ -848,8 +848,13 @@
     },
     {
       "tag": "Action",
-      "count": 22,
-      "percentage": 88
+      "count": 21,
+      "percentage": 84
+    },
+    {
+      "tag": "Open World",
+      "count": 16,
+      "percentage": 64
     },
     {
       "tag": "Singleplayer",
@@ -858,23 +863,13 @@
     },
     {
       "tag": "Multiplayer",
-      "count": 14,
-      "percentage": 56
-    },
-    {
-      "tag": "Open World",
-      "count": 14,
-      "percentage": 56
-    },
-    {
-      "tag": "Story Rich",
-      "count": 14,
-      "percentage": 56
+      "count": 15,
+      "percentage": 60
     },
     {
       "tag": "RPG",
-      "count": 13,
-      "percentage": 52
+      "count": 14,
+      "percentage": 56
     },
     {
       "tag": "Third Person",
@@ -882,14 +877,19 @@
       "percentage": 52
     },
     {
-      "tag": "3D",
+      "tag": "Story Rich",
+      "count": 13,
+      "percentage": 52
+    },
+    {
+      "tag": "Character Customization",
       "count": 12,
       "percentage": 48
     },
     {
       "tag": "Atmospheric",
-      "count": 12,
-      "percentage": 48
+      "count": 11,
+      "percentage": 44
     },
     {
       "tag": "Fantasy",
@@ -902,19 +902,19 @@
       "percentage": 44
     },
     {
-      "tag": "Action-Adventure",
+      "tag": "Online Co-Op",
       "count": 10,
       "percentage": 40
     },
     {
-      "tag": "Souls-like",
-      "count": 8,
-      "percentage": 32
+      "tag": "Action RPG",
+      "count": 9,
+      "percentage": 36
     },
     {
-      "tag": "Character Customization",
-      "count": 8,
-      "percentage": 32
+      "tag": "3D",
+      "count": 9,
+      "percentage": 36
     }
   ]
 }
