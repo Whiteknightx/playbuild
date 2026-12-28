@@ -5,9 +5,8 @@ function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
 const $ = id => document.getElementById(id);
 
 // ── STORE LOOKUPS ──
-// Steam blocks browsers from reading store pages, so lookups go through our own server (groundwork/server.py).
-// Set this to its public address once it is online. Until then the live site says lookups are off.
-const STORE_API = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://127.0.0.1:8140' : '';
+// Steam blocks browsers from reading store pages, so lookups go through our own server, IndieFlint.
+const STORE_API = 'https://indieflint.com';
 
 async function api(path) {
   let r;
@@ -24,14 +23,6 @@ async function storePage(text) {
   if (!hit) throw new Error(`"${text}" was not found on Steam.`);
   const [page] = await api('store?ids=' + hit.appid);
   return page;
-}
-
-if (!STORE_API) {
-  document.querySelectorAll('[data-lookup]').forEach(el => { el.disabled = true; });
-  document.querySelectorAll('.lookup-off').forEach(el => {
-    el.hidden = false;
-    el.textContent = 'Game lookups are off for now. Steam does not let a website read its pages directly, and our lookup server is not online yet.';
-  });
 }
 
 // ── STATE ──

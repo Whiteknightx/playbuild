@@ -48,14 +48,12 @@ textarea.field{resize:vertical}
 .controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-bottom:24px}
 .controls>.field-label{min-width:180px}
 .controls>.grow{flex:1 1 280px;max-width:520px}
-.lookup-off{max-width:640px}
 
 .panel{padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .panel>h2+*{margin-top:12px}
 .panel>h2+.note{margin-top:4px}
 .panel>*+h2{margin-top:32px}
 .panel .controls{margin:20px 0 0}
-.panel .lookup-off{margin-top:12px}
 .narrow{max-width:640px}
 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:24px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}

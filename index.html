@@ -52,11 +52,10 @@
       <div class="controls">
         <label class="field-label">Genre<select class="field" id="sandbox-genre" data-genres></select></label>
         <label class="field-label grow" for="sandbox-input">Add a game
-          <span class="ac-wrap"><input type="text" class="field" id="sandbox-input" placeholder="Name or Steam link" autocomplete="off" data-lookup/><span class="ac" id="sandbox-ac-dropdown"></span></span>
+          <span class="ac-wrap"><input type="text" class="field" id="sandbox-input" placeholder="Name or Steam link" autocomplete="off"/><span class="ac" id="sandbox-ac-dropdown"></span></span>
         </label>
-        <button class="btn main" id="sandbox-add" onclick="addReferenceGame()" data-lookup>Add</button>
+        <button class="btn main" id="sandbox-add" onclick="addReferenceGame()">Add</button>
       </div>
-      <p class="note lookup-off" hidden></p>
       <div class="refs" id="sandbox-games-list"></div>
     </div>
 
@@ -119,11 +118,10 @@
     </div>
     <div class="controls">
       <label class="field-label grow" for="steam-url">Game
-        <span class="ac-wrap"><input type="text" class="field" id="steam-url" placeholder="Name or Steam link" autocomplete="off" data-lookup/><span class="ac" id="steam-ac-dropdown"></span></span>
+        <span class="ac-wrap"><input type="text" class="field" id="steam-url" placeholder="Name or Steam link" autocomplete="off"/><span class="ac" id="steam-ac-dropdown"></span></span>
       </label>
-      <button class="btn main" id="analyze-page-btn" onclick="analyzePage()" data-lookup>Audit</button>
+      <button class="btn main" id="analyze-page-btn" onclick="analyzePage()">Audit</button>
     </div>
-    <p class="note lookup-off" hidden></p>
     <div id="page-results"></div>
   </section>
 
