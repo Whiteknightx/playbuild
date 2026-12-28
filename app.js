@@ -125,6 +125,7 @@ function initAutocomplete(inputId, listId) {
 
 // ── NAVIGATION ──
 function switchTab(tab) {
+  if (!$('sec-' + tab)) tab = 'dashboard';
   document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'sec-' + tab));
   document.querySelectorAll('.nav-tab').forEach(t => {
     const on = t.dataset.tab === tab;
@@ -136,8 +137,10 @@ function switchTab(tab) {
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-tab],[data-go]');
-  if (el) switchTab(el.dataset.tab || el.dataset.go);
+  if (el) location.hash = el.dataset.tab || el.dataset.go;
 });
+// The open tool is in the address, so the back button, reload and shared links work
+window.addEventListener('hashchange', () => switchTab(location.hash.slice(1)));
 
 // ── TOAST ──
 function showToast(msg) {
@@ -171,7 +174,7 @@ async function syncGenreSelection(genre) {
 async function loadGenreData(genre) {
   if (loadedGenreData[genre]?.games?.length) return; // Already cached
   try {
-    const r = await fetch(`data/genres/${genre}.json?t=${Date.now()}`);
+    const r = await fetch(`data/genres/${genre}.json`, { cache: 'no-cache' });
     if (!r.ok) throw new Error('No data file');
     loadedGenreData[genre] = await r.json();
   } catch (e) {
@@ -324,7 +327,7 @@ function renderResearchTab() {
   $('blueprint-keywords').innerHTML = chips(data.key_phrases);
   $('blueprint-features').innerHTML = chips(data.common_features);
   $('blueprint-competitors').innerHTML = (data.games || []).slice(0, 5).map(g => `
-    <a class="game" href="https://store.steampowered.com/app/${esc(g.app_id)}/" target="_blank" rel="noopener"><img src="${esc(safeUrl(g.capsule_url))}" alt=""/><b>${esc(g.name)}</b></a>`).join('');
+    <a class="game" href="https://store.steampowered.com/app/${esc(g.app_id)}/" target="_blank" rel="noopener"><img src="${esc(safeUrl(g.capsule_url))}" alt="" loading="lazy"/><b>${esc(g.name)}</b></a>`).join('');
 }
 
 function generateDescriptionTemplate() {
@@ -505,4 +508,5 @@ initAutocomplete('sandbox-input', 'sandbox-ac-dropdown');
 initAutocomplete('steam-url', 'steam-ac-dropdown');
 renderCapsule();
 renderChecklist();
+if (location.hash) switchTab(location.hash.slice(1));
 syncGenreSelection(activeGenre);
