@@ -1,8 +1,7 @@
 name: PlayBuild Data Scraper
 
 on:
-  schedule:
-    - cron: "0 0 * * 0"  # Every Sunday at midnight
+  # Schedule stopped: IndieFlint has these tools now and this address only forwards there.
   workflow_dispatch:      # Manual trigger
 
 permissions:
